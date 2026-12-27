@@ -64,23 +64,23 @@ function showMsg(selector, message, success = false) {
   el.style.color = success ? "#16834a" : "#c0392b";
 }
 
-function resolveStudentYear(st = {}) {
-  if (st.studentYear && /^\d{2}$/.test(String(st.studentYear))) {
-    return String(st.studentYear);
-  }
+function resolveStudentFullYear(st = {}) {
+  const raw = String(st.studentYear || "").trim();
+  if (/^\d{4}$/.test(raw)) return raw;
+  if (/^\d{2}$/.test(raw)) return `20${raw}`;
   if (st.createdAt?.toDate) {
-    return String(st.createdAt.toDate().getFullYear()).slice(-2);
+    return String(st.createdAt.toDate().getFullYear());
   }
-  return String(new Date().getFullYear()).slice(-2);
+  return String(new Date().getFullYear());
 }
 
-function formatStudentCode(seq = 1, countryCode = "p", yearTwo = "") {
+function formatStudentCode(seq = 1, yearInput = "") {
   const safeSeq = Math.max(1, Number(seq) || 1);
-  const yy = yearTwo && /^\d{2}$/.test(String(yearTwo))
-    ? String(yearTwo)
-    : String(new Date().getFullYear()).slice(-2);
-  const suffix = String(countryCode || "p").trim().toLowerCase().slice(0, 2) || "p";
-  return `${String(safeSeq).padStart(6, "0")}${yy}${suffix}`;
+  const raw = String(yearInput || "").trim();
+  let yyyy = String(new Date().getFullYear());
+  if (/^\d{4}$/.test(raw)) yyyy = raw;
+  else if (/^\d{2}$/.test(raw)) yyyy = `20${raw}`;
+  return `FRS-${yyyy}-${String(safeSeq).padStart(4, "0")}`;
 }
 
 function formatFileSize(bytes = 0) {
@@ -108,7 +108,7 @@ function renderStudentsList() {
 
   const term = ($("#studentSearchInput")?.value || "").trim().toLowerCase();
   const filtered = studentsCache.filter(st => {
-    const code = formatStudentCode(st.studentSeq || 1, st.countryCode || "p", resolveStudentYear(st));
+    const code = formatStudentCode(st.studentSeq || 1, resolveStudentFullYear(st));
     return !term || [st.name, st.email, st.whatsapp, st.country, code].join(" ").toLowerCase().includes(term);
   });
 
@@ -118,11 +118,11 @@ function renderStudentsList() {
   }
 
   box.innerHTML = filtered.map(st => {
-    const code = formatStudentCode(st.studentSeq || 1, st.countryCode || "p", resolveStudentYear(st));
+    const code = formatStudentCode(st.studentSeq || 1, resolveStudentFullYear(st));
     return `
       <div class="dash-item" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
         <div>
-          <strong>${esc(st.name || "طالب بدون اسم")} <span class="status-pill">${esc(code)}</span></strong>
+          <strong>${esc(st.name || "طالب بدون اسم")} <span class="status-pill" dir="ltr">${esc(code)}</span></strong>
           <small>${esc(st.email || "")} ${st.whatsapp ? `| واتساب: ${esc(st.whatsapp)}` : ""}</small>
           <small>${esc(st.country || "غير محدد")} • ${esc(st.education || "غير محدد")} • ${esc(st.major || "غير محدد")}</small>
         </div>
@@ -171,7 +171,7 @@ async function inspectStudent(uid) {
   panel.innerHTML = `<p class="muted">جارٍ تحميل بيانات ومستندات الطالب...</p>`;
   panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-  const code = formatStudentCode(st.studentSeq || 1, st.countryCode || "p", resolveStudentYear(st));
+  const code = formatStudentCode(st.studentSeq || 1, resolveStudentFullYear(st));
 
   let docs = [];
   try {
@@ -208,7 +208,7 @@ async function inspectStudent(uid) {
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
       <div>
         <h3>ملف الطالب: ${esc(st.name || "طالب")}</h3>
-        <small class="muted">المعرّف: <strong>${esc(code)}</strong> • ${esc(st.email || "")}</small>
+        <small class="muted">المعرّف: <strong dir="ltr">${esc(code)}</strong> • ${esc(st.email || "")}</small>
       </div>
       <button class="btn btn-outline" type="button" id="closeInspectorBtn">إغلاق</button>
     </div>
@@ -272,11 +272,16 @@ async function loadMembershipRequests() {
 
     box.innerHTML = items.map(req => {
       const st = req.status || "قيد المراجعة";
+      const matchedUser = studentsCache.find(u => u.uid === req.uid);
+      const displayCode = matchedUser
+        ? formatStudentCode(matchedUser.studentSeq || 1, resolveStudentFullYear(matchedUser))
+        : (req.studentCode || "—");
+
       return `
         <div class="dash-item" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
           <div>
             <strong>${esc(req.studentName || "طالب")} <span class="status-pill ${st === "مكتمل" ? "done" : ""}">${esc(st)}</span></strong>
-            <small>المعرّف: ${esc(req.studentCode || "—")} • ${esc(req.email || "")}</small>
+            <small>المعرّف: <span dir="ltr">${esc(displayCode)}</span> • ${esc(req.email || "")}</small>
             ${req.note ? `<small>ملاحظة الطالب: ${esc(req.note)}</small>` : ""}
           </div>
           <div class="admin-actions-row">
@@ -649,8 +654,8 @@ if (!firebaseReady) {
     if (!user) return window.location.replace("index.html");
     if (user.uid !== ADMIN_UID) return window.location.replace("dashboard.html");
     if ($("#adminMeta")) $("#adminMeta").textContent = `مسجّل الدخول كمدير (${user.email || ""})`;
+    await loadStudents();
     await Promise.all([
-      loadStudents(),
       loadMembershipRequests(),
       loadConsultations(),
       loadScholarshipsAdmin(),
