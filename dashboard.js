@@ -104,18 +104,18 @@ function readFileAsDataUrl(file) {
   });
 }
 
-function resolveStudentYear(data = {}, user = null) {
-  if (data.studentYear && /^\d{2}$/.test(String(data.studentYear))) {
-    return String(data.studentYear);
-  }
+function resolveStudentFullYear(data = {}, user = null) {
+  const raw = String(data.studentYear || "").trim();
+  if (/^\d{4}$/.test(raw)) return raw;
+  if (/^\d{2}$/.test(raw)) return `20${raw}`;
   if (data.createdAt?.toDate) {
-    return String(data.createdAt.toDate().getFullYear()).slice(-2);
+    return String(data.createdAt.toDate().getFullYear());
   }
   if (user?.metadata?.creationTime) {
     const d = new Date(user.metadata.creationTime);
-    if (!Number.isNaN(d.getTime())) return String(d.getFullYear()).slice(-2);
+    if (!Number.isNaN(d.getTime())) return String(d.getFullYear());
   }
-  return String(new Date().getFullYear()).slice(-2);
+  return String(new Date().getFullYear());
 }
 
 function resolveJoinDate(data = {}, user = null) {
@@ -133,13 +133,13 @@ function resolveJoinDate(data = {}, user = null) {
   return `${dd}/${mm}/${yyyy}`;
 }
 
-function formatStudentCode(seq = 1, countrySuffix = "p", yearTwo = "") {
+function formatStudentCode(seq = 1, yearInput = "") {
   const safeSeq = Math.max(1, Number(seq) || 1);
-  const yy = yearTwo && /^\d{2}$/.test(String(yearTwo))
-    ? String(yearTwo)
-    : String(new Date().getFullYear()).slice(-2);
-  const suffix = String(countrySuffix || "p").trim().toLowerCase().slice(0, 2) || "p";
-  return `${String(safeSeq).padStart(6, "0")}${yy}${suffix}`;
+  const raw = String(yearInput || "").trim();
+  let yyyy = String(new Date().getFullYear());
+  if (/^\d{4}$/.test(raw)) yyyy = raw;
+  else if (/^\d{2}$/.test(raw)) yyyy = `20${raw}`;
+  return `FRS-${yyyy}-${String(safeSeq).padStart(4, "0")}`;
 }
 
 function getVerifyLink(code) {
@@ -147,6 +147,30 @@ function getVerifyLink(code) {
     return new URL(`index.html?member=${encodeURIComponent(code)}`, window.location.href).href;
   } catch (_) {
     return `${window.location.origin}/index.html?member=${encodeURIComponent(code)}`;
+  }
+}
+
+/* ---------- تفعيل خلفية كرت العضوية الجاهزة card-bg.png تلقائياً ---------- */
+function initCardBgDetection() {
+  const bgImg = $("#cardBgImage");
+  const frame = $("#membershipCardFrame");
+  if (!bgImg || !frame) return;
+
+  const markReady = () => {
+    bgImg.classList.remove("hidden");
+    frame.classList.add("has-bg-img");
+  };
+  const markFallback = () => {
+    bgImg.classList.add("hidden");
+    frame.classList.remove("has-bg-img");
+  };
+
+  bgImg.addEventListener("load", markReady);
+  bgImg.addEventListener("error", markFallback);
+
+  if (bgImg.complete) {
+    if (bgImg.naturalWidth > 0) markReady();
+    else markFallback();
   }
 }
 
@@ -232,7 +256,7 @@ async function handleAvatarChange(event) {
   }
 }
 
-/* ---------- QR حقيقي قابل للمسح لبطاقة العضوية ---------- */
+/* ---------- QR حقيقي قابل للمسح ---------- */
 function renderQrSvg(text) {
   const box = $("#membershipQrBox");
   if (!box) return;
@@ -249,8 +273,312 @@ function renderQrSvg(text) {
     }
   }
 
-  // بديل احتياطي فقط في حال تعذر تحميل المكتبة
   box.innerHTML = `<span style="font-size:9px;font-weight:800;color:#071629;text-align:center;">FORASTI<br>QR</span>`;
+}
+
+/* ---------- تصدير كرت العضوية كصورة PNG عالية الدقة ---------- */
+function drawRoundedRectPath(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+}
+
+async function downloadMembershipCardPng() {
+  const W = 1586;
+  const H = 1000;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return toast("المتصفح لا يدعم تصدير الصور.");
+
+  const name = ($("#cardStudentName")?.textContent || "STUDENT NAME").trim().toUpperCase();
+  const code = ($("#cardStudentId")?.textContent || formatStudentCode(latestProfileData.studentSeq || 1, latestProfileData.studentYear)).trim();
+  const statusText = ($("#cardVerifyStatus")?.textContent || "ACTIVE").trim();
+  const sinceDate = ($("#cardSinceDate")?.textContent || resolveJoinDate(latestProfileData, currentUser)).trim();
+  const verifyUrl = getVerifyLink(code);
+
+  try {
+    if (document.fonts?.ready) await document.fonts.ready;
+  } catch (_) {}
+
+  // قص الكرت بحواف دائرية
+  ctx.save();
+  drawRoundedRectPath(ctx, 0, 0, W, H, 56);
+  ctx.clip();
+
+  const bgImg = $("#cardBgImage");
+  const hasCustomBg = Boolean(bgImg && bgImg.complete && bgImg.naturalWidth > 0 && !bgImg.classList.contains("hidden"));
+
+  if (hasCustomBg) {
+    // رسم صورة الخلفية الاحترافية بملء الكرت (cover)
+    const imgRatio = bgImg.naturalWidth / bgImg.naturalHeight;
+    const cardRatio = W / H;
+    let sx = 0, sy = 0, sw = bgImg.naturalWidth, sh = bgImg.naturalHeight;
+    if (imgRatio > cardRatio) {
+      sw = bgImg.naturalHeight * cardRatio;
+      sx = (bgImg.naturalWidth - sw) / 2;
+    } else {
+      sh = bgImg.naturalWidth / cardRatio;
+      sy = (bgImg.naturalHeight - sh) / 2;
+    }
+    ctx.drawImage(bgImg, sx, sy, sw, sh, 0, 0, W, H);
+  } else {
+    // خلفية كحلية وذهبية فخمة في حال لم تُرفع card-bg.png بعد
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, "#040f1e");
+    bgGrad.addColorStop(0.52, "#081c36");
+    bgGrad.addColorStop(1, "#0e2c52");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // وهج ذهبي خفيف
+    const glow1 = ctx.createRadialGradient(W * 0.22, H * 0.46, 20, W * 0.22, H * 0.46, 420);
+    glow1.addColorStop(0, "rgba(212,175,98,0.24)");
+    glow1.addColorStop(1, "rgba(212,175,98,0)");
+    ctx.fillStyle = glow1;
+    ctx.fillRect(0, 0, W, H);
+
+    const glow2 = ctx.createRadialGradient(W * 0.88, H * 0.9, 20, W * 0.88, H * 0.9, 440);
+    glow2.addColorStop(0, "rgba(212,175,98,0.32)");
+    glow2.addColorStop(1, "rgba(212,175,98,0)");
+    ctx.fillStyle = glow2;
+    ctx.fillRect(0, 0, W, H);
+
+    // شريط زاوية علوي يسار
+    ctx.save();
+    ctx.translate(60, 10);
+    ctx.rotate(-28 * Math.PI / 180);
+    const ribTop = ctx.createLinearGradient(-220, 0, 260, 0);
+    ribTop.addColorStop(0, "#f8df9c");
+    ribTop.addColorStop(0.6, "#c89436");
+    ribTop.addColorStop(1, "#7d5616");
+    ctx.fillStyle = ribTop;
+    ctx.fillRect(-240, -60, 500, 165);
+    ctx.restore();
+
+    // شريط زاوية سفلي يمين
+    ctx.save();
+    ctx.translate(W - 140, H - 10);
+    ctx.rotate(-16 * Math.PI / 180);
+    const ribBot = ctx.createLinearGradient(-420, 0, 320, 0);
+    ribBot.addColorStop(0, "#986b1e");
+    ribBot.addColorStop(0.55, "#f7df9b");
+    ribBot.addColorStop(1, "#c59132");
+    ctx.fillStyle = ribBot;
+    ctx.fillRect(-440, -55, 760, 160);
+    ctx.restore();
+
+    // شعار FORASTI العلوي يمين
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 72px Cairo, sans-serif";
+    ctx.fillText("FORASTI", W * 0.835, H * 0.145);
+
+    const divTop = ctx.createLinearGradient(0, H * 0.08, 0, H * 0.21);
+    divTop.addColorStop(0, "rgba(232,195,115,0)");
+    divTop.addColorStop(0.5, "#e8c373");
+    divTop.addColorStop(1, "rgba(232,195,115,0)");
+    ctx.strokeStyle = divTop;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.858, H * 0.08);
+    ctx.lineTo(W * 0.858, H * 0.21);
+    ctx.stroke();
+
+    // دائرة الشعار الصغير
+    ctx.beginPath();
+    ctx.arc(W * 0.915, H * 0.145, 64, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(5,17,32,0.85)";
+    ctx.fill();
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = "#e8c373";
+    ctx.stroke();
+
+    // دائرة الشعار الكبير يسار
+    ctx.beginPath();
+    ctx.arc(W * 0.21, H * 0.40, 215, 0, Math.PI * 2);
+    const embGrad = ctx.createRadialGradient(W * 0.21, H * 0.40, 20, W * 0.21, H * 0.40, 215);
+    embGrad.addColorStop(0, "rgba(212,175,98,0.22)");
+    embGrad.addColorStop(1, "rgba(5,17,32,0.9)");
+    ctx.fillStyle = embGrad;
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "#e8c373";
+    ctx.stroke();
+
+    // قبعة تخرج وسهم ذهبي مبسط داخل الشعار الكبير
+    ctx.strokeStyle = "#f5da96";
+    ctx.fillStyle = "rgba(212,175,98,0.22)";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.21, H * 0.26);
+    ctx.lineTo(W * 0.295, H * 0.33);
+    ctx.lineTo(W * 0.21, H * 0.40);
+    ctx.lineTo(W * 0.125, H * 0.33);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(W * 0.125, H * 0.52);
+    ctx.quadraticCurveTo(W * 0.21, H * 0.46, W * 0.30, H * 0.37);
+    ctx.strokeStyle = "#e8c373";
+    ctx.lineWidth = 10;
+    ctx.lineCap = "round";
+    ctx.stroke();
+  }
+
+  // --- النصوص المتغيرة (بنفس أماكن التصميم المرجعي) ---
+  ctx.direction = "ltr";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+
+  // اسم الطالب (يتصغر تلقائياً لو الاسم طويل)
+  const maxNameWidth = W * 0.51;
+  let nameFontSize = 58;
+  ctx.font = `900 ${nameFontSize}px Cairo, sans-serif`;
+  while (ctx.measureText(name).width > maxNameWidth && nameFontSize > 30) {
+    nameFontSize -= 2;
+    ctx.font = `900 ${nameFontSize}px Cairo, sans-serif`;
+  }
+  ctx.shadowColor = "rgba(0,0,0,0.55)";
+  ctx.shadowBlur = 14;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(name, W * 0.945, H * 0.425);
+  ctx.shadowBlur = 0;
+
+  // الخط الذهبي الفاصل
+  const lineGrad = ctx.createLinearGradient(W * 0.43, 0, W * 0.945, 0);
+  lineGrad.addColorStop(0, "rgba(232,195,115,0.18)");
+  lineGrad.addColorStop(0.75, "#f5da96");
+  lineGrad.addColorStop(1, "#fff3cf");
+  ctx.fillStyle = lineGrad;
+  ctx.fillRect(W * 0.43, H * 0.475, W * 0.515, 4);
+
+  // صفة العضوية
+  ctx.fillStyle = "#ebc777";
+  ctx.font = "700 40px Cairo, sans-serif";
+  ctx.fillText("FORASTI member", W * 0.945, H * 0.528);
+
+  // --- صف البيانات السفلي: ID | STATUS | SINCE ---
+  const cols = [
+    { x: W * 0.175, label: "ID", value: code, isStatus: false },
+    { x: W * 0.405, label: "STATUS", value: statusText, isStatus: true },
+    { x: W * 0.610, label: "SINCE", value: sinceDate, isStatus: false }
+  ];
+
+  cols.forEach(col => {
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#b8cde2";
+    ctx.font = "600 28px Cairo, sans-serif";
+    ctx.fillText(col.label, col.x, H * 0.785);
+
+    ctx.font = "900 40px Cairo, sans-serif";
+    if (col.isStatus) {
+      const textW = ctx.measureText(col.value).width;
+      const dotR = 13;
+      const gap = 14;
+      const totalW = dotR * 2 + gap + textW;
+      const startX = col.x - totalW / 2;
+
+      ctx.beginPath();
+      ctx.arc(startX + dotR, H * 0.855, dotR, 0, Math.PI * 2);
+      ctx.fillStyle = "#f2c65a";
+      ctx.fill();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f2c65a";
+      ctx.fillText(col.value, startX + dotR * 2 + gap, H * 0.855);
+    } else {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(col.value, col.x, H * 0.855);
+    }
+  });
+
+  // الفواصل العمودية الذهبية بين الخانات
+  [W * 0.305, W * 0.505].forEach(divX => {
+    const vGrad = ctx.createLinearGradient(0, H * 0.74, 0, H * 0.90);
+    vGrad.addColorStop(0, "rgba(232,195,115,0)");
+    vGrad.addColorStop(0.5, "#e8c373");
+    vGrad.addColorStop(1, "rgba(232,195,115,0)");
+    ctx.strokeStyle = vGrad;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(divX, H * 0.74);
+    ctx.lineTo(divX, H * 0.90);
+    ctx.stroke();
+  });
+
+  // --- مربع QR حقيقي وحاد في الزاوية السفلية اليمنى ---
+  const qrBoxSize = 276;
+  const qrBoxX = W - W * 0.055 - qrBoxSize;
+  const qrBoxY = H - H * 0.095 - qrBoxSize;
+
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.45)";
+  ctx.shadowBlur = 24;
+  drawRoundedRectPath(ctx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 32);
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = "#e8c373";
+  ctx.stroke();
+  ctx.restore();
+
+  if (typeof window.qrcode === "function") {
+    try {
+      const qr = window.qrcode(0, "M");
+      qr.addData(verifyUrl);
+      qr.make();
+      const count = qr.getModuleCount();
+      const pad = 22;
+      const cell = (qrBoxSize - pad * 2) / count;
+      ctx.fillStyle = "#071629";
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect(
+              qrBoxX + pad + c * cell,
+              qrBoxY + pad + r * cell,
+              Math.ceil(cell),
+              Math.ceil(cell)
+            );
+          }
+        }
+      }
+    } catch (err) {
+      console.warn("Canvas QR error:", err);
+    }
+  }
+
+  // إطار ذهبي خارجي خفيف حول الكرت
+  drawRoundedRectPath(ctx, 2, 2, W - 4, H - 4, 54);
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = "rgba(226,192,114,0.75)";
+  ctx.stroke();
+  ctx.restore();
+
+  try {
+    const dataUrl = canvas.toDataURL("image/png");
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = `FORASTI-Card-${code}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast("تم تحميل كرت العضوية بجودة عالية.");
+  } catch (err) {
+    console.error(err);
+    toast("تعذر حفظ الصورة. جرّب زر الطباعة.");
+  }
 }
 
 /* ---------- طلب وتتبع كرت العضوية ---------- */
@@ -311,7 +639,7 @@ function setMembershipStepUI(status = "غير مطلوب") {
       } else if (status === "قيد التنفيذ") {
         waitingNote.textContent = "جارٍ تجهيز كرت العضوية الخاص بك حالياً، وسيظهر هنا بمجرد اكتماله.";
       } else {
-        waitingNote.textContent = "اضغط على (طلب كرت العضوية) بالأعلى، وسيظهر الكرت الرقمي وأزرار الطباعة هنا فور اعتماد الإدارة لطلبك.";
+        waitingNote.textContent = "اضغط على (طلب كرت العضوية) بالأعلى، وسيظهر الكرت الرقمي وأزرار التحميل هنا فور اعتماد الإدارة لطلبك.";
       }
     }
   }
@@ -344,7 +672,7 @@ async function requestMembershipCard() {
 
   const note = ($("#membershipRequestNote")?.value || "").trim();
   const code = $("#cardStudentId")?.textContent?.trim()
-    || formatStudentCode(latestProfileData.studentSeq || 1, latestProfileData.countryCode || "p", latestProfileData.studentYear);
+    || formatStudentCode(latestProfileData.studentSeq || 1, latestProfileData.studentYear);
   const name = latestProfileData.name || currentUser.displayName || currentUser.email?.split("@")[0] || "طالب فرصتي";
 
   try {
@@ -372,7 +700,7 @@ async function requestMembershipCard() {
   }
 }
 
-/* ---------- معاينة / تحميل / استبدال ---------- */
+/* ---------- معاينة / تحميل / استبدال المستندات ---------- */
 async function previewPdf(docId, externalUrl = "") {
   if (!currentUser) return;
   const rec = await getVaultItem(`${currentUser.uid}_${docId}`);
@@ -439,7 +767,7 @@ async function ensureStudentSequence(user, existingData = {}) {
   }
   const counterRef = doc(db, "counters", "students");
   const userRef = doc(db, "users", user.uid);
-  const yearTwo = resolveStudentYear(existingData, user);
+  const yearFour = resolveStudentFullYear(existingData, user);
 
   try {
     const seq = await runTransaction(db, async tx => {
@@ -455,8 +783,7 @@ async function ensureStudentSequence(user, existingData = {}) {
         uid: user.uid,
         email: user.email || "",
         studentSeq: nextSeq,
-        studentYear: uData.studentYear || yearTwo,
-        countryCode: uData.countryCode || "p"
+        studentYear: uData.studentYear || yearFour
       }, { merge: true });
       return nextSeq;
     });
@@ -489,10 +816,10 @@ function updateReadinessUI(profileData = {}, docs = []) {
 }
 
 function syncProfileHeaderUI(user, data = {}) {
-  const studentCode = formatStudentCode(data.studentSeq || 1, data.countryCode || "p", data.studentYear);
+  const studentCode = formatStudentCode(data.studentSeq || 1, data.studentYear);
   const name = data.name || user.displayName || user.email?.split("@")[0] || "طالب فرصتي";
 
-  if ($("#studentCodeBadge")) $("#studentCodeBadge").textContent = `معرّف الطالب ${studentCode}`;
+  if ($("#studentCodeBadge")) $("#studentCodeBadge").textContent = studentCode;
   if ($("#studentGreeting")) $("#studentGreeting").textContent = `مرحباً بك، ${name}`;
   if ($("#studentMeta")) $("#studentMeta").textContent = `${data.country || "غزة"} • ${user.email || ""}`;
   if ($("#cardStudentName")) $("#cardStudentName").textContent = name;
@@ -506,9 +833,8 @@ async function loadStudentProfile(user) {
   const snap = await getDoc(doc(db, "users", user.uid));
   const data = snap.exists() ? snap.data() : {};
   const studentSeq = await ensureStudentSequence(user, data);
-  const countryCode = data.countryCode || "p";
-  const studentYear = resolveStudentYear(data, user);
-  latestProfileData = { ...data, studentSeq, countryCode, studentYear };
+  const studentYear = resolveStudentFullYear(data, user);
+  latestProfileData = { ...data, studentSeq, studentYear };
 
   syncProfileHeaderUI(user, latestProfileData);
   await loadAvatar(user, latestProfileData.name || user.displayName || user.email);
@@ -671,9 +997,10 @@ $("#avatarUploadBtn")?.addEventListener("click", () => $("#avatarFileInput")?.cl
 $("#avatarFileInput")?.addEventListener("change", handleAvatarChange);
 $("#replaceDocFileInput")?.addEventListener("change", replacePdfFile);
 $("#requestMembershipBtn")?.addEventListener("click", requestMembershipCard);
+$("#downloadCardPngBtn")?.addEventListener("click", downloadMembershipCardPng);
 
 $("#copyVerifyLinkBtn")?.addEventListener("click", async () => {
-  const code = formatStudentCode(latestProfileData.studentSeq || 1, latestProfileData.countryCode || "p", latestProfileData.studentYear);
+  const code = formatStudentCode(latestProfileData.studentSeq || 1, latestProfileData.studentYear);
   const link = getVerifyLink(code);
   try {
     await navigator.clipboard.writeText(link);
@@ -799,6 +1126,8 @@ $("#logoutBtn")?.addEventListener("click", async () => {
   isLoggingOut = true;
   try { await signOut(auth); } finally { window.location.replace("index.html"); }
 });
+
+initCardBgDetection();
 
 if (!firebaseReady) {
   window.location.replace("index.html");
