@@ -26,7 +26,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const $ = s => document.querySelector(s);
-const ADMIN_UID = "xYvjwdoysTUXRtncsPJb9XBQrnX2";
+const ADMIN_UID = "eafNPIQL4RRd3XpsuWERt7I2Hdf1";
 
 let scholarships = [];
 let banners = [];
@@ -35,6 +35,9 @@ let currentUser = null;
 let currentProfile = {};
 let authCheckTimer = null;
 let isSigningOut = false;
+let activeBannerIndex = 0;
+let bannerTimer = null;
+let activeScholarshipId = null;
 
 const demoScholarships = [
   {
@@ -89,12 +92,25 @@ function toast(message) {
 
 function esc(value = "") {
   return String(value).replace(/[&<>"']/g, ch => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[ch]);
+}
+
+function safeUrl(url = "") {
+  const trimmed = String(url || "").trim();
+  if (!trimmed) return "";
+  try {
+    const parsed = new URL(trimmed, window.location.origin);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.href;
+    }
+  } catch (_) {}
+  return "";
+}
+
+function safeCssUrl(url = "") {
+  const clean = safeUrl(url);
+  return clean ? clean.replace(/['"()\\]/g, ch => "%" + ch.charCodeAt(0).toString(16)) : "";
 }
 
 function showMessage(selector, message, success = false) {
@@ -181,9 +197,14 @@ function syncConsultationUserFields(user) {
 function updateAccountButtons(user) {
   const studentBtn = $("#studentAccountOpen");
   const adminBtn = $("#loginOpen");
+  const dropdownDashLink = $("#studentAccountDropdown a");
+  const isAdminUser = Boolean(user && user.uid === ADMIN_UID);
 
   if (studentBtn) {
-    if (user && user.uid !== ADMIN_UID) {
+    if (isAdminUser) {
+      studentBtn.innerHTML = `<span class="student-account-icon" aria-hidden="true">🛡️</span><span>الإدارة ▾</span>`;
+      studentBtn.setAttribute("aria-label", "خيارات حساب الإدارة");
+    } else if (user) {
       const firstName = (currentProfile.name || user.displayName || "حسابي").split(" ")[0];
       studentBtn.innerHTML = `<span class="student-account-icon" aria-hidden="true">👤</span><span>${esc(firstName)} ▾</span>`;
       studentBtn.setAttribute("aria-label", "خيارات حساب الطالب");
@@ -194,11 +215,24 @@ function updateAccountButtons(user) {
     }
   }
 
+  if (dropdownDashLink) {
+    if (isAdminUser) {
+      dropdownDashLink.href = "admin.html";
+      dropdownDashLink.textContent = "لوحة الإدارة";
+    } else {
+      dropdownDashLink.href = "dashboard.html";
+      dropdownDashLink.textContent = "لوحتي";
+    }
+  }
+
   if (adminBtn) {
-    if (user && user.uid === ADMIN_UID) {
+    if (isAdminUser) {
+      adminBtn.classList.remove("hidden");
+      adminBtn.style.display = "inline-flex";
       adminBtn.textContent = "لوحة الإدارة";
     } else {
-      adminBtn.textContent = "دخول الإدارة";
+      adminBtn.classList.add("hidden");
+      adminBtn.style.display = "";
     }
   }
 }
@@ -232,6 +266,7 @@ async function loadData() {
     ]);
     scholarships = scholarshipSnap.docs.map(d => ({ id: d.id, ...d.data() }));
     banners = bannerSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!scholarships.length) scholarships = demoScholarships;
   } catch (error) {
     console.error(error);
     scholarships = demoScholarships;
@@ -267,32 +302,37 @@ function renderScholarships() {
     return categoryMatch && degreeMatch && countryMatch && fundingMatch && searchMatch;
   });
 
-  grid.innerHTML = list.map(s => `
-    <article class="scholarship-card">
-      <div class="scholarship-image" style="${s.image ? `background-image:url('${esc(s.image)}')` : ""}">
-        <span>${esc(s.funding || "فرصة تعليمية")}</span>
-        <b>🎓</b>
-      </div>
-      <div class="scholarship-content">
-        <div class="card-meta">
-          <span>🌍 ${esc(s.country || "دولي")}</span>
-          <span>${esc(getDegrees(s.degree).join("، "))}</span>
+  grid.innerHTML = list.map(s => {
+    const imgCss = safeCssUrl(s.image);
+    const applyHref = safeUrl(s.applyUrl) || "#";
+    const isExternal = applyHref !== "#";
+    return `
+      <article class="scholarship-card">
+        <div class="scholarship-image" style="${imgCss ? `background-image:url('${esc(imgCss)}')` : ""}">
+          <span>${esc(s.funding || "فرصة تعليمية")}</span>
+          <b>🎓</b>
         </div>
-        <h3>${esc(s.title)}</h3>
-        <p>${esc(s.university || "جهة مانحة")}</p>
-        <div class="card-deadline">
-          <span>آخر موعد للتقديم</span>
-          <strong>${esc(s.deadline || "راجع الموقع الرسمي")}</strong>
+        <div class="scholarship-content">
+          <div class="card-meta">
+            <span>🌍 ${esc(s.country || "دولي")}</span>
+            <span>${esc(getDegrees(s.degree).join("، "))}</span>
+          </div>
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.university || "جهة مانحة")}</p>
+          <div class="card-deadline">
+            <span>آخر موعد للتقديم</span>
+            <strong>${esc(s.deadline || "راجع الموقع الرسمي")}</strong>
+          </div>
+          <a class="card-link" href="${esc(applyHref)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+            تفاصيل وطريقة التقديم ←
+          </a>
+          <button type="button" class="details-button apply-scholarship-btn" data-id="${esc(s.id)}">
+            تجهيز مستندات المنحة
+          </button>
         </div>
-        <a class="card-link" href="${esc(s.applyUrl || "#")}" target="_blank" rel="noopener">
-          تفاصيل وطريقة التقديم ←
-        </a>
-        <button type="button" class="details-button apply-scholarship-btn" data-id="${esc(s.id)}">
-          تجهيز مستندات المنحة
-        </button>
-      </div>
-    </article>
-  `).join("");
+      </article>
+    `;
+  }).join("");
 
   if ($("#emptyState")) {
     $("#emptyState").classList.toggle("hidden", list.length !== 0);
@@ -311,37 +351,60 @@ function resetAllFilters() {
   renderScholarships();
 }
 
+function showBannerSlide(index) {
+  const slides = document.querySelectorAll("#bannerSlider .banner-slide");
+  const dots = document.querySelectorAll("#bannerDots i");
+  if (!slides.length) return;
+  activeBannerIndex = ((index % slides.length) + slides.length) % slides.length;
+  slides.forEach((slide, i) => slide.classList.toggle("hidden", i !== activeBannerIndex));
+  dots.forEach((dot, i) => dot.classList.toggle("active", i === activeBannerIndex));
+}
+
+function startBannerAutoPlay(total) {
+  clearInterval(bannerTimer);
+  if (total <= 1) return;
+  bannerTimer = setInterval(() => showBannerSlide(activeBannerIndex + 1), 4500);
+}
+
 function renderBanners() {
   const el = $("#bannerSlider");
   if (!el) return;
+  clearInterval(bannerTimer);
+  activeBannerIndex = 0;
+
   const activeBanners = banners.filter(b => b.active !== false);
 
   if (!activeBanners.length) {
     el.innerHTML = `
       <div class="banner-placeholder">
         <span>مساحة البنرات الإعلانية</span>
-        <small>يمكن لمدير الموقع إضافة البنرات من لوحة الإدارة</small>
+        <small>تظهر هنا الإعلانات والفرص المميزة التي تضيفها من لوحة الإدارة</small>
       </div>
     `;
     if ($("#bannerDots")) $("#bannerDots").innerHTML = "";
     return;
   }
 
-  el.innerHTML = activeBanners.map(b => `
-    <a class="banner-slide"
-      href="${esc(b.link || "#")}"
-      target="${b.link ? "_blank" : "_self"}"
-      rel="noopener"
-      style="background-image:url('${esc(b.image || "")}')">
-      <span>${esc(b.title || "فرصة مميزة")}</span>
-    </a>
-  `).join("");
+  el.innerHTML = activeBanners.map((b, i) => {
+    const imgCss = safeCssUrl(b.image);
+    const linkHref = safeUrl(b.link);
+    return `
+      <a class="banner-slide ${i !== 0 ? "hidden" : ""}"
+        href="${esc(linkHref || "#scholarships")}"
+        ${linkHref ? 'target="_blank" rel="noopener noreferrer"' : ""}
+        style="${imgCss ? `background-image:linear-gradient(180deg, rgba(7,22,41,0.18), rgba(7,22,41,0.72)), url('${esc(imgCss)}')` : "background:linear-gradient(125deg,#0d2948,#1767b2)"}">
+        <span>${esc(b.title || "فرصة مميزة")}</span>
+      </a>
+    `;
+  }).join("");
 
   if ($("#bannerDots")) {
     $("#bannerDots").innerHTML = activeBanners
-      .map((_, i) => `<i class="${i === 0 ? "active" : ""}"></i>`)
+      .map((_, i) => `<i class="${i === 0 ? "active" : ""}" data-banner-index="${i}" style="cursor:pointer;"></i>`)
       .join("");
   }
+
+  startBannerAutoPlay(activeBanners.length);
 }
 
 function setAuthTab(tab) {
@@ -425,6 +488,8 @@ async function registerStudent(event) {
       email,
       whatsapp,
       country: "",
+      countryCode: "p",
+      studentYear: String(new Date().getFullYear()).slice(-2),
       education: "",
       major: "",
       adminNotes: "",
@@ -516,6 +581,9 @@ async function sendConsultationData(payload, msgSelector, resetFormEl, modalToCl
     return;
   }
 
+  const submitBtn = resetFormEl?.querySelector('button[type="submit"]');
+  if (submitBtn) submitBtn.disabled = true;
+
   try {
     await addDoc(collection(db, "consultations"), {
       uid: activeUser ? activeUser.uid : "guest",
@@ -541,6 +609,8 @@ async function sendConsultationData(payload, msgSelector, resetFormEl, modalToCl
   } catch (error) {
     console.error(error);
     showMessage(msgSelector, "تعذر إرسال الطلب. تحقق من الاتصال أو قواعد Firestore.");
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
   }
 }
 
@@ -579,7 +649,7 @@ async function submitQuickConsultation(event) {
   );
 }
 
-function openScholarshipApplication(scholarshipId) {
+async function openScholarshipApplication(scholarshipId) {
   const scholarship = scholarships.find(s => s.id === scholarshipId);
   if (!scholarship) return;
 
@@ -591,6 +661,9 @@ function openScholarshipApplication(scholarshipId) {
     return;
   }
 
+  activeScholarshipId = scholarship.id;
+  showMessage("#applyDocumentsMessage", "");
+
   if ($("#applyScholarshipTitle")) {
     $("#applyScholarshipTitle").textContent = scholarship.title;
   }
@@ -601,12 +674,79 @@ function openScholarshipApplication(scholarshipId) {
     .filter(Boolean);
 
   if ($("#applyRequiredDocuments")) {
-    $("#applyRequiredDocuments").innerHTML = requirements.length
-      ? requirements.map(item => `<li>${esc(item)}</li>`).join("")
-      : "<li>راجع شروط المنحة في موقعها الرسمي.</li>";
+    $("#applyRequiredDocuments").innerHTML = `
+      <strong style="display:block;text-align:right;margin-bottom:6px;color:#102b4e;">المستندات المطلوبة لهذه المنحة:</strong>
+      <ul style="margin:0 0 14px;padding-right:18px;text-align:right;font-size:13px;color:#42566b;">
+        ${requirements.length
+          ? requirements.map(item => `<li>${esc(item)}</li>`).join("")
+          : "<li>راجع شروط المنحة في موقعها الرسمي.</li>"}
+      </ul>
+    `;
+  }
+
+  const savedBox = $("#applySavedDocuments");
+  if (savedBox) {
+    savedBox.innerHTML = `<p style="font-size:12.5px;color:#718096;">جارٍ تحميل مستنداتك المحفوظة...</p>`;
   }
 
   openModal("scholarshipApplyModal");
+
+  if (!firebaseReady || !savedBox) return;
+
+  try {
+    const [docsSnap, savedSnap] = await Promise.all([
+      getDocs(collection(db, "users", activeUser.uid, "documents")),
+      getDoc(doc(db, "users", activeUser.uid, "scholarship_checklists", scholarship.id))
+    ]);
+
+    const userDocs = docsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const checkedIds = new Set(savedSnap.exists() ? (savedSnap.data().selectedDocIds || []) : []);
+
+    if (!userDocs.length) {
+      savedBox.innerHTML = `
+        <div style="background:#f8fbfe;border:1px solid #dce5ee;border-radius:10px;padding:12px;text-align:right;font-size:12.5px;margin-bottom:10px;">
+          لم ترفع مستندات في ملفك بعد.
+          <a href="dashboard.html" style="color:#1767b2;font-weight:800;text-decoration:underline;">انتقل لملفي الدراسي لرفع مستنداتك ←</a>
+        </div>
+      `;
+      return;
+    }
+
+    savedBox.innerHTML = `
+      <strong style="display:block;text-align:right;margin-bottom:8px;color:#102b4e;">حدد مستنداتك الجاهزة من ملفك:</strong>
+      <div style="display:grid;gap:6px;margin-bottom:12px;text-align:right;">
+        ${userDocs.map(d => `
+          <label style="display:flex;align-items:center;gap:8px;background:#f8fbfe;border:1px solid #dce5ee;border-radius:9px;padding:8px 10px;cursor:pointer;">
+            <input type="checkbox" class="apply-doc-check" value="${esc(d.id)}" ${checkedIds.has(d.id) ? "checked" : ""} style="width:16px;height:16px;min-height:16px;">
+            <span style="font-size:12.5px;color:#172b42;">${esc(d.title || d.category)}</span>
+          </label>
+        `).join("")}
+      </div>
+    `;
+  } catch (err) {
+    console.error(err);
+    savedBox.innerHTML = `<p style="font-size:12.5px;color:#c0392b;">تعذر تحميل مستنداتك المحفوظة.</p>`;
+  }
+}
+
+async function saveScholarshipChecklist() {
+  const activeUser = currentUser || auth.currentUser;
+  if (!requireFirebase() || !activeUser || !activeScholarshipId) return;
+
+  const selectedDocIds = [...document.querySelectorAll(".apply-doc-check:checked")].map(el => el.value);
+
+  try {
+    await setDoc(doc(db, "users", activeUser.uid, "scholarship_checklists", activeScholarshipId), {
+      scholarshipId: activeScholarshipId,
+      selectedDocIds,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    showMessage("#applyDocumentsMessage", "تم حفظ اختياراتك لهذه المنحة بنجاح.", true);
+    toast("تم حفظ اختيارات المستندات.");
+  } catch (err) {
+    console.error(err);
+    showMessage("#applyDocumentsMessage", "تعذر حفظ الاختيارات. حاول مرة أخرى.");
+  }
 }
 
 $("#searchForm")?.addEventListener("submit", e => { e.preventDefault(); renderScholarships(); });
@@ -616,6 +756,13 @@ $("#fundingFilter")?.addEventListener("change", renderScholarships);
 $("#searchInput")?.addEventListener("input", renderScholarships);
 $("#resetSearch")?.addEventListener("click", resetAllFilters);
 $("#emptyResetSearch")?.addEventListener("click", resetAllFilters);
+
+$("#bannerDots")?.addEventListener("click", event => {
+  const dot = event.target.closest("i[data-banner-index]");
+  if (!dot) return;
+  showBannerSlide(Number(dot.dataset.bannerIndex));
+  startBannerAutoPlay(document.querySelectorAll("#bannerSlider .banner-slide").length);
+});
 
 $("#categoryChips")?.addEventListener("click", event => {
   const btn = event.target.closest("button[data-category]");
@@ -629,6 +776,9 @@ document.querySelectorAll(".category-card").forEach(card => {
   card.addEventListener("click", () => {
     selectedCategory = card.dataset.degree;
     if ($("#degreeFilter")) $("#degreeFilter").value = selectedCategory;
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.classList.toggle("active", chip.dataset.category === selectedCategory);
+    });
     renderScholarships();
   });
 });
@@ -639,15 +789,13 @@ $("#loginOpen")?.addEventListener("click", () => {
   const activeUser = currentUser || auth.currentUser;
   if (activeUser && activeUser.uid === ADMIN_UID) {
     window.location.href = "admin.html";
-    return;
   }
-  openModal("loginModal");
 });
 
 $("#studentAccountOpen")?.addEventListener("click", event => {
   event.stopPropagation();
   const activeUser = currentUser || auth.currentUser;
-  if (activeUser && activeUser.uid !== ADMIN_UID) {
+  if (activeUser) {
     $("#studentAccountDropdown")?.classList.toggle("hidden");
   } else {
     setAuthTab("login");
@@ -709,7 +857,7 @@ $("#studentRegisterForm")?.addEventListener("submit", registerStudent);
 $("#studentLoginForm")?.addEventListener("submit", loginStudent);
 $("#consultationForm")?.addEventListener("submit", submitConsultation);
 $("#quickConsultationForm")?.addEventListener("submit", submitQuickConsultation);
-$("#saveScholarshipDocumentsBtn")?.addEventListener("click", () => toast("تم حفظ الملاحظة."));
+$("#saveScholarshipDocumentsBtn")?.addEventListener("click", saveScholarshipChecklist);
 
 $("#scholarshipGrid")?.addEventListener("click", event => {
   const button = event.target.closest(".apply-scholarship-btn");
