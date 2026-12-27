@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=26">
 
   <style>
     .page-view.hidden { display: none !important; }
@@ -20,16 +20,35 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    .site-header .nav-wrap {
+      gap: 10px;
+    }
+    #mainNav {
+      gap: 4px;
+    }
     #mainNav a {
       white-space: nowrap;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 9px;
+      font-size: 13.5px;
       transition: background .2s ease, color .2s ease;
     }
     #mainNav a.nav-active {
       background: #071629;
       color: #d4af62 !important;
       font-weight: 800;
+    }
+    .nav-actions {
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .nav-actions .btn {
+      white-space: nowrap;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .subpage-top-pad {
       padding-top: 28px;
@@ -931,7 +950,66 @@
 
 <div class="toast" id="toast"></div>
 
-<script type="module" src="app.js?v=25"></script>
+<script>
+  (function () {
+    var VALID_PAGES = {
+      home: "فرصتي | بوابتك إلى المنح الدراسية",
+      scholarships: "المنح الدراسية | فرصتي",
+      categories: "التصنيفات | فرصتي",
+      consultations: "الاستشارات والتواصل | فرصتي",
+      articles: "المقالات والنصائح | فرصتي",
+      about: "من نحن | فرصتي"
+    };
+
+    function getTargetPage() {
+      var h = (window.location.hash || "").replace(/^#/, "").trim();
+      return VALID_PAGES[h] ? h : "home";
+    }
+
+    function openForastiPage(pageName, pushHash) {
+      var target = VALID_PAGES[pageName] ? pageName : "home";
+      document.querySelectorAll(".page-view[data-page]").forEach(function (view) {
+        view.classList.toggle("hidden", view.getAttribute("data-page") !== target);
+      });
+      document.querySelectorAll("#mainNav a[data-page-link]").forEach(function (a) {
+        a.classList.toggle("nav-active", a.getAttribute("data-page-link") === target);
+      });
+      var nav = document.getElementById("mainNav");
+      if (nav) nav.classList.remove("open");
+      document.title = VALID_PAGES[target];
+      if (pushHash) {
+        var nextHash = "#" + target;
+        if (window.location.hash !== nextHash) {
+          history.pushState({ page: target }, "", nextHash);
+        }
+      }
+      window.scrollTo(0, 0);
+    }
+
+    window.openForastiPage = openForastiPage;
+
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest("[data-page-link]");
+      if (link) {
+        event.preventDefault();
+        openForastiPage(link.getAttribute("data-page-link"), true);
+        return;
+      }
+      var catCard = event.target.closest(".category-card[data-degree]");
+      if (catCard) {
+        event.preventDefault();
+        openForastiPage("scholarships", true);
+      }
+    });
+
+    window.addEventListener("hashchange", function () { openForastiPage(getTargetPage(), false); });
+    window.addEventListener("popstate", function () { openForastiPage(getTargetPage(), false); });
+
+    openForastiPage(getTargetPage(), false);
+  })();
+</script>
+
+<script type="module" src="app.js?v=26"></script>
 
 </body>
 </html>
