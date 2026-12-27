@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="لوحة إدارة المنصة - فرصتي">
+  <meta name="theme-color" content="#071629">
+  <title>إدارة المنصة | فرصتي</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=22">
+
+  <style>
+    .hidden { display: none !important; }
+    body { background: #f4f7fb; color: #071629; }
+
+    .admin-topbar { background: #fff; border-bottom: 1px solid #e5ecf4; position: sticky; top: 0; z-index: 30; }
+    .admin-topbar-inner { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .admin-main { padding: 20px 0 90px; display: grid; gap: 16px; }
+
+    .admin-hero {
+      background: radial-gradient(circle at 86% 20%, rgba(212, 175, 98, 0.25), transparent 44%), linear-gradient(125deg, #071629, #102a4c);
+      color: #fff; border-radius: 20px; padding: 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .admin-hero h1 { margin: 4px 0; font-size: clamp(20px, 3vw, 26px); font-weight: 900; color: #fff; }
+    .admin-hero p { margin: 0; color: #d5e2ef; font-size: 13px; }
+
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; background: #fff; padding: 8px; border-radius: 14px; border: 1px solid #e5ecf4; }
+    .admin-tab-btn { border: 0; background: transparent; color: #54687d; padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .admin-tab-btn.active { background: #071629; color: #d4af62; }
+
+    .dash-card { background: #fff; border: 1px solid #e5ecf4; border-radius: 18px; padding: 20px; display: grid; gap: 14px; }
+    .dash-card h2, .dash-card h3, .dash-card h4 { margin: 0; color: #071629; font-weight: 900; }
+    .dash-list { display: grid; gap: 10px; }
+    .dash-item { border: 1px solid #e5ecf4; border-radius: 13px; padding: 13px 15px; background: #fcfdff; display: grid; gap: 6px; }
+    .dash-item strong { color: #071629; font-size: 14px; }
+    .dash-item small { color: #67798c; font-size: 12px; }
+
+    .status-pill { background: #fff6e0; color: #9c680c; border: 1px solid #efd28c; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; margin-right: 6px; }
+    .status-pill.done { background: #e8f8ef; color: #16834a; border-color: #a8e6c3; }
+    .muted { color: #67798c; font-size: 13px; margin: 0; }
+
+    .dash-card textarea, .dash-card input {
+      width: 100%; border: 1px solid #d7e2ed; border-radius: 11px; padding: 10px 12px; font-size: 13px; background: #f9fbfe; outline: 0;
+    }
+  </style>
+</head>
+<body>
+
+<header class="admin-topbar">
+  <div class="container admin-topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">ف</span>
+      <span>فُرصتي<small>لوحة الإدارة</small></span>
+    </a>
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="index.html">عرض الموقع</a>
+      <button class="btn btn-outline" id="logoutBtn" type="button">تسجيل الخروج</button>
+    </div>
+  </div>
+</header>
+
+<main class="container admin-main">
+  <section class="admin-hero">
+    <div>
+      <span class="status-pill done">إدارة المنصة</span>
+      <h1>لوحة تحكم فرصتي</h1>
+      <p id="adminMeta">متابعة الطلاب، المستندات الأساسية، وطلبات كروت العضوية.</p>
+    </div>
+    <a class="btn btn-gold" href="index.html#scholarships">الانتقال للمنح ←</a>
+  </section>
+
+  <div class="admin-tabs" role="tablist">
+    <button class="admin-tab-btn active" type="button" data-admin-tab="students">الطلاب والمستندات</button>
+    <button class="admin-tab-btn" type="button" data-admin-tab="membership">طلبات كروت العضوية</button>
+  </div>
+
+  <section class="dash-card" id="panel-students">
+    <div>
+      <h2>حسابات الطلاب المسجلين</h2>
+      <p class="muted">اختر أي طالب لعرض بياناته الكاملة، مستنداته الأساسية، ملفاته الأخرى، وإضافة ملاحظات الإدارة.</p>
+    </div>
+    <div id="studentsList" class="dash-list"><p class="muted">جارٍ تحميل الطلاب...</p></div>
+  </section>
+
+  <section class="dash-card hidden" id="panel-membership">
+    <div>
+      <h2>طلبات كروت العضوية</h2>
+      <p class="muted">غيّر حالة الطلب إلى (قيد المراجعة / قيد التنفيذ / مكتمل) ليظهر الكرت للطالب فور اعتماده.</p>
+    </div>
+    <div id="membershipRequestsList" class="dash-list"><p class="muted">جارٍ تحميل الطلبات...</p></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="admin.js?v=22"></script>
+</body>
+</html>
