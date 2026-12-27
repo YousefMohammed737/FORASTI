@@ -28,6 +28,15 @@ import {
 const $ = s => document.querySelector(s);
 const ADMIN_UID = "eafNPIQL4RRd3XpsuWERt7I2Hdf1";
 
+const PAGE_TITLES = {
+  home: "فرصتي | بوابتك إلى المنح الدراسية",
+  scholarships: "المنح الدراسية | فرصتي",
+  categories: "التصنيفات | فرصتي",
+  consultations: "الاستشارات والتواصل | فرصتي",
+  articles: "المقالات والنصائح | فرصتي",
+  about: "من نحن | فرصتي"
+};
+
 let scholarships = [];
 let banners = [];
 let selectedCategory = "";
@@ -156,6 +165,36 @@ function isValidEmailFormat(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 }
 
+/* ---------- نظام الصفحات المستقلة ---------- */
+function getPageFromHash() {
+  const raw = window.location.hash.replace(/^#/, "").trim();
+  return Object.prototype.hasOwnProperty.call(PAGE_TITLES, raw) ? raw : "home";
+}
+
+function showPage(pageName, updateHistory = true) {
+  const target = Object.prototype.hasOwnProperty.call(PAGE_TITLES, pageName) ? pageName : "home";
+
+  document.querySelectorAll(".page-view[data-page]").forEach(view => {
+    view.classList.toggle("hidden", view.dataset.page !== target);
+  });
+
+  document.querySelectorAll("#mainNav a[data-page-link]").forEach(link => {
+    link.classList.toggle("nav-active", link.dataset.pageLink === target);
+  });
+
+  $("#mainNav")?.classList.remove("open");
+  document.title = PAGE_TITLES[target];
+
+  if (updateHistory) {
+    const nextHash = `#${target}`;
+    if (window.location.hash !== nextHash) {
+      history.pushState({ page: target }, "", nextHash);
+    }
+  }
+
+  window.scrollTo(0, 0);
+}
+
 document.addEventListener("click", event => {
   const closeBtn = event.target.closest("[data-close]");
   if (closeBtn) {
@@ -164,11 +203,21 @@ document.addEventListener("click", event => {
   }
   if (event.target.classList.contains("modal")) {
     event.target.classList.add("hidden");
+    return;
   }
   if (!event.target.closest(".student-menu-wrap")) {
     closeStudentDropdown();
   }
+
+  const pageLink = event.target.closest("[data-page-link]");
+  if (pageLink) {
+    event.preventDefault();
+    showPage(pageLink.dataset.pageLink, true);
+  }
 });
+
+window.addEventListener("hashchange", () => showPage(getPageFromHash(), false));
+window.addEventListener("popstate", () => showPage(getPageFromHash(), false));
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
@@ -391,7 +440,7 @@ function renderBanners() {
     return `
       <a class="banner-slide ${i !== 0 ? "hidden" : ""}"
         href="${esc(linkHref || "#scholarships")}"
-        ${linkHref ? 'target="_blank" rel="noopener noreferrer"' : ""}
+        ${linkHref ? 'target="_blank" rel="noopener noreferrer"' : 'data-page-link="scholarships"'}
         style="${imgCss ? `background-image:linear-gradient(180deg, rgba(7,22,41,0.18), rgba(7,22,41,0.72)), url('${esc(imgCss)}')` : "background:linear-gradient(125deg,#0d2948,#1767b2)"}">
         <span>${esc(b.title || "فرصة مميزة")}</span>
       </a>
@@ -488,8 +537,7 @@ async function registerStudent(event) {
       email,
       whatsapp,
       country: "",
-      countryCode: "p",
-      studentYear: String(new Date().getFullYear()).slice(-2),
+      studentYear: String(new Date().getFullYear()),
       education: "",
       major: "",
       adminNotes: "",
@@ -756,6 +804,7 @@ $("#fundingFilter")?.addEventListener("change", renderScholarships);
 $("#searchInput")?.addEventListener("input", renderScholarships);
 $("#resetSearch")?.addEventListener("click", resetAllFilters);
 $("#emptyResetSearch")?.addEventListener("click", resetAllFilters);
+$("#showAllScholarshipsBtn")?.addEventListener("click", resetAllFilters);
 
 $("#bannerDots")?.addEventListener("click", event => {
   const dot = event.target.closest("i[data-banner-index]");
@@ -773,13 +822,15 @@ $("#categoryChips")?.addEventListener("click", event => {
 });
 
 document.querySelectorAll(".category-card").forEach(card => {
-  card.addEventListener("click", () => {
+  card.addEventListener("click", event => {
+    event.preventDefault();
     selectedCategory = card.dataset.degree;
     if ($("#degreeFilter")) $("#degreeFilter").value = selectedCategory;
     document.querySelectorAll(".chip").forEach(chip => {
       chip.classList.toggle("active", chip.dataset.category === selectedCategory);
     });
     renderScholarships();
+    showPage("scholarships", true);
   });
 });
 
@@ -868,6 +919,7 @@ $("#scholarshipGrid")?.addEventListener("click", event => {
 if ($("#year")) $("#year").textContent = new Date().getFullYear();
 
 updateAccountButtons(null);
+showPage(getPageFromHash(), false);
 
 if (firebaseReady) {
   onAuthStateChanged(auth, async user => {
