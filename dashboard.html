@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=23">
 
   <style>
     .hidden { display: none !important; }
@@ -132,6 +132,11 @@
     .card-step-item.done { background: #071629; color: #d4af62; border-color: #d4af62; }
     .card-step-item.current { box-shadow: 0 0 0 2px rgba(212, 175, 98, 0.35); }
 
+    .card-waiting-box {
+      width: 100%; max-width: 620px; background: #fcfdff; border: 1px dashed #c8d7e6;
+      border-radius: 16px; padding: 18px; text-align: center; color: #54687d; font-size: 13px; font-weight: 700;
+    }
+
     .membership-wrap { display: grid; justify-items: center; gap: 16px; }
     .membership-card {
       width: 100%; max-width: 620px; aspect-ratio: 1.586 / 1;
@@ -187,9 +192,11 @@
     .membership-stat strong { display: flex; align-items: center; gap: 6px; font-size: clamp(12.5px, 2vw, 17px); font-weight: 900; color: #fff; margin-top: 2px; }
     .status-dot-gold { width: 10px; height: 10px; border-radius: 50%; background: #e8b948; box-shadow: 0 0 8px #e8b948; display: inline-block; }
     .qr-frame {
-      background: #fff; padding: 6px; border-radius: 12px; border: 2px solid #d4af62;
+      background: #fff; padding: 5px; border-radius: 12px; border: 2px solid #d4af62;
       width: 74px; height: 74px; flex-shrink: 0; box-shadow: 0 8px 20px rgba(0,0,0,.35); z-index: 3;
+      display: flex; align-items: center; justify-content: center;
     }
+    .qr-frame svg { width: 100%; height: 100%; display: block; }
     .membership-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
     @media (max-width: 760px) {
@@ -215,7 +222,7 @@
       body * { visibility: hidden; }
       #panel-membership, #panel-membership * { visibility: visible; }
       #panel-membership { position: fixed; inset: 0; border: 0; box-shadow: none; }
-      .membership-actions, .card-workflow { display: none !important; }
+      .membership-actions, .card-workflow, .card-waiting-box { display: none !important; }
     }
   </style>
 </head>
@@ -355,6 +362,10 @@
         </div>
       </div>
 
+      <div class="card-waiting-box" id="cardWaitingNote">
+        سيظهر كرت العضوية الرقمي وأزرار الطباعة هنا تلقائياً فور اعتماد الإدارة لطلبك.
+      </div>
+
       <div class="membership-card hidden" id="membershipCardFrame">
         <div class="membership-top">
           <div class="membership-brand-wrap">
@@ -467,6 +478,7 @@
     chevron?.classList.toggle("rotated", !isHidden);
   });
 </script>
-<script type="module" src="dashboard.js?v=21"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script type="module" src="dashboard.js?v=23"></script>
 </body>
 </html>
