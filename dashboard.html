@@ -2,148 +2,208 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="description" content="لوحة تحكم الطالب - منصة فرصتي">
-  <meta name="theme-color" content="#071629">
+  <meta name="theme-color" content="#0b1b36">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="فُرصتي">
   <title>ملفي الدراسي | فرصتي</title>
 
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-512.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=24">
 
   <style>
+    *, *::before, *::after { box-sizing: border-box; }
     .hidden { display: none !important; }
-    body { background: #f4f7fb; color: #071629; }
+    html, body { max-width: 100%; overflow-x: clip; margin: 0; }
+    body {
+      font-family: "Cairo", system-ui, sans-serif;
+      color: #0b1b36;
+      background:
+        radial-gradient(620px circle at 90% 4%, rgba(56, 189, 248, 0.2), transparent 58%),
+        radial-gradient(540px circle at 8% 18%, rgba(247, 223, 153, 0.3), transparent 56%),
+        linear-gradient(180deg, #f8fbff 0%, #eef4ff 60%, #f6f9ff 100%) !important;
+      min-height: 100vh;
+    }
 
-    .dash-topbar { background: #fff; border-bottom: 1px solid #e5ecf4; position: sticky; top: 0; z-index: 30; }
-    .dash-topbar-inner { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .dash-main { padding: 20px 0 95px; display: grid; gap: 14px; }
+    /* منع التمدد الأفقي داخل الشبكات والفلكس نهائياً */
+    .container { width: min(1060px, calc(100% - 24px)) !important; max-width: 100% !important; margin-inline: auto !important; padding-inline: 0 !important; }
+    .dash-main, .dash-main > *, .dash-card, .dash-card > *, .doc-box, .doc-box > *, .doc-list, .doc-list > *, .doc-row, .doc-meta {
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
 
-    .readiness-strip { background: #fff; border: 1px solid #e5ecf4; border-radius: 16px; padding: 14px 18px; display: grid; gap: 8px; }
-    .readiness-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; color: #071629; }
-    .readiness-bar { height: 8px; border-radius: 999px; background: #e8eef5; overflow: hidden; }
-    .readiness-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #d4af62, #f2d38b); transition: width .35s ease; }
+    /* الهيدر الزجاجي اللامع */
+    .dash-topbar {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 22px rgba(11, 27, 54, 0.05);
+      position: sticky; top: 0; z-index: 40;
+    }
+    .dash-topbar-inner { min-height: 64px; padding: 8px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .dash-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+    .dash-brand-logo {
+      width: 40px; height: 40px; border-radius: 12px; overflow: hidden; flex-shrink: 0;
+      background: linear-gradient(135deg, #0b1b36, #1d4ed8);
+      border: 1.5px solid rgba(214, 164, 62, 0.72);
+      box-shadow: 0 6px 16px rgba(11, 27, 54, 0.18);
+      display: grid; place-items: center;
+    }
+    .dash-brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dash-brand-fb { color: #f7df99; font-size: 18px; font-weight: 900; display: none; }
+    .dash-brand-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+    .dash-brand-text strong { font-size: 16.5px; font-weight: 900; color: #0b1b36; }
+    .dash-brand-text small { font-size: 11px; font-weight: 700; color: #5a6e8a; }
+    .dash-top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .dash-top-actions .btn { padding: 7px 13px !important; font-size: 12.5px !important; border-radius: 11px !important; min-height: 36px; }
 
+    .dash-main { padding: 16px 0 110px; display: grid; gap: 14px; }
+
+    /* شريط الجاهزية الزجاجي */
+    .readiness-strip {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid #fff;
+      border-radius: 18px; padding: 14px 16px; display: grid; gap: 8px;
+      box-shadow: 0 10px 26px rgba(11, 27, 54, 0.05);
+    }
+    .readiness-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; color: #0b1b36; gap: 8px; }
+    .readiness-bar { height: 9px; border-radius: 999px; background: #e6eef8; overflow: hidden; }
+    .readiness-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #1d4ed8, #d6a43e, #f7df99); border-radius: 999px; transition: width .35s ease; }
+
+    /* بطاقة الترحيب الملكية */
     .student-id-card {
-      background: radial-gradient(circle at 14% 25%, rgba(212, 175, 98, 0.24), transparent 44%), linear-gradient(125deg, #071629, #0f294a 62%, #173d6b);
-      color: #f5f1e8; border-radius: 20px; padding: 22px; border: 1px solid rgba(212, 175, 98, 0.38);
+      background:
+        radial-gradient(280px circle at 12% 20%, rgba(247, 223, 153, 0.28), transparent 58%),
+        radial-gradient(260px circle at 88% 85%, rgba(56, 189, 248, 0.24), transparent 58%),
+        linear-gradient(130deg, #071629, #102b54 58%, #183f7a);
+      color: #f5f1e8; border-radius: 22px; padding: 20px;
+      border: 1.5px solid rgba(247, 223, 153, 0.45);
+      box-shadow: 0 18px 40px rgba(7, 22, 41, 0.2);
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
-    .student-profile-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .avatar-wrap { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
-    .avatar-img, .avatar-fallback {
-      width: 84px; height: 84px; border-radius: 50%; border: 2.5px solid #d4af62; background: #0b203b;
-    }
+    .student-profile-head { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+    .student-info-col { min-width: 0; flex: 1; }
+    .avatar-wrap { position: relative; width: 74px; height: 74px; flex-shrink: 0; }
+    .avatar-img, .avatar-fallback { width: 74px; height: 74px; border-radius: 50%; border: 2.5px solid #e6bf67; background: #0b203b; }
     .avatar-img { object-fit: cover; display: block; }
-    .avatar-fallback { color: #d4af62; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; }
+    .avatar-fallback { color: #f7df99; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; }
     .avatar-upload-btn {
-      position: absolute; bottom: -2px; left: -2px; z-index: 5; width: 32px; height: 32px; border-radius: 50%;
-      border: 2px solid #071629; background: #d4af62; color: #071629; font-size: 14px; font-weight: 900;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      position: absolute; bottom: -2px; left: -2px; z-index: 5; width: 30px; height: 30px; border-radius: 50%;
+      border: 2px solid #071629; background: #e6bf67; color: #071629; font-size: 13px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
     }
-    .student-id-card h1 { margin: 0 0 4px; font-size: clamp(20px, 3vw, 26px); font-weight: 900; color: #fff; }
-    .student-sub { color: #d5e2ef; font-size: 13px; margin: 0 0 8px; }
+    .student-id-card h1 { margin: 0 0 4px; font-size: clamp(17px, 2.6vw, 24px); font-weight: 900; color: #fff; line-height: 1.3; overflow-wrap: anywhere; }
+    .student-sub { color: #cde0f5; font-size: 12.5px; margin: 0 0 8px; overflow-wrap: anywhere; }
     .student-code-pill {
-      display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(212,175,98,0.35); color: #f5f1e8; padding: 5px 12px; border-radius: 10px; font-size: 12px; font-weight: 800;
-      direction: ltr;
+      display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(247,223,153,0.42); color: #f7df99; padding: 4px 12px; border-radius: 10px;
+      font-size: 12px; font-weight: 800; direction: ltr;
     }
 
-    .dash-tabs { display: grid; gap: 6px; background: #fff; padding: 8px; border-radius: 16px; border: 1px solid #e5ecf4; }
+    /* التبويبات الأفقية السريعة */
+    .dash-tabs {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
+      background: rgba(255, 255, 255, 0.9); padding: 7px; border-radius: 16px;
+      border: 1.5px solid #fff; box-shadow: 0 8px 24px rgba(11, 27, 54, 0.05);
+    }
     .dash-tab-btn {
-      width: 100%; border: 1px solid transparent; background: #f9fbfe; color: #364b61;
-      padding: 12px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 800; text-align: right; cursor: pointer;
+      border: 1px solid transparent; background: #f4f8ff; color: #364b61;
+      padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 800;
+      text-align: center; cursor: pointer; white-space: nowrap; transition: all .2s ease;
     }
-    .dash-tab-btn.active { background: #eaf2fb; border-color: #1767b2; color: #0e3d6b; }
+    .dash-tab-btn.active {
+      background: linear-gradient(135deg, #0b1b36, #1a3d78);
+      color: #f7df99; box-shadow: 0 6px 16px rgba(11, 27, 54, 0.2);
+    }
 
+    /* بطاقة رحلة المستندات */
     .journey-card {
-      background: radial-gradient(circle at 85% 20%, rgba(212, 175, 98, 0.2), transparent 45%), linear-gradient(130deg, #071629, #102b4e);
-      color: #fff; border-radius: 18px; padding: 20px; display: grid; gap: 16px;
+      background: radial-gradient(circle at 85% 20%, rgba(247, 223, 153, 0.22), transparent 48%), linear-gradient(130deg, #071629, #13315e);
+      color: #fff; border-radius: 18px; padding: 18px; display: grid; gap: 14px;
+      border: 1px solid rgba(247, 223, 153, 0.35);
     }
     .journey-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .journey-counter { background: rgba(212,175,98,0.16); border: 1px solid rgba(212,175,98,0.45); color: #f2d38b; border-radius: 12px; padding: 8px 14px; font-weight: 900; text-align: center; }
-    .journey-steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-    .journey-step { border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 10px 6px; text-align: center; font-size: 11.5px; font-weight: 800; color: #cbd9e8; }
-    .journey-step.done { background: rgba(212,175,98,0.2); border-color: #d4af62; color: #fff; }
+    .journey-counter { background: rgba(247,223,153,0.16); border: 1px solid rgba(247,223,153,0.45); color: #f7df99; border-radius: 12px; padding: 7px 14px; font-weight: 900; text-align: center; }
+    .journey-steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+    .journey-step { border: 1px solid rgba(255,255,255,0.2); border-radius: 11px; padding: 9px 4px; text-align: center; font-size: 11.5px; font-weight: 800; color: #cbd9e8; }
+    .journey-step.done { background: rgba(247,223,153,0.22); border-color: #e6bf67; color: #fff; }
 
-    .dash-card { background: #fff; border: 1px solid #e5ecf4; border-radius: 18px; padding: 20px; display: grid; gap: 16px; }
-    .dash-card h2, .dash-card h3 { margin: 0; color: #071629; font-weight: 900; }
+    /* البطاقات الزجاجية */
+    .dash-card {
+      background: rgba(255, 255, 255, 0.92); border: 1.5px solid #fff;
+      border-radius: 20px; padding: 18px; display: grid; gap: 14px;
+      box-shadow: 0 12px 32px rgba(11, 27, 54, 0.06);
+    }
+    .dash-card h2, .dash-card h3 { margin: 0; color: #0b1b36; font-weight: 900; font-size: clamp(16.5px, 2.2vw, 20px); }
     .dash-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .dash-card label { display: grid; gap: 6px; font-size: 12.5px; font-weight: 800; color: #3c5066; }
+    .dash-card label { display: grid; gap: 5px; font-size: 12.5px; font-weight: 800; color: #3c5066; }
     .dash-card input, .dash-card select, .dash-card textarea {
-      width: 100%; border: 1px solid #d7e2ed; border-radius: 11px; padding: 10px 12px; font-size: 13px; background: #f9fbfe; outline: 0;
+      width: 100%; border: 1.5px solid #dbe5f2; border-radius: 11px; padding: 10px 12px;
+      font-size: 13px; background: #f9fbff; outline: 0; max-width: 100%;
     }
+    .dash-card input:focus, .dash-card select:focus, .dash-card textarea:focus { border-color: #d6a43e; background: #fff; }
 
-    .doc-box { border: 1px solid #e6edf5; border-radius: 16px; padding: 16px; background: #fcfdff; display: grid; gap: 12px; }
-    .doc-box-toggle {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      width: 100%; background: transparent; border: 0; padding: 0; text-align: right; cursor: pointer;
-    }
-    .doc-box-chevron { font-size: 18px; font-weight: 900; color: #071629; transition: transform .2s ease; }
+    /* قائمة المستندات بدون تمدد أفقي */
+    .doc-box { border: 1px solid #e6eef8; border-radius: 16px; padding: 14px; background: #fbfdff; display: grid; gap: 12px; }
+    .doc-box-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; background: transparent; border: 0; padding: 0; text-align: right; cursor: pointer; }
+    .doc-box-chevron { font-size: 18px; font-weight: 900; color: #0b1b36; transition: transform .2s ease; }
     .doc-box-chevron.rotated { transform: rotate(180deg); }
 
     .doc-list { display: grid; gap: 10px; }
     .doc-row {
-      position: relative; border: 1px solid #e5ecf4; border-radius: 14px; padding: 14px 16px; background: #fff;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: relative; border: 1px solid #e5edf7; border-radius: 14px; padding: 12px 14px; background: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .doc-meta { flex: 1; min-width: 0; }
-    .doc-row strong { display: block; font-size: 14.5px; color: #071629; }
-    .doc-row small { display: block; font-size: 12px; color: #67798c; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .doc-meta { flex: 1 1 180px; min-width: 0; }
+    .doc-row strong { display: block; font-size: 14px; color: #0b1b36; overflow-wrap: anywhere; }
+    .doc-row small { display: block; font-size: 11.5px; color: #64788e; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 
-    .doc-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; position: relative; }
-    .status-pill { background: #fff6e0; color: #9c680c; border: 1px solid #efd28c; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+    .doc-controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; position: relative; margin-right: auto; }
+    .status-pill { background: #fff6e0; color: #9c680c; border: 1px solid #efd28c; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
     .status-pill.done { background: #e8f8ef; color: #16834a; border-color: #a8e6c3; }
 
     .icon-btn {
-      width: 36px; height: 36px; border-radius: 10px; border: 1px solid #d7e2ed; background: #f8fbfe;
-      color: #071629; font-size: 17px; font-weight: 900; cursor: pointer;
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid #d7e2ed; background: #f8fbfe;
+      color: #0b1b36; font-size: 16px; font-weight: 900; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; line-height: 1;
     }
-    .icon-btn:hover { border-color: #d4af62; background: #fff9ec; }
+    .icon-btn:hover { border-color: #d6a43e; background: #fff9ec; }
 
     .doc-popover {
-      position: absolute; top: 44px; left: 0; min-width: 190px; background: #fff; border: 1px solid #dce5ef;
+      position: absolute; top: 40px; left: 0; min-width: 185px; background: #fff; border: 1px solid #dce5ef;
       border-radius: 13px; box-shadow: 0 16px 34px rgba(7,22,41,0.18); padding: 6px;
       display: none; flex-direction: column; gap: 2px; z-index: 80;
     }
     .doc-popover.open { display: flex; }
-    .doc-pop-item {
-      width: 100%; border: 0; background: transparent; text-align: right; padding: 10px 12px;
-      border-radius: 9px; font-size: 13px; font-weight: 800; color: #071629; cursor: pointer; text-decoration: none; display: block;
-    }
+    .doc-pop-item { width: 100%; border: 0; background: transparent; text-align: right; padding: 9px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 800; color: #0b1b36; cursor: pointer; text-decoration: none; display: block; }
     .doc-pop-item:hover { background: #f3f7fb; }
     .doc-pop-item.danger { color: #c0392b; }
-    .doc-pop-item.danger:hover { background: #fff2f2; }
 
     .other-form-row { display: grid; grid-template-columns: 1.2fr 1.2fr auto; gap: 10px; align-items: center; }
-    .muted { color: #67798c; font-size: 13px; margin: 0; }
+    .muted { color: #64788e; font-size: 12.5px; margin: 0; line-height: 1.6; }
 
-    .card-workflow {
-      width: 100%; max-width: 660px; background: #f8fbfe; border: 1px solid #dce5ef;
-      border-radius: 16px; padding: 14px 16px; display: grid; gap: 12px;
-    }
-    .card-workflow-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .card-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .card-step-item {
-      border: 1px solid #d7e2ed; border-radius: 11px; padding: 9px 8px; text-align: center;
-      font-size: 12px; font-weight: 800; color: #54687d; background: #fff;
-    }
-    .card-step-item.done { background: #071629; color: #d4af62; border-color: #d4af62; }
-    .card-step-item.current { box-shadow: 0 0 0 2px rgba(212, 175, 98, 0.35); }
+    /* مراحل طلب كرت العضوية */
+    .card-workflow { width: 100%; max-width: 660px; background: #f7faff; border: 1px solid #dce6f3; border-radius: 16px; padding: 14px; display: grid; gap: 12px; }
+    .card-workflow-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .card-step-item { border: 1px solid #d7e2ed; border-radius: 11px; padding: 8px 5px; text-align: center; font-size: 11.5px; font-weight: 800; color: #54687d; background: #fff; }
+    .card-step-item.done { background: #071629; color: #e6bf67; border-color: #d4af62; }
+    .card-step-item.current { box-shadow: 0 0 0 2px rgba(212, 175, 98, 0.38); }
+    .card-waiting-box { width: 100%; max-width: 660px; background: #fcfdff; border: 1px dashed #c8d7e6; border-radius: 16px; padding: 16px; text-align: center; color: #54687d; font-size: 12.5px; font-weight: 700; }
 
-    .card-waiting-box {
-      width: 100%; max-width: 660px; background: #fcfdff; border: 1px dashed #c8d7e6;
-      border-radius: 16px; padding: 18px; text-align: center; color: #54687d; font-size: 13px; font-weight: 700;
-    }
-
-    /* ---------- بطاقة العضوية الاحترافية ---------- */
-    .membership-wrap { display: grid; justify-items: center; gap: 16px; }
+    /* ---------- بطاقة العضوية الاحترافية (محفوظة بدقة 100%) ---------- */
+    .membership-wrap { display: grid; justify-items: center; gap: 14px; width: 100%; }
     .membership-card {
       width: 100%; max-width: 660px; aspect-ratio: 1.586 / 1;
-      container-type: inline-size;
-      direction: ltr; text-align: left;
+      container-type: inline-size; direction: ltr; text-align: left;
       border-radius: 3.6cqw; color: #f5f1e8;
       background:
         radial-gradient(circle at 22% 46%, rgba(212, 175, 98, 0.24), transparent 36%),
@@ -152,116 +212,60 @@
       border: 1.5px solid rgba(226, 192, 114, 0.72);
       box-shadow: 0 22px 46px rgba(4, 15, 30, 0.34), inset 0 0 0 1px rgba(255, 232, 176, 0.22);
       position: relative; overflow: hidden;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
-    .card-bg-img {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; z-index: 0; pointer-events: none;
-    }
+    .card-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
     .membership-card.has-bg-img .card-fallback-decor { display: none !important; }
-
-    /* زخارف بديلة تظهر فقط إذا لم تُرفع صورة card-bg.png */
-    .card-ribbon-top {
-      position: absolute; top: -4cqw; left: -6cqw; width: 28cqw; height: 11cqw;
-      background: linear-gradient(135deg, #f8df9c, #c89436 60%, #7d5616);
-      transform: rotate(-28deg); opacity: .94; z-index: 1; pointer-events: none;
-    }
-    .card-ribbon-bottom {
-      position: absolute; bottom: -5cqw; right: -4cqw; width: 44cqw; height: 10cqw;
-      background: linear-gradient(90deg, #986b1e, #f7df9b 55%, #c59132);
-      transform: rotate(-16deg); opacity: .94; z-index: 1; pointer-events: none;
-    }
-    .card-top-brand {
-      position: absolute; top: 8%; right: 4.5%; z-index: 2;
-      display: flex; align-items: center; gap: 2.2cqw;
-    }
+    .card-ribbon-top { position: absolute; top: -4cqw; left: -6cqw; width: 28cqw; height: 11cqw; background: linear-gradient(135deg, #f8df9c, #c89436 60%, #7d5616); transform: rotate(-28deg); opacity: .94; z-index: 1; pointer-events: none; }
+    .card-ribbon-bottom { position: absolute; bottom: -5cqw; right: -4cqw; width: 44cqw; height: 10cqw; background: linear-gradient(90deg, #986b1e, #f7df9b 55%, #c59132); transform: rotate(-16deg); opacity: .94; z-index: 1; pointer-events: none; }
+    .card-top-brand { position: absolute; top: 8%; right: 4.5%; z-index: 2; display: flex; align-items: center; gap: 2.2cqw; }
     .membership-brand { font-size: 4.7cqw; font-weight: 900; letter-spacing: 0.25cqw; color: #fff; line-height: 1; }
     .membership-divider { width: 1.5px; height: 7.2cqw; background: linear-gradient(180deg, transparent, #e8c373, transparent); }
-    .membership-emblem-mini {
-      width: 9.2cqw; height: 9.2cqw; border-radius: 50%; border: 1.5px solid #e8c373;
-      background: rgba(5, 17, 32, 0.85); display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 14px rgba(212, 175, 98, 0.35);
-    }
+    .membership-emblem-mini { width: 9.2cqw; height: 9.2cqw; border-radius: 50%; border: 1.5px solid #e8c373; background: rgba(5, 17, 32, 0.85); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 14px rgba(212, 175, 98, 0.35); }
     .membership-emblem-mini svg { width: 65%; height: 65%; }
-    .card-left-emblem {
-      position: absolute; left: 5.5%; top: 15%; width: 31cqw; height: 31cqw; z-index: 2;
-      border-radius: 50%; border: 2px solid #e8c373;
-      background: radial-gradient(circle, rgba(212,175,98,0.22), rgba(5,17,32,0.88) 72%);
-      box-shadow: 0 0 28px rgba(212,175,98,0.32); display: flex; align-items: center; justify-content: center;
-    }
+    .card-left-emblem { position: absolute; left: 5.5%; top: 15%; width: 31cqw; height: 31cqw; z-index: 2; border-radius: 50%; border: 2px solid #e8c373; background: radial-gradient(circle, rgba(212,175,98,0.22), rgba(5,17,32,0.88) 72%); box-shadow: 0 0 28px rgba(212,175,98,0.32); display: flex; align-items: center; justify-content: center; }
     .card-left-emblem svg { width: 84%; height: 84%; }
-
-    /* النصوص المتغيرة بتوزيع مطابق تماماً للتصميم المرجعي */
-    .card-identity-block {
-      position: absolute; left: 43%; right: 5.5%; top: 38.5%; z-index: 3;
-      text-align: right;
-    }
-    .membership-name {
-      font-size: 3.7cqw; font-weight: 900; color: #fff; letter-spacing: 0.1cqw;
-      text-transform: uppercase; line-height: 1.2;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
-    }
-    .membership-gold-line {
-      height: 2px; width: 100%; margin: 1.3cqw 0 1cqw;
-      background: linear-gradient(90deg, rgba(232,195,115,0.18), #f5da96 75%, #fff3cf);
-      box-shadow: 0 0 10px rgba(245, 218, 150, 0.5);
-    }
+    .card-identity-block { position: absolute; left: 43%; right: 5.5%; top: 38.5%; z-index: 3; text-align: right; }
+    .membership-name { font-size: 3.7cqw; font-weight: 900; color: #fff; letter-spacing: 0.1cqw; text-transform: uppercase; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55); }
+    .membership-gold-line { height: 2px; width: 100%; margin: 1.3cqw 0 1cqw; background: linear-gradient(90deg, rgba(232,195,115,0.18), #f5da96 75%, #fff3cf); box-shadow: 0 0 10px rgba(245, 218, 150, 0.5); }
     .membership-sub { font-size: 2.55cqw; font-weight: 700; color: #ebc777; letter-spacing: 0.05cqw; }
-
-    .card-stats-block {
-      position: absolute; left: 3.5%; right: 27%; bottom: 8%; z-index: 3;
-      display: grid; grid-template-columns: 1.35fr 1fr 1.15fr; align-items: center;
-      text-align: center;
-    }
+    .card-stats-block { position: absolute; left: 3.5%; right: 27%; bottom: 8%; z-index: 3; display: grid; grid-template-columns: 1.35fr 1fr 1.15fr; align-items: center; text-align: center; }
     .membership-stat { position: relative; padding: 0 1.2cqw; }
-    .membership-stat:not(:last-child)::after {
-      content: ""; position: absolute; right: 0; top: 8%; bottom: 8%; width: 1.5px;
-      background: linear-gradient(180deg, transparent, #e8c373, transparent);
-    }
-    .membership-stat span {
-      display: block; font-size: 1.85cqw; letter-spacing: 0.14cqw;
-      color: #b8cde2; text-transform: uppercase; font-weight: 600;
-    }
-    .membership-stat strong {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.9cqw;
-      font-size: 2.55cqw; font-weight: 900; color: #fff; margin-top: 0.5cqw; white-space: nowrap;
-    }
+    .membership-stat:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 8%; bottom: 8%; width: 1.5px; background: linear-gradient(180deg, transparent, #e8c373, transparent); }
+    .membership-stat span { display: block; font-size: 1.85cqw; letter-spacing: 0.14cqw; color: #b8cde2; text-transform: uppercase; font-weight: 600; }
+    .membership-stat strong { display: inline-flex; align-items: center; justify-content: center; gap: 0.9cqw; font-size: 2.55cqw; font-weight: 900; color: #fff; margin-top: 0.5cqw; white-space: nowrap; }
     .membership-stat strong.status-gold-val { color: #f2c65a; }
-    .status-dot-gold {
-      width: 1.8cqw; height: 1.8cqw; border-radius: 50%;
-      background: #f2c65a; box-shadow: 0 0 8px #f2c65a; display: inline-block; flex-shrink: 0;
-    }
-
-    .qr-frame {
-      position: absolute; right: 5.5%; bottom: 9.5%; z-index: 4;
-      background: #fff; padding: 1.1cqw; border-radius: 2.2cqw;
-      border: 2.5px solid #e8c373;
-      width: 17.5cqw; height: 17.5cqw;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-      display: flex; align-items: center; justify-content: center;
-    }
+    .status-dot-gold { width: 1.8cqw; height: 1.8cqw; border-radius: 50%; background: #f2c65a; box-shadow: 0 0 8px #f2c65a; display: inline-block; flex-shrink: 0; }
+    .qr-frame { position: absolute; right: 5.5%; bottom: 9.5%; z-index: 4; background: #fff; padding: 1.1cqw; border-radius: 2.2cqw; border: 2.5px solid #e8c373; width: 17.5cqw; height: 17.5cqw; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center; }
     .qr-frame svg { width: 100%; height: 100%; display: block; }
+    .membership-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: 100%; }
 
-    .membership-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-
+    /* تجاوب دقيق للجوال */
     @media (max-width: 760px) {
       .dash-grid-2, .other-form-row { grid-template-columns: 1fr; }
+      .dash-tabs {
+        display: flex; flex-wrap: nowrap; overflow-x: auto;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; padding: 6px;
+      }
+      .dash-tabs::-webkit-scrollbar { display: none; }
+      .dash-tab-btn { flex: 0 0 auto; padding: 9px 14px; font-size: 12.5px; }
+      .student-id-card { padding: 16px; }
+      .student-id-card > .btn { width: 100%; justify-content: center; }
+      .avatar-wrap, .avatar-img, .avatar-fallback { width: 64px; height: 64px; }
       .journey-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .doc-row { padding: 12px; }
+      .dash-card { padding: 14px; }
+      .doc-box { padding: 12px; }
+      .doc-row { padding: 11px 12px; }
+      .doc-meta { flex: 1 1 100%; }
+      .doc-controls { width: 100%; justify-content: flex-end; padding-top: 6px; border-top: 1px solid #f1f5fb; }
+      .membership-actions .btn { flex: 1 1 100%; }
     }
 
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body * { visibility: hidden; }
       #membershipCardFrame, #membershipCardFrame * { visibility: visible; }
-      #membershipCardFrame {
-        position: fixed !important; left: 50% !important; top: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        width: 160mm !important; max-width: none !important;
-        margin: 0 !important; box-shadow: none !important;
-      }
+      #membershipCardFrame { position: fixed !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; width: 160mm !important; max-width: none !important; margin: 0 !important; box-shadow: none !important; }
       .membership-actions, .card-workflow, .card-waiting-box { display: none !important; }
     }
   </style>
@@ -270,11 +274,17 @@
 
 <header class="dash-topbar">
   <div class="container dash-topbar-inner">
-    <a class="brand" href="index.html">
-      <span class="brand-mark">ف</span>
-      <span>فُرصتي<small>ملفي الدراسي</small></span>
+    <a class="dash-brand" href="index.html">
+      <span class="dash-brand-logo">
+        <img src="icon-512.png" alt="شعار فرصتي" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <span class="dash-brand-fb">ف</span>
+      </span>
+      <span class="dash-brand-text">
+        <strong>فُرصتي</strong>
+        <small>ملفي الدراسي</small>
+      </span>
     </a>
-    <div class="nav-actions">
+    <div class="dash-top-actions">
       <a class="btn btn-outline" href="index.html">الموقع</a>
       <button class="btn btn-outline" id="logoutBtn" type="button">خروج</button>
     </div>
@@ -299,7 +309,7 @@
         <button type="button" class="avatar-upload-btn" id="avatarUploadBtn" title="رفع صورة شخصية">📷</button>
         <input type="file" id="avatarFileInput" accept="image/png,image/jpeg,image/webp" class="hidden">
       </div>
-      <div>
+      <div class="student-info-col">
         <h1 id="studentGreeting">مرحباً بك في فرصتي</h1>
         <p class="student-sub" id="studentMeta">طالب • غزة</p>
         <span class="student-code-pill" id="studentCodeBadge">FRS-2026-0001</span>
@@ -324,7 +334,7 @@
           <p class="muted" style="color:#c8dced;">أكمل أوراقك الأساسية لتكون جاهزاً للتقديم على المنح.</p>
         </div>
         <div class="journey-counter">
-          <strong id="coreDocsCounter" style="font-size:20px;display:block;">0/6</strong>
+          <strong id="coreDocsCounter" style="font-size:19px;display:block;">0/6</strong>
           <small style="font-size:11px;">مستندات مرفوعة</small>
         </div>
       </div>
@@ -352,7 +362,7 @@
           <h3>ملفات أخرى</h3>
           <p class="muted">شهادات لغة، دورات، خطابات توصية، خطاب نية، أو أي وثيقة إضافية.</p>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
           <span class="status-pill" id="otherDocsCounter">0 مرفوع</span>
           <span class="doc-box-chevron" id="otherChevron">⌄</span>
         </div>
@@ -408,10 +418,8 @@
 
       <div class="membership-card hidden" id="membershipCardFrame">
         <img id="cardBgImage" src="card-bg.png" class="card-bg-img hidden" alt="">
-
         <div class="card-ribbon-top card-fallback-decor"></div>
         <div class="card-ribbon-bottom card-fallback-decor"></div>
-
         <div class="card-top-brand card-fallback-decor">
           <span class="membership-brand">FORASTI</span>
           <span class="membership-divider"></span>
@@ -423,7 +431,6 @@
             </svg>
           </span>
         </div>
-
         <div class="card-left-emblem card-fallback-decor" aria-hidden="true">
           <svg viewBox="0 0 120 120" fill="none">
             <circle cx="60" cy="60" r="50" stroke="#e8c373" stroke-width="2.5"/>
@@ -433,28 +440,16 @@
             <path d="M84 52H98V66" stroke="#f5da96" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-
         <div class="card-identity-block">
           <div class="membership-name" id="cardStudentName">STUDENT NAME</div>
           <div class="membership-gold-line"></div>
           <div class="membership-sub">FORASTI member</div>
         </div>
-
         <div class="card-stats-block">
-          <div class="membership-stat">
-            <span>ID</span>
-            <strong id="cardStudentId">FRS-2026-0001</strong>
-          </div>
-          <div class="membership-stat">
-            <span>STATUS</span>
-            <strong class="status-gold-val"><i class="status-dot-gold"></i><span id="cardVerifyStatus">ACTIVE</span></strong>
-          </div>
-          <div class="membership-stat">
-            <span>SINCE</span>
-            <strong id="cardSinceDate">27/12/2026</strong>
-          </div>
+          <div class="membership-stat"><span>ID</span><strong id="cardStudentId">FRS-2026-0001</strong></div>
+          <div class="membership-stat"><span>STATUS</span><strong class="status-gold-val"><i class="status-dot-gold"></i><span id="cardVerifyStatus">ACTIVE</span></strong></div>
+          <div class="membership-stat"><span>SINCE</span><strong id="cardSinceDate">27/12/2026</strong></div>
         </div>
-
         <div class="qr-frame" id="membershipQrBox" aria-label="رمز التحقق"></div>
       </div>
 
