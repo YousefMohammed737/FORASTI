@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="فرصتي - منصتك المضيئة لاكتشاف المنح الدراسية وتجهيز ملفك الأكاديمي حول العالم">
+  <meta name="theme-color" content="#0b1b36">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="فُرصتي">
+  <title>فرصتي | بوابتك إلى المنح الدراسية</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-512.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="home.css?v=1">
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#home" data-page-link="home">
+      <span class="brand-logo">
+        <img src="icon-512.png" alt="شعار فرصتي" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <span class="brand-fallback">ف</span>
+      </span>
+      <span class="brand-meta">
+        <strong>فُرصتي</strong>
+        <small>بوابتك المضيئة للمنح الدولية</small>
+      </span>
+    </a>
+
+    <nav id="mainNav" aria-label="أقسام المنصة">
+      <a href="#home" data-page-link="home" class="nav-active">الرئيسية</a>
+      <a href="#scholarships" data-page-link="scholarships">المنح الدراسية</a>
+      <a href="#categories" data-page-link="categories">التصنيفات</a>
+      <a href="#consultations" data-page-link="consultations">الاستشارات</a>
+      <a href="#articles" data-page-link="articles">الأدلة والمقالات</a>
+      <a href="#about" data-page-link="about">من نحن</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="student-menu-wrap">
+        <button class="btn btn-outline" id="studentAccountOpen" type="button">
+          <i class="fa-regular fa-user"></i> حساب الطالب
+        </button>
+        <div class="student-dropdown hidden" id="studentAccountDropdown">
+          <a href="dashboard.html"><i class="fa-solid fa-id-card"></i> لوحتي وبطاقتي</a>
+          <button type="button" id="homeStudentLogoutBtn"><i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل الخروج</button>
+        </div>
+      </div>
+      <button class="btn btn-outline hidden" id="loginOpen" type="button">لوحة الإدارة</button>
+      <a class="btn btn-primary btn-shine" href="#scholarships" data-page-link="scholarships">اكتشف المنح ←</a>
+      <button class="mobile-menu-btn" id="menuToggle" type="button" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer hidden" id="mobileDrawer">
+  <div class="mobile-drawer-panel">
+    <div class="drawer-head">
+      <strong style="font-size:15.5px;">أقسام منصة فُرصتي</strong>
+      <button type="button" class="mobile-menu-btn" style="display:grid;" id="closeMobileDrawer">×</button>
+    </div>
+    <div class="drawer-links">
+      <a href="#home" data-page-link="home" data-drawer-link="home"><i class="fa-solid fa-house"></i> الرئيسية</a>
+      <a href="#scholarships" data-page-link="scholarships" data-drawer-link="scholarships"><i class="fa-solid fa-graduation-cap"></i> المنح الدراسية</a>
+      <a href="#categories" data-page-link="categories" data-drawer-link="categories"><i class="fa-solid fa-layer-group"></i> التصنيفات</a>
+      <a href="#consultations" data-page-link="consultations" data-drawer-link="consultations"><i class="fa-solid fa-headset"></i> الاستشارات والتواصل</a>
+      <a href="#articles" data-page-link="articles" data-drawer-link="articles"><i class="fa-solid fa-book-open"></i> الأدلة والمقالات</a>
+      <a href="#about" data-page-link="about" data-drawer-link="about"><i class="fa-solid fa-circle-info"></i> من نحن</a>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- 1. الرئيسية -->
+  <div class="page-view" data-page="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="glow-pill"><span class="live-dot"></span> منح دراسية دولية محدّثة بروابط رسمية 100%</div>
+          <h1>اصنع مستقبلك مع <span class="shine-text">أفضل المنح الدراسية</span> حول العالم</h1>
+          <p class="hero-desc">ابحث في أحدث الفرص الممولة بالكامل، اختبر جاهزيتك خلال ثوانٍ، نظّم وثائقك في حساب الطالب، واستخرج بطاقة عضوية فُرصتي الرقمية مجاناً.</p>
+
+          <form class="hero-search" id="heroQuickSearchForm">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="heroQuickSearchInput" placeholder="ابحث عن دولة أو تخصص أو منحة... (مثال: تركيا، هندسة)" autocomplete="off">
+            <button type="submit" class="btn btn-primary btn-shine">بحث</button>
+          </form>
+
+          <div class="quick-pills">
+            <span>بحث سريع:</span>
+            <button type="button" class="pill-btn" data-quick-category="ممولة بالكامل">✦ ممولة بالكامل</button>
+            <button type="button" class="pill-btn" data-quick-category="بكالوريوس">🎓 بكالوريوس</button>
+            <button type="button" class="pill-btn" data-quick-category="ماجستير">📚 ماجستير</button>
+            <button type="button" class="pill-btn" data-quick-query="تركيا">🇹🇷 تركيا</button>
+            <button type="button" class="pill-btn" data-quick-query="ألمانيا">🇩🇪 ألمانيا</button>
+          </div>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-gold btn-shine" href="#scholarships" data-page-link="scholarships">تصفح المنح المتاحة ←</a>
+            <button type="button" class="btn btn-outline" id="openReadinessBtnHero"><i class="fa-solid fa-wand-magic-sparkles"></i> اختبر جاهزيتك</button>
+          </div>
+        </div>
+
+        <div class="showcase-wrap">
+          <div class="royal-gloss-card">
+            <div class="royal-top">
+              <div>
+                <span class="royal-chip">✦ بوابة فُرصتي الذكية</span>
+                <h3>ملفك، منحك، وبطاقتك في مكان واحد</h3>
+                <p>بحث سريع، حفظ المستندات، ومتابعة أكاديمية مباشرة.</p>
+              </div>
+              <div class="royal-emblem"><img src="icon-512.png" alt="شعار فرصتي" onerror="this.style.display='none'"></div>
+            </div>
+            <div class="royal-stats">
+              <div class="royal-stat-box"><strong id="heroScholarshipCount">—</strong><span>منحة متاحة</span></div>
+              <div class="royal-stat-box"><strong>100%</strong><span>روابط رسمية</span></div>
+              <div class="royal-stat-box"><strong>مجاناً</strong><span>حساب الطالب</span></div>
+            </div>
+          </div>
+
+          <div class="glass-action-tile" id="openReadinessCard" role="button" tabindex="0">
+            <div class="tile-icon blue"><i class="fa-solid fa-bullseye"></i></div>
+            <div><h4>اختبار جاهزيتك للمنحة</h4><p>5 أسئلة تحدد نسبتك وخطة تجهيز ملفك فوراً.</p></div>
+            <span class="tile-go">ابدأ الاختبار الآن ←</span>
+          </div>
+
+          <div class="glass-action-tile" id="openStudentCardBento" role="button" tabindex="0">
+            <div class="tile-icon gold"><i class="fa-solid fa-id-card"></i></div>
+            <div><h4>بطاقة عضوية فُرصتي</h4><p>أنشئ ملفك الجامعي واطلب بطاقتك الرسمية برمز QR.</p></div>
+            <span class="tile-go gold">افتح حساب الطالب ←</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding:8px 0 12px;">
+      <div class="container">
+        <div id="bannerSlider" class="banner-slider">
+          <div class="banner-placeholder">
+            <span>مساحة الإعلانات والفرص العاجلة</span>
+            <small>تظهر هنا البنرات والإعلانات المميزة المضافة من لوحة الإدارة</small>
+          </div>
+        </div>
+        <div class="banner-dots" id="bannerDots"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">دليل الوجهات الدراسية</span>
+            <h2>أشهر الدول للدراسة والمنح الممولة</h2>
+            <p>اضغط على أي دولة لعرض المنح المرتبطة بها مباشرة.</p>
+          </div>
+          <a class="btn btn-outline" href="#scholarships" data-page-link="scholarships">كل المنح ←</a>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card dest-card" data-quick-query="تركيا">
+            <div class="dest-head"><div class="dest-title"><span class="dest-flag">🇹🇷</span><div><strong>تركيا</strong><small>المنحة التركية وجامعات حكومية</small></div></div><span class="dest-badge">الأكثر طلباً</span></div>
+            <div class="dest-specs"><div><span>المعيشة</span><b>300–450$</b></div><div><span>سنة اللغة</span><b>مشمولة</b></div></div>
+          </div>
+          <div class="glass-card dest-card" data-quick-query="ألمانيا">
+            <div class="dest-head"><div class="dest-title"><span class="dest-flag">🇩🇪</span><div><strong>ألمانيا</strong><small>DAAD وجامعات مجانية</small></div></div><span class="dest-badge">تعليم مجاني</span></div>
+            <div class="dest-specs"><div><span>العمل الطلابي</span><b>20 ساعة/أسبوع</b></div><div><span>الشهادة</span><b>عالمية</b></div></div>
+          </div>
+          <div class="glass-card dest-card" data-quick-query="إيطاليا">
+            <div class="dest-head"><div class="dest-title"><span class="dest-flag">🇮🇹</span><div><strong>إيطاليا</strong><small>منح الأقاليم DSU وMAECI</small></div></div><span class="dest-badge">دعم معيشي</span></div>
+            <div class="dest-specs"><div><span>المنحة</span><b>رسوم + سكن</b></div><div><span>اللغة</span><b>إنجليزية/إيطالية</b></div></div>
+          </div>
+          <div class="glass-card dest-card" data-quick-query="قطر">
+            <div class="dest-head"><div class="dest-title"><span class="dest-flag">🇶🇦</span><div><strong>قطر</strong><small>جامعة قطر وحمد بن خليفة</small></div></div><span class="dest-badge">تمويل سخي</span></div>
+            <div class="dest-specs"><div><span>التمويل</span><b>شامل + راتب</b></div><div><span>البيئة</span><b>عربية وعالمية</b></div></div>
+          </div>
+          <div class="glass-card dest-card" data-quick-query="المجر">
+            <div class="dest-head"><div class="dest-title"><span class="dest-flag">🇭🇺</span><div><strong>المجر (هنغاريا)</strong><small>Stipendium Hungaricum</small></div></div><span class="dest-badge">ممولة بالكامل</span></div>
+            <div class="dest-specs"><div><span>المعيشة</span><b>450–650€</b></div><div><span>المقاعد</span><b>مخصّصة سنوياً</b></div></div>
+          </div>
+          <div class="glass-card dest-card" data-quick-query="ماليزيا">
+            <div class="dest-head"><div class="dest-title"><span class="dest-flag">🇲🇾</span><div><strong>ماليزيا</strong><small>منحة MIS وجامعات بحثية</small></div></div><span class="dest-badge">ميسّرة</span></div>
+            <div class="dest-specs"><div><span>المعيشة</span><b>300–450$</b></div><div><span>الدراسة</span><b>بالإنجليزية</b></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:6px 0 14px;">
+      <div class="container">
+        <div class="quiz-cta-band">
+          <div>
+            <span class="section-kicker gold">🎯 أداة فُرصتي الذكية</span>
+            <h3>هل ملفك جاهز فعلاً للتقديم على منحة ممولة بالكامل؟</h3>
+            <p>أجب عن 5 أسئلة سريعة واحصل على تقييم فوري لنسبة جاهزيتك مع أهم الخطوات الناقصة.</p>
+          </div>
+          <button type="button" class="btn btn-gold btn-shine" id="openReadinessBtnBanner">ابدأ الاختبار الآن ←</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">خدمات فُرصتي</span>
+            <h2>كل ما يحتاجه الطالب من البحث حتى القبول</h2>
+            <p>خطوات واضحة وأدوات ذكية تختصر عليك الوقت والجهد.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="glass-card">
+            <div class="service-head"><span class="service-ico"><i class="fa-solid fa-earth-americas"></i></span><strong>دليل المنح الموثّق</strong></div>
+            <p>منح مصنّفة حسب الدرجة والدولة والتمويل مع روابط تقديم رسمية.</p>
+            <ul class="check-list"><li>✓ فلترة فورية للفرص المناسبة</li><li>✓ قائمة تحقق لمستندات كل منحة</li></ul>
+            <div class="card-bottom"><a class="btn btn-outline full" href="#scholarships" data-page-link="scholarships">تصفح المنح</a></div>
+          </article>
+          <article class="glass-card">
+            <div class="service-head"><span class="service-ico"><i class="fa-solid fa-id-card"></i></span><strong>حساب الطالب وبطاقة العضوية</strong></div>
+            <p>احفظ أوراقك الجامعية وتابع طلباتك واستخرج بطاقة عضوية فُرصتي الرقمية.</p>
+            <ul class="check-list"><li>✓ حفظ وتنظيم الوثائق بسهولة</li><li>✓ رقم طلابي موحّد وبطاقة برمز QR</li></ul>
+            <div class="card-bottom"><button type="button" class="btn btn-outline full" id="openStudentFromService">افتح حساب الطالب</button></div>
+          </article>
+          <article class="glass-card">
+            <div class="service-head"><span class="service-ico"><i class="fa-solid fa-comments"></i></span><strong>الاستشارات ومراجعة الملف</strong></div>
+            <p>تواصل مع فريق فُرصتي لترشيح المنح ومراجعة السيرة الذاتية ورسالة الدافع.</p>
+            <ul class="check-list"><li>✓ متابعة حالة الاستشارة من لوحتك</li><li>✓ توجيه مخصّص حسب معدلك وتخصصك</li></ul>
+            <div class="card-bottom"><a class="btn btn-primary btn-shine full" href="#consultations" data-page-link="consultations">احجز استشارة</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 2. المنح الدراسية -->
+  <div class="page-view hidden" data-page="scholarships">
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="subpage-banner">
+          <div>
+            <span class="section-kicker gold">🎓 قاعدة بيانات فُرصتي</span>
+            <h1>المنح الدراسية والفرص الدولية</h1>
+            <p>ابحث وصفّي المنح حسب الدرجة العلمية والدولة والتمويل وجهّز مستنداتك مباشرة.</p>
+          </div>
+          <button class="btn btn-gold" type="button" id="showAllScholarshipsBtn">عرض جميع المنح ←</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="search-panel">
+          <form id="searchForm" class="search-form">
+            <label class="search-input"><span><i class="fa-solid fa-magnifying-glass"></i></span><input id="searchInput" type="search" placeholder="اسم المنحة أو الجامعة أو الدولة أو التخصص..." autocomplete="off"></label>
+            <select id="degreeFilter" aria-label="الدرجة العلمية"><option value="">كل الدرجات العلمية</option><option>بكالوريوس</option><option>ماجستير</option><option>دكتوراه</option><option>دبلوم</option><option>تدريب</option></select>
+            <select id="countryFilter" aria-label="الدولة"><option value="">كل الدول</option></select>
+            <select id="fundingFilter" aria-label="نوع التمويل"><option value="">كل أنواع التمويل</option><option value="ممولة بالكامل">ممولة بالكامل</option><option value="تمويل جزئي">تمويل جزئي</option><option value="غير ممولة">غير ممولة</option></select>
+            <div class="search-actions">
+              <button class="btn btn-primary btn-shine" type="submit">ابحث الآن</button>
+              <button class="btn btn-outline" id="resetSearch" type="button">إعادة ضبط</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="filter-chips" id="categoryChips">
+          <button class="chip active" type="button" data-category="">الكل</button>
+          <button class="chip" type="button" data-category="ممولة بالكامل">ممولة بالكامل</button>
+          <button class="chip" type="button" data-category="بكالوريوس">بكالوريوس</button>
+          <button class="chip" type="button" data-category="ماجستير">ماجستير</button>
+          <button class="chip" type="button" data-category="دكتوراه">دكتوراه</button>
+        </div>
+
+        <div id="scholarshipGrid" class="scholarship-grid"><div class="loading-state">جارٍ تحميل المنح...</div></div>
+        <div class="empty-state hidden" id="emptyState">
+          <strong>لم نعثر على منح مطابقة</strong>
+          <p>جرّب تغيير كلمات البحث أو إعادة ضبط الفلاتر.</p>
+          <button class="btn btn-outline" type="button" id="emptyResetSearch">عرض جميع المنح</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. التصنيفات -->
+  <div class="page-view hidden" data-page="categories">
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="subpage-banner">
+          <div><span class="section-kicker gold">🧭 اختر مسارك</span><h1>التصنيفات والدرجات العلمية</h1><p>اضغط على المرحلة الأكاديمية لعرض المنح المخصّصة لها فوراً.</p></div>
+          <a class="btn btn-gold" href="#scholarships" data-page-link="scholarships">كل المنح ←</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="category-grid">
+          <a class="category-card" href="#scholarships" data-degree="بكالوريوس"><span class="cat-icon">🎓</span><strong>منح البكالوريوس</strong><small>ابدأ رحلتك الجامعية بعد الثانوية.</small><b>عرض المنح ←</b></a>
+          <a class="category-card" href="#scholarships" data-degree="ماجستير"><span class="cat-icon">📚</span><strong>منح الماجستير</strong><small>طوّر تخصصك وافتح آفاقاً متقدمة.</small><b>عرض المنح ←</b></a>
+          <a class="category-card" href="#scholarships" data-degree="دكتوراه"><span class="cat-icon">🔬</span><strong>منح الدكتوراه</strong><small>برامج بحثية ممولة في جامعات عالمية.</small><b>عرض المنح ←</b></a>
+          <a class="category-card" href="#scholarships" data-degree="تدريب"><span class="cat-icon">💡</span><strong>التدريب والبرامج</strong><small>برامج تبادل وزمالات عملية قصيرة.</small><b>عرض المنح ←</b></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4. الاستشارات -->
+  <div class="page-view hidden" data-page="consultations">
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="subpage-banner">
+          <div><span class="section-kicker gold">💬 دعم أكاديمي مباشر</span><h1>الاستشارات والتواصل مع فُرصتي</h1><p>احجز استشارتك الأكاديمية أو تواصل معنا مباشرة عبر القنوات الرسمية.</p></div>
+          <button class="btn btn-gold" id="consultationOpen" type="button">فتح الاستشارة السريعة ←</button>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="consult-layout">
+          <div>
+            <span class="section-kicker">قنواتنا الرسمية</span>
+            <h2 style="margin:0 0 8px;font-size:21px;font-weight:900;">تواصل فوري ومتابعة مستمرة</h2>
+            <p style="margin:0;color:var(--muted);font-size:13.5px;">انضم لقنواتنا الرسمية ليصلك جديد المنح أو راسلنا مباشرة عبر واتساب.</p>
+            <div class="consult-channel-cards">
+              <a class="consult-channel-card" href="https://wa.me/970566452453" target="_blank" rel="noopener noreferrer"><span class="ch-icon wa"><i class="fa-brands fa-whatsapp"></i></span><div><strong>واتساب الرسمي</strong><small>مراسلة مباشرة</small></div></a>
+              <a class="consult-channel-card" href="https://whatsapp.com/channel/0029VbDNZxA9sBIIXx0dBQ0G" target="_blank" rel="noopener noreferrer"><span class="ch-icon ch"><i class="fa-solid fa-bullhorn"></i></span><div><strong>قناة واتساب</strong><small>تحديثات المنح</small></div></a>
+              <a class="consult-channel-card" href="https://t.me/forasti_platform" target="_blank" rel="noopener noreferrer"><span class="ch-icon tg"><i class="fa-brands fa-telegram"></i></span><div><strong>تيليجرام</strong><small>ملفات وشروحات</small></div></a>
+              <a class="consult-channel-card" href="https://www.instagram.com/forasti.platform?fqnt=bXhpM3ZsMDRteWx4" target="_blank" rel="noopener noreferrer"><span class="ch-icon ig"><i class="fa-brands fa-instagram"></i></span><div><strong>إنستغرام</strong><small>نصائح يومية</small></div></a>
+            </div>
+          </div>
+
+          <div class="consult-form-card">
+            <h3>نموذج حجز الاستشارة أو طلب منحة</h3>
+            <p>املأ البيانات وسنتابع طلبك في أقرب وقت ممكن.</p>
+            <form id="consultationForm" class="consult-dark-form">
+              <div class="consult-two-col">
+                <label><span>الاسم الكامل</span><input type="text" id="consultationStudentName" maxlength="100" placeholder="اكتب اسمك الكامل" required></label>
+                <label><span>رقم الهاتف / واتساب</span><input type="tel" id="consultationStudentPhone" maxlength="25" placeholder="+970xxxxxxxxx" required></label>
+              </div>
+              <div class="consult-two-col">
+                <label><span>المرحلة الدراسية</span><select id="consultationEducation" required><option value="">اختر المرحلة</option><option>ثانوية عامة</option><option>بكالوريوس</option><option>ماجستير</option><option>دكتوراه</option><option>خريج</option><option>أخرى</option></select></label>
+                <label><span>نوع الاستشارة</span><select id="consultationType" required><option value="">اختر النوع</option><option value="اختيار منحة">اختيار منحة مناسبة</option><option value="السيرة الذاتية">إعداد السيرة الذاتية CV</option><option value="رسالة الدافع">كتابة رسالة الدافع SOP</option><option value="التقديم">خطوات التقديم للمنحة</option><option value="اللغة">شروط اللغة IELTS / TOEFL</option><option value="القبول الجامعي">القبول الجامعي والتخصص</option><option value="أخرى">استشارة أخرى</option></select></label>
+              </div>
+              <label><span>التخصص الدراسي</span><input type="text" id="consultationMajor" maxlength="120" placeholder="مثال: تكنولوجيا المعلومات / هندسة الحاسوب" required></label>
+              <label><span>الموعد المفضل للتواصل</span><input type="text" id="consultationPreferredTime" maxlength="100" placeholder="مثال: مساءً أو بعد الساعة الخامسة"></label>
+              <label><span>التفاصيل أو اسم المنحة</span><textarea id="consultationDetails" rows="4" maxlength="2000" placeholder="اكتب معدلك أو اسم المنحة أو ملخص الاستشارة..." required></textarea></label>
+              <button class="btn btn-gold btn-shine full" type="submit" id="submitConsultationBtn">إرسال الطلب وحجز الاستشارة</button>
+              <div class="form-message" id="consultationMessage" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 5. الأدلة والمقالات -->
+  <div class="page-view hidden" data-page="articles">
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="subpage-banner">
+          <div><span class="section-kicker gold">📖 مكتبة الطالب</span><h1>الأدلة والمقالات الإرشادية</h1><p>خطوات عملية لكتابة رسالة الدافع وتجهيز الأوراق واجتياز المقابلة.</p></div>
+          <a class="btn btn-gold" href="#scholarships" data-page-link="scholarships">استعرض المنح ←</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="grid-2">
+          <article class="glass-card"><span class="section-kicker">📄 دليل أساسي</span><h3 style="margin:0;font-size:16.5px;">كيف تكتب رسالة دافع (Motivation Letter) مقنعة؟</h3><p>هيكل عملي من 4 فقرات يربط قصتك وأهدافك بالجامعة دون عبارات مكررة.</p><div class="card-bottom"><button type="button" class="btn btn-outline" data-read-article="sop">اقرأ الدليل ←</button></div></article>
+          <article class="glass-card"><span class="section-kicker">🗂️ تجهيز الملف</span><h3 style="margin:0;font-size:16.5px;">قائمة الأوراق المطلوبة في 90% من المنح العالمية</h3><p>جهّز كشف الدرجات والجواز والتوصيات والسيرة الذاتية بصيغة PDF منظمة.</p><div class="card-bottom"><button type="button" class="btn btn-outline" data-read-article="docs">اقرأ الدليل ←</button></div></article>
+          <article class="glass-card"><span class="section-kicker">⚠️ تجنّب الرفض</span><h3 style="margin:0;font-size:16.5px;">أكثر 5 أخطاء تؤدي لرفض طلبك رغم المعدل العالي</h3><p>تجنّب النسخ الجاهز والتقديم المتأخر والملفات غير الواضحة.</p><div class="card-bottom"><button type="button" class="btn btn-outline" data-read-article="mistakes">اقرأ الدليل ←</button></div></article>
+          <article class="glass-card"><span class="section-kicker">🎤 المقابلة</span><h3 style="margin:0;font-size:16.5px;">كيف تجتاز مقابلة المنحة بثقة وتجيب عن أهم 5 أسئلة؟</h3><p>خطوات عملية لتقديم نفسك وشرح خطتك الأكاديمية بثقة أمام اللجنة.</p><div class="card-bottom"><button type="button" class="btn btn-outline" data-read-article="interview">اقرأ الدليل ←</button></div></article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 6. من نحن -->
+  <div class="page-view hidden" data-page="about">
+    <section class="subpage-hero">
+      <div class="container">
+        <div class="subpage-banner">
+          <div><span class="section-kicker gold">✨ هويتنا ورسالتنا</span><h1>عن منصة فُرصتي | FORASTI</h1><p>بوصلتك الرقمية الموثوقة لاكتشاف المنح وبناء ملف أكاديمي جاهز للمنافسة.</p></div>
+          <a class="btn btn-gold" href="#consultations" data-page-link="consultations">تواصل معنا ←</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="founder-box">
+          <div class="founder-photo-wrap"><img src="brand-visual.jpg" alt="فرصتي" class="founder-photo" onerror="this.src='icon-512.png'"><span class="founder-badge">فرصتي | FORASTI</span></div>
+          <div>
+            <span class="section-kicker">من نحن</span>
+            <h2 style="margin:0 0 8px;font-size:22px;font-weight:900;">نفتح أبواب التعليم العالمي بخطوات واضحة</h2>
+            <p style="margin:0;color:var(--muted);">منصة <strong>فُرصتي</strong> مبادرة تعليمية وإرشادية مستقلة لتقريب المنح الدراسية من الطلاب عبر روابط رسمية وحساب طالب منظم وبطاقة عضوية رقمية.</p>
+            <div class="founder-highlights">
+              <div><strong>إرشاد أكاديمي</strong><span>خطوة بخطوة</span></div>
+              <div><strong>ملف وبطاقة QR</strong><span>تنظيم الوثائق</span></div>
+              <div><strong>قنوات متابعة</strong><span>تحديثات فورية</span></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="btn btn-gold btn-shine" href="#scholarships" data-page-link="scholarships">اكتشف الفرص ←</a><a class="btn btn-outline" href="#consultations" data-page-link="consultations">احجز استشارة</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <a class="brand" href="#home" data-page-link="home">
+      <span class="brand-logo" style="width:38px;height:38px;"><img src="icon-512.png" alt="فرصتي" onerror="this.style.display='none'"></span>
+      <span class="brand-meta"><strong style="color:#fff;">فُرصتي</strong><small style="color:#b7cde8;">طريقك نحو المستقبل</small></span>
+    </a>
+    <div class="footer-social">
+      <a class="social-link" href="https://wa.me/970566452453" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
+      <a class="social-link" href="https://whatsapp.com/channel/0029VbDNZxA9sBIIXx0dBQ0G" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-bullhorn"></i> قناة المنح</a>
+      <a class="social-link" href="https://t.me/forasti_platform" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i> تيليجرام</a>
+      <a class="social-link" href="https://www.instagram.com/forasti.platform?fqnt=bXhpM3ZsMDRteWx4" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> إنستغرام</a>
+      <a class="social-link" href="https://youtube.com/@forasti.platform?si=rZDauHqact5FJyNq" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> يوتيوب</a>
+      <a class="social-link" href="https://www.facebook.com/share/1U8jHtJQmz/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i> فيسبوك</a>
+    </div>
+    <p class="footer-copy">© <span id="year"></span> فرصتي. جميع الحقوق محفوظة.</p>
+    <p class="footer-disclaimer">منصة فُرصتي مبادرة إرشادية مستقلة؛ يتم التقديم الرسمي للمنح عبر روابط الجامعات والجهات المانحة المعتمدة.</p>
+  </div>
+</footer>
+
+<div class="fab-wrap" id="fabWrap">
+  <div class="fab-menu">
+    <a class="fab-item wa" href="https://wa.me/970566452453" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
+    <a class="fab-item ch" href="https://whatsapp.com/channel/0029VbDNZxA9sBIIXx0dBQ0G" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-bullhorn"></i></a>
+    <a class="fab-item tg" href="https://t.me/forasti_platform" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i></a>
+    <a class="fab-item ig" href="https://www.instagram.com/forasti.platform?fqnt=bXhpM3ZsMDRteWx4" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+    <a class="fab-item yt" href="https://youtube.com/@forasti.platform?si=rZDauHqact5FJyNq" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
+    <a class="fab-item fb" href="https://www.facebook.com/share/1U8jHtJQmz/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+  </div>
+  <button type="button" class="fab-toggle" id="fabToggle" aria-label="التواصل"><i class="fa-solid fa-comments"></i></button>
+</div>
+
+<nav class="mobile-tabbar" aria-label="التنقل السريع">
+  <a class="tab-item active" href="#home" data-page-link="home" data-mobile-nav="home"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+  <a class="tab-item" href="#scholarships" data-page-link="scholarships" data-mobile-nav="scholarships"><i class="fa-solid fa-graduation-cap"></i><span>المنح</span></a>
+  <a class="tab-item" href="#articles" data-page-link="articles" data-mobile-nav="articles"><i class="fa-solid fa-book-open"></i><span>الأدلة</span></a>
+  <a class="tab-item" href="#consultations" data-page-link="consultations" data-mobile-nav="consultations"><i class="fa-solid fa-headset"></i><span>استشارة</span></a>
+  <button type="button" class="tab-item" id="mobileAccountTabBtn"><i class="fa-solid fa-id-card"></i><span>حسابي</span></button>
+</nav>
+
+<!-- نافذة اختبار الجاهزية -->
+<div class="modal hidden" id="readinessModal">
+  <div class="modal-card">
+    <button class="modal-close" type="button" data-local-close="readinessModal">×</button>
+    <span class="section-kicker">🎯 اختبار فُرصتي للجاهزية</span>
+    <h2 style="margin:0;font-size:18.5px;">كم نسبة جاهزيتك للتقديم على منحة؟</h2>
+    <div id="quizStepView">
+      <div class="quiz-progress"><div class="quiz-progress-bar" id="quizProgressBar"></div></div>
+      <div id="quizCounter" style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px;">السؤال 1 من 5</div>
+      <h3 id="quizQuestionText" style="margin:0;font-size:15.5px;"></h3>
+      <div class="quiz-options" id="quizOptionsWrap"></div>
+    </div>
+    <div id="quizResultView" class="hidden" style="margin-top:12px;">
+      <div class="quiz-score-panel">
+        <div class="quiz-score-ring" id="quizScoreNum">0%</div>
+        <h3 id="quizLevelTitle" style="margin:0 0 4px;font-size:16.5px;color:var(--gold1);"></h3>
+        <p id="quizLevelDesc" style="margin:0;font-size:12.5px;color:#cde0f8;"></p>
+      </div>
+      <ul class="quiz-tips" id="quizTipsList"></ul>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="btn btn-gold" id="copyQuizResultBtn">نسخ نتيجتي</button>
+        <button type="button" class="btn btn-primary" id="quizGoConsultBtn">راجع ملفك معنا</button>
+      </div>
+      <button type="button" class="btn btn-outline full" id="restartQuizBtn" style="margin-top:8px;">إعادة الاختبار</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة الأدلة -->
+<div class="modal hidden" id="articleModal">
+  <div class="modal-card">
+    <button class="modal-close" type="button" data-local-close="articleModal">×</button>
+    <span class="section-kicker" id="articleModalTag">دليل الطالب</span>
+    <h2 id="articleModalTitle" style="margin:4px 0 10px;font-size:18px;line-height:1.4;"></h2>
+    <div id="articleModalBody" style="font-size:13.5px;color:var(--ink2);line-height:1.85;max-height:54vh;overflow-y:auto;"></div>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn btn-gold" href="#scholarships" data-page-link="scholarships" data-local-close="articleModal">تصفح المنح ←</a>
+      <a class="btn btn-outline" href="#consultations" data-page-link="consultations" data-local-close="articleModal">اسأل فريق فُرصتي</a>
+    </div>
+  </div>
+</div>
+
+<!-- نوافذ النظام الأصلية (Firebase & app.js) -->
+<div class="modal hidden" id="loginModal">
+  <div class="modal-card login-card">
+    <button class="modal-close" type="button" data-close="loginModal">×</button>
+    <span class="brand-mark">ف</span>
+    <h2 style="margin:0 0 4px;">دخول لوحة الإدارة</h2>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:13px;">هذه المنطقة مخصصة لمدير الموقع.</p>
+    <form id="loginForm">
+      <label>البريد الإلكتروني<input type="email" id="adminEmail" required autocomplete="username"></label>
+      <label>كلمة المرور<input type="password" id="adminPassword" required autocomplete="current-password"></label>
+      <button class="btn btn-primary full" type="submit">تسجيل الدخول</button>
+      <div class="form-message" id="loginMessage"></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal hidden" id="studentAuthModal">
+  <div class="modal-card student-modal-card">
+    <div class="student-modal-banner">
+      <button class="modal-close" type="button" data-close="studentAuthModal">×</button>
+      <span class="brand-mark">ف</span>
+      <h2>بوابة الطالب في فرصتي</h2>
+      <p>نظّم بياناتك، تابع استشاراتك، واستخرج بطاقة عضويتك</p>
+    </div>
+    <div class="student-modal-body">
+      <div class="student-auth-tabs" role="tablist">
+        <button type="button" class="active" data-auth-tab="login">تسجيل الدخول</button>
+        <button type="button" data-auth-tab="register">إنشاء حساب جديد</button>
+      </div>
+      <form id="studentLoginForm" class="student-auth-form">
+        <label><span>البريد الإلكتروني</span><input type="email" id="studentLoginEmail" autocomplete="email" placeholder="example@gmail.com" required></label>
+        <label><span>كلمة المرور</span><input type="password" id="studentLoginPassword" autocomplete="current-password" placeholder="••••••••" required></label>
+        <div><button type="button" id="forgotPasswordBtn" style="background:none;border:0;padding:0;color:var(--royal);font-size:12.5px;font-weight:800;text-decoration:underline;cursor:pointer;">نسيت كلمة المرور؟ (إرسال رابط استعادة)</button></div>
+        <button class="btn btn-primary full" type="submit">دخول إلى حسابي ←</button>
+        <div class="form-message" id="studentLoginMessage" role="status"></div>
+      </form>
+      <form id="studentRegisterForm" class="student-auth-form hidden">
+        <label><span>الاسم الكامل</span><input type="text" id="studentRegisterName" autocomplete="name" minlength="2" maxlength="100" placeholder="اكتب اسمك الكامل" required></label>
+        <label>
+          <span>البريد الإلكتروني</span>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:8px;">
+            <input type="email" id="studentRegisterEmail" autocomplete="email" placeholder="example@gmail.com" required>
+            <button type="button" class="btn btn-outline" id="verifyEmailActionBtn" style="padding:0 11px;">تحقق</button>
+          </div>
+        </label>
+        <div id="emailVerificationBox" class="hidden" style="background:#f3f8ff;border:1px solid #cfe0f5;border-radius:10px;padding:9px 11px;font-size:12px;">بعد إنشاء الحساب ستصلك رسالة تأكيد لتفعيل بريدك.</div>
+        <label><span>رقم واتساب</span></label>
+        <div class="whatsapp-input-row">
+          <select id="studentWhatsappCode" required><option value="+970" selected>فلسطين (+970)</option><option value="+972">فلسطين (+972)</option><option value="+962">الأردن (+962)</option><option value="+966">السعودية (+966)</option><option value="+971">الإمارات (+971)</option><option value="+20">مصر (+20)</option><option value="+90">تركيا (+90)</option><option value="+49">ألمانيا (+49)</option><option value="+44">بريطانيا (+44)</option><option value="+1">أمريكا (+1)</option></select>
+          <input type="tel" id="studentWhatsappNumber" inputmode="tel" placeholder="الرقم بدون المفتاح" minlength="6" maxlength="18" required>
+        </div>
+        <label><span>كلمة المرور</span><input type="password" id="studentRegisterPassword" autocomplete="new-password" minlength="8" placeholder="8 أحرف أو أرقام على الأقل" required></label>
+        <label><span>تأكيد كلمة المرور</span><input type="password" id="studentRegisterConfirm" autocomplete="new-password" minlength="8" placeholder="أعد كتابة كلمة المرور" required></label>
+        <label style="flex-direction:row;align-items:flex-start;gap:8px;cursor:pointer;background:#f5f8ff;border:1px solid #dbe4f0;border-radius:11px;padding:9px 11px;">
+          <input type="checkbox" id="confirmDataCheckbox" required style="width:18px;height:18px;margin-top:2px;flex-shrink:0;">
+          <span style="font-size:12px;font-weight:600;">أؤكد صحة بياناتي وبريدي الإلكتروني لاستخدامه في استعادة كلمة المرور عند الحاجة.</span>
+        </label>
+        <button class="btn btn-gold btn-shine full" type="submit">إنشاء حسابي الآن ✦</button>
+        <div class="form-message" id="studentRegisterMessage" role="status"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="scholarshipApplyModal">
+  <div class="modal-card student-apply-card">
+    <button class="modal-close" type="button" data-close="scholarshipApplyModal">×</button>
+    <h2 style="margin:0 0 4px;">تجهيز مستندات المنحة</h2>
+    <p id="applyScholarshipTitle" style="margin:0;color:var(--muted);font-size:13px;">اختر المستندات المناسبة لهذه المنحة.</p>
+    <div id="applyRequiredDocuments" class="apply-required-documents"></div>
+    <div id="applySavedDocuments" class="apply-saved-documents"></div>
+    <div class="form-message" id="applyDocumentsMessage" role="status"></div>
+    <button type="button" class="btn btn-primary full" id="saveScholarshipDocumentsBtn">حفظ اختياراتي</button>
+    <p class="field-hint">حفظ الاختيارات لا يعني إرسال الطلب للجامعة؛ اتبع رابط التقديم الرسمي.</p>
+  </div>
+</div>
+
+<div class="modal hidden" id="consultationModal">
+  <div class="modal-card consultation-modal-card">
+    <button class="modal-close" type="button" data-close="consultationModal">×</button>
+    <span class="brand-mark">ف</span>
+    <h2 style="margin:0 0 4px;">طلب استشارة أكاديمية</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:13px;">املأ البيانات وسنتابع طلبك في أقرب وقت.</p>
+    <form id="quickConsultationForm" class="admin-form">
+      <label>الاسم الكامل<input type="text" id="quickConsultName" maxlength="100" required></label>
+      <label>رقم الهاتف / واتساب<input type="tel" id="quickConsultPhone" maxlength="25" required></label>
+      <label>نوع الاستشارة<select id="quickConsultType" required><option value="">اختر النوع</option><option value="اختيار منحة">اختيار منحة مناسبة</option><option value="السيرة الذاتية">إعداد السيرة الذاتية CV</option><option value="رسالة الدافع">كتابة رسالة الدافع SOP</option><option value="التقديم">خطوات التقديم للمنحة</option><option value="اللغة">شروط اللغة IELTS / TOEFL</option><option value="القبول الجامعي">القبول الجامعي والتخصص</option><option value="أخرى">استشارة أخرى</option></select></label>
+      <label>المرحلة الدراسية<select id="quickConsultEducation" required><option value="">اختر المرحلة</option><option>ثانوية عامة</option><option>بكالوريوس</option><option>ماجستير</option><option>دكتوراه</option><option>خريج</option><option>أخرى</option></select></label>
+      <label>التخصص الدراسي<input type="text" id="quickConsultMajor" maxlength="120" required></label>
+      <label>الموعد المفضل<input type="text" id="quickConsultTime" maxlength="100"></label>
+      <label>تفاصيل طلبك<textarea id="quickConsultDetails" rows="3" maxlength="2000" required></textarea></label>
+      <button class="btn btn-gold btn-shine full" type="submit">إرسال طلب الاستشارة</button>
+      <div class="form-message" id="quickConsultMessage" role="status"></div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  (function () {
+    var PAGES = { home: "فرصتي | بوابتك إلى المنح الدراسية", scholarships: "المنح الدراسية | فرصتي", categories: "التصنيفات | فرصتي", consultations: "الاستشارات | فرصتي", articles: "الأدلة والمقالات | فرصتي", about: "من نحن | فرصتي" };
+    var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
+    var drawer = document.getElementById("mobileDrawer");
+    document.getElementById("menuToggle")?.addEventListener("click", function () { drawer?.classList.remove("hidden"); });
+    document.getElementById("closeMobileDrawer")?.addEventListener("click", function () { drawer?.classList.add("hidden"); });
+    drawer?.addEventListener("click", function (e) { if (e.target === drawer) drawer.classList.add("hidden"); });
+
+    function getTarget() { var h = (location.hash || "").replace(/^#/, "").trim(); return PAGES[h] ? h : "home"; }
+    function openForastiPage(name, push) {
+      var t = PAGES[name] ? name : "home";
+      document.querySelectorAll(".page-view[data-page]").forEach(function (v) { v.classList.toggle("hidden", v.getAttribute("data-page") !== t); });
+      document.querySelectorAll("#mainNav a[data-page-link]").forEach(function (a) { a.classList.toggle("nav-active", a.getAttribute("data-page-link") === t); });
+      document.querySelectorAll("[data-mobile-nav],[data-drawer-link]").forEach(function (el) { el.classList.toggle("active", (el.getAttribute("data-mobile-nav") || el.getAttribute("data-drawer-link")) === t); });
+      drawer?.classList.add("hidden");
+      document.title = PAGES[t];
+      if (push && location.hash !== "#" + t) history.pushState({ page: t }, "", "#" + t);
+      window.scrollTo(0, 0);
+    }
+    window.openForastiPage = openForastiPage;
+
+    function runQuery(q) {
+      openForastiPage("scholarships", true);
+      var i = document.getElementById("searchInput"), f = document.getElementById("searchForm");
+      if (i) { i.value = q || ""; i.dispatchEvent(new Event("input", { bubbles: true })); }
+      if (f) f.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+    }
+    document.getElementById("heroQuickSearchForm")?.addEventListener("submit", function (e) { e.preventDefault(); runQuery((document.getElementById("heroQuickSearchInput")?.value || "").trim()); });
+    ["mobileAccountTabBtn", "openStudentCardBento", "openStudentFromService"].forEach(function (id) { document.getElementById(id)?.addEventListener("click", function () { document.getElementById("studentAccountOpen")?.click(); }); });
+
+    var fab = document.getElementById("fabWrap");
+    document.getElementById("fabToggle")?.addEventListener("click", function (e) { e.stopPropagation(); fab?.classList.toggle("open"); });
+    document.addEventListener("click", function (e) { if (fab && !fab.contains(e.target)) fab.classList.remove("open"); });
+
+    var QS = [
+      { q: "ما هو معدلك الدراسي؟", o: [{ l: "90% فأعلى", p: 25 }, { l: "80% إلى 89%", p: 20 }, { l: "70% إلى 79%", p: 14 }, { l: "أقل من 70%", p: 8 }] },
+      { q: "مستواك في اللغة الإنجليزية؟", o: [{ l: "متقدم أو لدي IELTS/TOEFL", p: 25 }, { l: "متوسط (B1)", p: 18 }, { l: "أساسي وأحتاج سنة لغة", p: 12 }] },
+      { q: "هل أوراقك الأساسية جاهزة PDF؟", o: [{ l: "نعم، معظمها جاهز ومترجم", p: 20 }, { l: "بعضها جاهز", p: 13 }, { l: "لم أبدأ بعد", p: 6 }] },
+      { q: "هل لديك CV ورسالة دافع؟", o: [{ l: "نعم، جاهزة باحترافية", p: 15 }, { l: "مسوّدة تحتاج تحسيناً", p: 10 }, { l: "لا، أحتاج مساعدة", p: 5 }] },
+      { q: "هل لديك دورات أو أنشطة تطوعية؟", o: [{ l: "نعم، شهادات واضحة", p: 15 }, { l: "دورات بسيطة", p: 10 }, { l: "لا يوجد حالياً", p: 5 }] }
+    ];
+    var qi = 0, qs = 0, qTxt = "";
+    function openQuiz() { qi = 0; qs = 0; document.getElementById("quizStepView")?.classList.remove("hidden"); document.getElementById("quizResultView")?.classList.add("hidden"); renderQ(); document.getElementById("readinessModal")?.classList.remove("hidden"); }
+    function renderQ() {
+      var item = QS[qi];
+      document.getElementById("quizProgressBar").style.width = Math.round(((qi + 1) / QS.length) * 100) + "%";
+      document.getElementById("quizCounter").textContent = "السؤال " + (qi + 1) + " من " + QS.length;
+      document.getElementById("quizQuestionText").textContent = item.q;
+      var w = document.getElementById("quizOptionsWrap"); w.innerHTML = "";
+      item.o.forEach(function (opt) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "quiz-opt"; b.textContent = opt.l;
+        b.onclick = function () { qs += opt.p; qi++; qi < QS.length ? renderQ() : finishQ(); };
+        w.appendChild(b);
+      });
+    }
+    function finishQ() {
+      document.getElementById("quizStepView")?.classList.add("hidden");
+      document.getElementById("quizResultView")?.classList.remove("hidden");
+      document.getElementById("quizScoreNum").textContent = qs + "%";
+      var t = qs >= 80 ? "مؤهّل بقوة للمنح الممولة! 🏆" : qs >= 58 ? "قريب جداً من الجاهزية ✨" : "بداية موفّقة — تحتاج خطة تجهيز 🚀";
+      var d = qs >= 80 ? "ملفك قوي للمنافسة على المنح الحكومية." : qs >= 58 ? "مع تحسين السيرة ورسالة الدافع ستكون جاهزاً." : "ابدأ بترجمة أوراقك وتقوية اللغة وستنافس قريباً.";
+      var tips = qs >= 80 ? ["قدّم على 3 إلى 5 منح متقاربة.", "خصّص رسالة الدافع لكل جامعة.", "احفظ ملفاتك داخل حساب الطالب في فُرصتي."] : ["جهّز كشف الدرجات مترجماً بصيغة PDF.", "استهدف منحاً بسنة لغة تحضيرية (تركيا، المجر).", "احجز استشارة لترشيح أنسب المنح لك."];
+      document.getElementById("quizLevelTitle").textContent = t;
+      document.getElementById("quizLevelDesc").textContent = d;
+      document.getElementById("quizTipsList").innerHTML = tips.map(function (x) { return "<li>✓ " + x + "</li>"; }).join("");
+      qTxt = "نتيجتي في اختبار جاهزية المنح على منصة فُرصتي: " + qs + "% — " + t + " https://forasti.netlify.app";
+    }
+    ["openReadinessBtnHero", "openReadinessCard", "openReadinessBtnBanner"].forEach(function (id) { document.getElementById(id)?.addEventListener("click", openQuiz); });
+    document.getElementById("restartQuizBtn")?.addEventListener("click", openQuiz);
+    document.getElementById("quizGoConsultBtn")?.addEventListener("click", function () { document.getElementById("readinessModal")?.classList.add("hidden"); openForastiPage("consultations", true); });
+    document.getElementById("copyQuizResultBtn")?.addEventListener("click", function () {
+      if (navigator.clipboard && qTxt) navigator.clipboard.writeText(qTxt).catch(function () {});
+      var toast = document.getElementById("toast"); if (toast) { toast.textContent = "تم نسخ نتيجتك!"; toast.classList.add("show"); setTimeout(function () { toast.classList.remove("show"); }, 2600); }
+    });
+
+    var ARTS = {
+      sop: { t: "📄 رسالة الدافع", h: "كيف تكتب رسالة دافع مقنعة؟", b: "<p><strong>1. المقدمة:</strong> ابدأ بدافعك الحقيقي لاختيار التخصص.</p><p><strong>2. الإنجازات:</strong> اذكر مشروعاً أو دورة أو عملاً تطوعياً ملموساً.</p><p><strong>3. لماذا الجامعة والدولة؟</strong> حدّد ميزة واضحة في البرنامج الدراسي.</p><p><strong>4. خطتك بعد التخرج:</strong> كيف ستخدم مجتمعك ومجال عملك (500–700 كلمة).</p>" },
+      docs: { t: "🗂️ تجهيز الملف", h: "قائمة الأوراق المطلوبة في 90% من المنح", b: "<p>• جواز سفر ساري أو هوية وطنية.<br>• الشهادات وكشف الدرجات مترجمة ومصدّقة PDF.<br>• رسالتا توصية رسميتان.<br>• سيرة ذاتية أكاديمية CV + صورة شخصية بخلفية بيضاء.</p>" },
+      mistakes: { t: "⚠️ تجنّب الرفض", h: "أكثر 5 أخطاء تؤدي للرفض", b: "<p>1. نسخ رسالة دافع جاهزة.<br>2. التقديم في آخر ساعات الموعد.<br>3. صور أوراق مهزوزة وغير واضحة.<br>4. تجاهل شروط العمر أو اللغة.<br>5. غياب الأنشطة والدورات المساندة.</p>" },
+      interview: { t: "🎤 المقابلة الشخصية", h: "كيف تجتاز مقابلة المنحة بثقة؟", b: "<p>1. لخّص نفسك في 60 ثانية بوضوح.<br>2. اربط تخصصك بتجربة عملية سابقة.<br>3. وضّح سبب اختيارك للدولة والجامعة.<br>4. اشرح خطتك خلال 5 سنوات.<br>5. افحص الصوت والإضاءة قبل الموعد بـ 15 دقيقة.</p>" }
+    };
+
+    document.addEventListener("click", function (e) {
+      var lc = e.target.closest("[data-local-close]"); if (lc) document.getElementById(lc.getAttribute("data-local-close"))?.classList.add("hidden");
+      var ra = e.target.closest("[data-read-article]"); if (ra) { var a = ARTS[ra.getAttribute("data-read-article")]; if (a) { document.getElementById("articleModalTag").textContent = a.t; document.getElementById("articleModalTitle").textContent = a.h; document.getElementById("articleModalBody").innerHTML = a.b; document.getElementById("articleModal")?.classList.remove("hidden"); } return; }
+      var qc = e.target.closest("[data-quick-category]"); if (qc) { openForastiPage("scholarships", true); document.querySelector('#categoryChips .chip[data-category="' + qc.getAttribute("data-quick-category") + '"]')?.click(); return; }
+      var qq = e.target.closest("[data-quick-query]"); if (qq) { runQuery(qq.getAttribute("data-quick-query")); return; }
+      var lk = e.target.closest("[data-page-link]"); if (lk) { e.preventDefault(); openForastiPage(lk.getAttribute("data-page-link"), true); return; }
+      var cc = e.target.closest(".category-card[data-degree]"); if (cc) { e.preventDefault(); openForastiPage("scholarships", true); }
+    });
+    window.addEventListener("hashchange", function () { openForastiPage(getTarget(), false); });
+    window.addEventListener("popstate", function () { openForastiPage(getTarget(), false); });
+    openForastiPage(getTarget(), false);
+  })();
+</script>
+
+<script type="module" src="app.js?v=32"></script>
+
+<script>
+  (function () {
+    if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+    var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    if (standalone || sessionStorage.getItem("forasti_pwa_dismissed") === "1") return;
+    var dp = null, isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var bar = document.createElement("div"); bar.id = "pwaInstallBar";
+    bar.innerHTML = '<div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div style="display:flex;align-items:center;gap:8px;min-width:0;"><img src="icon-512.png" alt="فرصتي" onerror="this.style.display=\'none\'" style="width:26px;height:26px;border-radius:7px;object-fit:cover;flex-shrink:0;"><div style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong style="color:#f7df99;">تطبيق فُرصتي</strong> — ثبّته على هاتفك للتصفح السريع</div></div><div style="display:flex;gap:6px;flex-shrink:0;"><button type="button" id="pwaInstallBtn" style="background:linear-gradient(135deg,#fbe8ae,#d6a43e);color:#0b1b36;border:0;border-radius:8px;padding:5px 12px;font-size:11.5px;font-weight:800;cursor:pointer;">تثبيت</button><button type="button" id="pwaDismissBtn" style="background:rgba(255,255,255,0.14);color:#fff;border:0;border-radius:8px;width:24px;height:24px;cursor:pointer;">×</button></div></div>';
+    var h = document.querySelector(".site-header"); if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling);
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); dp = e; });
+    window.addEventListener("appinstalled", function () { dp = null; bar.remove(); });
+    document.getElementById("pwaDismissBtn")?.addEventListener("click", function () { sessionStorage.setItem("forasti_pwa_dismissed", "1"); bar.remove(); });
+    document.getElementById("pwaInstallBtn")?.addEventListener("click", async function () {
+      if (dp) { dp.prompt(); var c = await dp.userChoice; if (c && c.outcome === "accepted") bar.remove(); dp = null; return; }
+      alert(isIos ? "اضغط زر المشاركة (⬆️) ثم اختر «إضافة إلى الشاشة الرئيسية»." : "اضغط النقاط الثلاث (⋮) أعلى المتصفح ثم اختر «تثبيت التطبيق».");
+    });
+  })();
+</script>
+
+</body>
+</html>
