@@ -199,7 +199,7 @@
     .card-step-item.current { box-shadow: 0 0 0 2px rgba(212, 175, 98, 0.38); }
     .card-waiting-box { width: 100%; max-width: 660px; background: #fcfdff; border: 1px dashed #c8d7e6; border-radius: 16px; padding: 16px; text-align: center; color: #54687d; font-size: 12.5px; font-weight: 700; }
 
-    /* ---------- بطاقة العضوية الاحترافية (محفوظة بدقة 100%) ---------- */
+    /* ---------- بطاقة العضوية الاحترافية ---------- */
     .membership-wrap { display: grid; justify-items: center; gap: 14px; width: 100%; }
     .membership-card {
       width: 100%; max-width: 660px; aspect-ratio: 1.586 / 1;
@@ -267,6 +267,29 @@
       #membershipCardFrame, #membershipCardFrame * { visibility: visible; }
       #membershipCardFrame { position: fixed !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; width: 160mm !important; max-width: none !important; margin: 0 !important; box-shadow: none !important; }
       .membership-actions, .card-workflow, .card-waiting-box { display: none !important; }
+    }
+
+    /* خلفية شفافة وتمييز بصري أوضح للمستندات المكتملة */
+    .student-id-card, .journey-card {
+      position: relative;
+      overflow: hidden;
+      background-color: #071629;
+      background-image:
+        linear-gradient(270deg, rgba(6, 18, 36, 0.88), rgba(16, 48, 96, 0.65)),
+        url("hero-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .journey-step.done {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(214, 164, 62, 0.25)) !important;
+      border-color: #34d399 !important;
+      color: #ffffff !important;
+    }
+    .journey-step.done::before {
+      content: "✓ ";
+      color: #6ee7b7;
+      font-weight: 900;
     }
   </style>
 </head>
