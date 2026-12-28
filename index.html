@@ -2,9 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="فرصتي - اكتشف المنح الدراسية والفرص التعليمية حول العالم">
-  <meta name="theme-color" content="#071629">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="فرصتي - منصتك الذكية لاكتشاف المنح الدراسية وتجهيز ملفك الأكاديمي حول العالم">
+  <meta name="theme-color" content="#0a192f">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,953 +19,1458 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="stylesheet" href="style.css?v=30">
 
   <style>
     :root {
-      --f-navy: #071629;
-      --f-navy-2: #0f2744;
-      --f-navy-3: #183451;
-      --f-gold: #d4af62;
-      --f-gold-soft: #f5e6c3;
-      --f-gold-dark: #b68a32;
-      --f-bg: #f5f7fb;
-      --f-surface: #ffffff;
-      --f-text: #16263a;
-      --f-muted: #5d6f85;
-      --f-border: #e5ecf4;
-      --f-shadow-sm: 0 4px 14px rgba(7, 22, 41, 0.045);
-      --f-shadow-md: 0 10px 28px rgba(7, 22, 41, 0.075);
+      --v3-bg: #f6f8fc;
+      --v3-surface: #ffffff;
+      --v3-ink: #0a192f;
+      --v3-ink-2: #172e4d;
+      --v3-muted: #5a6b82;
+      --v3-border: #e4eaf3;
+      --v3-gold: #d4a64a;
+      --v3-gold-light: #f9e6b3;
+      --v3-blue: #2563eb;
+      --v3-emerald: #059669;
+      --v3-radius: 20px;
+      --v3-shadow: 0 10px 30px rgba(10, 25, 47, 0.06);
+      --v3-shadow-lg: 0 20px 50px rgba(10, 25, 47, 0.11);
     }
 
-    html, body {
+    body.forasti-v3 {
+      margin: 0;
       max-width: 100%;
       overflow-x: clip;
-      background: var(--f-bg) !important;
-      color: var(--f-text);
-      font-family: "Cairo", sans-serif;
+      background: var(--v3-bg) !important;
+      color: var(--v3-ink) !important;
+      font-family: "Cairo", sans-serif !important;
       font-size: 14px;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
 
+    body.forasti-v3 * {
+      box-sizing: border-box;
+    }
+
+    body.forasti-v3 .container {
+      width: min(1160px, 92%);
+      margin-inline: auto;
+    }
+
     .page-view.hidden { display: none !important; }
-    .page-view { animation: pageFadeIn .22s ease; }
-    @keyframes pageFadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+    .page-view { animation: v3Fade .26s cubic-bezier(.16, 1, .3, 1); }
+    @keyframes v3Fade {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ---------- الهيدر وشريط التنقل ---------- */
-    body .site-header {
+    /* ================= الهيدر الزجاجي الحديث ================= */
+    body.forasti-v3 .site-header {
       position: sticky;
       top: 0;
-      z-index: 80;
-      background: rgba(255, 255, 255, 0.94) !important;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 3px solid var(--f-gold);
-      border-bottom: 1px solid var(--f-border);
-      box-shadow: 0 4px 18px rgba(7, 22, 41, 0.04);
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.86) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 0 !important;
+      border-bottom: 1px solid rgba(228, 234, 243, 0.9) !important;
+      box-shadow: 0 4px 20px rgba(10, 25, 47, 0.035) !important;
     }
-    body .site-header .nav-wrap {
-      gap: 12px;
-      min-height: 64px;
+    body.forasti-v3 .site-header .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 68px;
       padding: 8px 0;
     }
-    body .brand {
+    body.forasti-v3 .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
       flex-shrink: 0;
-      gap: 9px;
     }
-    body .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--f-navy), var(--f-navy-3)) !important;
-      color: var(--f-gold) !important;
-      font-size: 18px;
-      font-weight: 900;
-      border: 1px solid rgba(212, 175, 98, 0.4);
-      box-shadow: 0 4px 12px rgba(7, 22, 41, 0.14);
+    body.forasti-v3 .brand-logo-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a192f, #1a375c);
+      border: 1.5px solid rgba(212, 166, 74, 0.55);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(10, 25, 47, 0.16);
+      flex-shrink: 0;
     }
-    body .brand span:last-child {
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--f-navy);
-      line-height: 1.2;
-    }
-    body .brand small {
+    body.forasti-v3 .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
+    }
+    body.forasti-v3 .brand-logo-fallback {
+      color: var(--v3-gold);
+      font-weight: 900;
+      font-size: 19px;
+      display: none;
+    }
+    body.forasti-v3 .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    body.forasti-v3 .brand-text strong {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--v3-ink);
+    }
+    body.forasti-v3 .brand-text small {
       font-size: 10.5px;
       font-weight: 600;
-      color: var(--f-muted);
-      line-height: 1.3;
-      margin-top: 1px;
+      color: var(--v3-muted);
+      margin-top: 2px;
     }
 
-    body #mainNav {
+    body.forasti-v3 #mainNav {
+      display: flex;
+      align-items: center;
       gap: 4px;
+      background: #f1f5fb;
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--v3-border);
     }
-    body #mainNav a {
+    body.forasti-v3 #mainNav a {
+      text-decoration: none;
       white-space: nowrap;
-      padding: 6px 11px;
-      border-radius: 10px;
+      padding: 6px 13px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      color: var(--f-navy-2);
-      transition: background .18s ease, color .18s ease;
+      color: var(--v3-ink-2);
+      transition: all .2s ease;
     }
-    body #mainNav a:hover {
-      background: #eef3f9;
-      color: var(--f-navy);
+    body.forasti-v3 #mainNav a:hover {
+      color: var(--v3-ink);
+      background: rgba(255, 255, 255, 0.75);
     }
-    body #mainNav a.nav-active {
-      background: var(--f-navy) !important;
-      color: var(--f-gold) !important;
-      font-weight: 800;
+    body.forasti-v3 #mainNav a.nav-active {
+      background: var(--v3-ink) !important;
+      color: var(--v3-gold-light) !important;
+      box-shadow: 0 4px 12px rgba(10, 25, 47, 0.18);
     }
 
-    body .nav-actions {
-      gap: 7px;
+    body.forasti-v3 .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-shrink: 0;
     }
-    body .nav-actions .btn {
-      white-space: nowrap;
-      padding: 7px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      border-radius: 10px;
+
+    /* ================= الأزرار الموحّدة ================= */
+    body.forasti-v3 .btn {
+      font-family: "Cairo", sans-serif !important;
+      border-radius: 12px !important;
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      padding: 9px 16px !important;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    body.forasti-v3 .btn:hover {
+      transform: translateY(-1.5px);
+    }
+    body.forasti-v3 .btn-primary {
+      background: linear-gradient(135deg, #0a192f, #1a3a63) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(212, 166, 74, 0.28) !important;
+      box-shadow: 0 8px 20px rgba(10, 25, 47, 0.18) !important;
+    }
+    body.forasti-v3 .btn-gold {
+      background: linear-gradient(135deg, #edd082, #c7932e) !important;
+      color: #081526 !important;
+      border: 0 !important;
+      box-shadow: 0 8px 22px rgba(212, 166, 74, 0.34) !important;
+    }
+    body.forasti-v3 .btn-outline {
+      background: #ffffff !important;
+      color: var(--v3-ink) !important;
+      border: 1px solid #d5dfed !important;
+      box-shadow: 0 2px 8px rgba(10, 25, 47, 0.04) !important;
+    }
+    body.forasti-v3 .btn-outline:hover {
+      border-color: var(--v3-gold) !important;
+      background: #fffdf7 !important;
+    }
+    body.forasti-v3 .btn.full { width: 100%; }
+
+    /* ================= شريط التثبيت الخفيف (PWA) ================= */
+    #pwaInstallBar {
+      background: linear-gradient(90deg, #0a192f, #163156);
+      color: #fff;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(212, 166, 74, 0.3);
     }
 
-    /* ---------- الأزرار والعناصر العامة ---------- */
-    body .btn {
-      border-radius: 11px;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 16px;
-      transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+    /* ================= القسم العلوي الجديد 180° (Light Bento Hero) ================= */
+    .v3-hero {
+      position: relative;
+      padding: 36px 0 34px;
+      background:
+        radial-gradient(620px circle at 85% 10%, rgba(37, 99, 235, 0.09), transparent 60%),
+        radial-gradient(540px circle at 12% 20%, rgba(212, 166, 74, 0.14), transparent 58%),
+        linear-gradient(180deg, #ffffff 0%, #f6f8fc 100%);
+      border-bottom: 1px solid var(--v3-border);
+      overflow: hidden;
     }
-    body .btn:hover {
+    .v3-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(10, 25, 47, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10, 25, 47, 0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+    .v3-hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.2fr 0.88fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .v3-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .v3-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+      animation: v3Pulse 1.8s infinite;
+    }
+    @keyframes v3Pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    }
+    .v3-hero-title {
+      font-size: clamp(26px, 3.6vw, 42px);
+      font-weight: 900;
+      line-height: 1.26;
+      color: var(--v3-ink);
+      margin: 0 0 12px;
+      letter-spacing: -0.4px;
+    }
+    .v3-hero-title span {
+      background: linear-gradient(120deg, #1d4ed8 0%, #0a192f 55%, #b88424 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .v3-hero-sub {
+      font-size: 14.5px;
+      color: var(--v3-muted);
+      max-width: 520px;
+      margin: 0 0 20px;
+      line-height: 1.75;
+    }
+
+    /* صندوق البحث السريع في الواجهة الرئيسية */
+    .v3-quick-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid #d7e2f0;
+      border-radius: 16px;
+      padding: 6px 6px 6px 8px;
+      box-shadow: 0 12px 28px rgba(10, 25, 47, 0.07);
+      max-width: 560px;
+      margin-bottom: 14px;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .v3-quick-search:focus-within {
+      border-color: var(--v3-gold);
+      box-shadow: 0 12px 30px rgba(212, 166, 74, 0.16);
+    }
+    .v3-quick-search i {
+      color: var(--v3-muted);
+      margin-right: 10px;
+      font-size: 15px;
+    }
+    .v3-quick-search input {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-family: "Cairo", sans-serif;
+      font-size: 13.5px;
+      color: var(--v3-ink);
+      min-width: 0;
+      padding: 8px 4px;
+    }
+    .v3-quick-search button {
+      border-radius: 12px !important;
+      padding: 9px 18px !important;
+      white-space: nowrap;
+    }
+
+    .v3-quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+    .v3-quick-tags small {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--v3-muted);
+      margin-left: 4px;
+    }
+    .v3-tag-btn {
+      background: #ffffff;
+      border: 1px solid var(--v3-border);
+      color: var(--v3-ink-2);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: "Cairo", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .v3-tag-btn:hover {
+      border-color: var(--v3-gold);
+      background: #fffbeb;
+      color: var(--v3-ink);
       transform: translateY(-1px);
     }
-    body .btn-primary {
-      background: linear-gradient(135deg, var(--f-navy), var(--f-navy-3)) !important;
-      color: #ffffff !important;
-      border: 1px solid rgba(212, 175, 98, 0.25) !important;
-      box-shadow: 0 6px 16px rgba(7, 22, 41, 0.16);
-    }
-    body .btn-gold {
-      background: linear-gradient(135deg, #e5c476, #c6983d) !important;
-      color: var(--f-navy) !important;
-      border: 0 !important;
-      font-weight: 800;
-      box-shadow: 0 8px 20px rgba(212, 175, 98, 0.26);
-    }
-    body .btn-outline {
-      background: #ffffff !important;
-      color: var(--f-navy) !important;
-      border: 1px solid #d7e1ec !important;
-      box-shadow: 0 2px 6px rgba(7, 22, 41, 0.03);
-    }
-    body .btn-outline:hover {
-      border-color: var(--f-gold) !important;
-      background: #fdfbf6 !important;
+
+    .v3-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
 
-    /* ---------- العناوين المتوازنة ---------- */
-    body .section {
-      padding: 36px 0 !important;
+    /* شبكة Bento الفخمة على يسار الـ Hero */
+    .v3-bento-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
-    body .subpage-top-pad {
-      padding-top: 18px;
-      min-height: 62vh;
+    .v3-bento-card {
+      border-radius: 20px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease;
     }
-    body .section-kicker {
-      display: inline-flex;
+    .v3-bento-card:hover {
+      transform: translateY(-3px);
+    }
+    .v3-bento-main {
+      grid-column: 1 / -1;
+      background:
+        radial-gradient(320px circle at 10% 15%, rgba(212, 166, 74, 0.25), transparent 62%),
+        linear-gradient(135deg, #071629 0%, #122d52 100%);
+      color: #ffffff;
+      border: 1px solid rgba(212, 166, 74, 0.38);
+      box-shadow: 0 18px 40px rgba(7, 22, 41, 0.22);
+      display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11.5px !important;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .v3-bento-main .v3-badge-gold {
+      display: inline-block;
+      background: rgba(212, 166, 74, 0.18);
+      border: 1px solid rgba(212, 166, 74, 0.45);
+      color: #f6dc9b;
+      font-size: 11px;
       font-weight: 800;
-      color: var(--f-gold-dark) !important;
-      background: rgba(212, 175, 98, 0.12);
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
-    body .section-head {
-      margin-bottom: 20px !important;
-    }
-    body .section-head h2,
-    body .search-panel h2,
-    body .consult-info-col h2,
-    body .founder-content h2 {
-      font-size: clamp(19px, 2.3vw, 24px) !important;
-      font-weight: 800;
-      line-height: 1.38 !important;
-      color: var(--f-navy);
-      margin: 0 0 6px !important;
-    }
-    body .section-head.light h2 {
-      color: #ffffff !important;
-    }
-    body .section-head.light .section-kicker {
-      color: var(--f-gold) !important;
-      background: rgba(212, 175, 98, 0.16);
-    }
-    body .section-head p,
-    body .search-panel p,
-    body .consult-lead,
-    body .founder-content p {
-      font-size: 13.5px !important;
-      color: var(--f-muted);
-      line-height: 1.7;
-      margin: 0;
-    }
-    body .section-head.light p {
-      color: #cbd8e8 !important;
-    }
-
-    /* ---------- القسم العلوي Hero الفخم والمضغوط ---------- */
-    body .hero {
-      position: relative;
-      padding: 34px 0 38px !important;
-      background:
-        radial-gradient(640px circle at 12% 18%, rgba(212, 175, 98, 0.16), transparent 62%),
-        radial-gradient(520px circle at 88% 85%, rgba(45, 114, 196, 0.18), transparent 62%),
-        linear-gradient(135deg, #051020 0%, #0a1e38 54%, #122d4f 100%) !important;
-      border-bottom: 1px solid rgba(212, 175, 98, 0.22);
-      overflow: hidden;
-    }
-    body .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-      background-size: 24px 24px;
-      pointer-events: none;
-    }
-    body .hero-inner {
-      position: relative;
-      z-index: 2;
-      gap: 28px !important;
-      align-items: center;
-    }
-    body .hero-copy .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 12px !important;
-      font-size: 11.5px !important;
-      font-weight: 700;
-      border-radius: 999px;
-      background: rgba(212, 175, 98, 0.13) !important;
-      border: 1px solid rgba(212, 175, 98, 0.32) !important;
-      color: #f3d796 !important;
-      margin-bottom: 12px !important;
-    }
-    body .hero-copy h1 {
-      font-size: clamp(24px, 3.1vw, 35px) !important;
+    .v3-bento-main h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
       font-weight: 900;
-      line-height: 1.32 !important;
-      color: #ffffff !important;
-      margin: 0 0 10px !important;
-      letter-spacing: -0.2px;
+      color: #ffffff;
     }
-    body .hero-copy h1 em {
-      font-style: normal;
-      background: linear-gradient(120deg, #f7df9d, #d4af62);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .v3-bento-main p {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: #c7d6e9;
+      line-height: 1.6;
     }
-    body .hero-copy p {
-      font-size: 14px !important;
-      line-height: 1.75 !important;
-      color: #c8d7e8 !important;
-      max-width: 470px;
-      margin: 0 0 18px !important;
+    .v3-bento-metrics {
+      display: flex;
+      gap: 16px;
     }
-    body .hero-buttons {
-      gap: 12px !important;
-      margin-bottom: 20px !important;
+    .v3-bento-metrics div strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      color: #f6dc9b;
+      line-height: 1.2;
     }
-    body .hero-buttons .text-link {
-      font-size: 13px !important;
-      font-weight: 700;
-      color: #e6eef8 !important;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.05);
-      text-decoration: none;
+    .v3-bento-metrics div span {
+      font-size: 11px;
+      color: #9fb5cf;
     }
-    body .hero-buttons .text-link:hover {
-      border-color: rgba(212, 175, 98, 0.5);
-      color: var(--f-gold) !important;
+    .v3-bento-emblem {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(212, 166, 74, 0.55);
+      flex-shrink: 0;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      background: #071629;
     }
-    body .hero-stats {
-      padding-top: 16px !important;
-      border-top: 1px solid rgba(255, 255, 255, 0.11);
-      gap: 20px !important;
-    }
-    body .hero-stats strong {
-      font-size: 17px !important;
-      font-weight: 800;
-      color: #ffffff !important;
-      line-height: 1.3;
-    }
-    body .hero-stats small {
-      font-size: 11.5px !important;
-      color: #9cb2ca !important;
+    .v3-bento-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    /* البطاقة الجانبية بأسلوب زجاجي كحلي وذهبي ناعم */
-    body .hero-art {
-      min-height: auto !important;
-      padding: 10px 0 !important;
+    .v3-bento-quiz {
+      background: linear-gradient(145deg, #eff6ff, #ffffff);
+      border: 1px solid #cfe0fc;
+      box-shadow: var(--v3-shadow);
+      cursor: pointer;
     }
-    body .art-orbit {
-      opacity: 0.22;
-      border-color: rgba(212, 175, 98, 0.35) !important;
-    }
-    body .art-card {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03)) !important;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 98, 0.32) !important;
-      border-radius: 20px !important;
-      padding: 20px 22px !important;
-      max-width: 280px !important;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28) !important;
-      transform: none !important;
-    }
-    body .art-card .cap {
-      width: 40px;
-      height: 40px;
-      font-size: 19px;
+    .v3-bento-quiz .v3-bento-ico {
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
-      background: rgba(212, 175, 98, 0.16);
-      border: 1px solid rgba(212, 175, 98, 0.35);
+      background: #2563eb;
+      color: #fff;
       display: grid;
       place-items: center;
-      margin-bottom: 12px;
+      font-size: 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
     }
-    body .art-card .art-label {
-      font-size: 10px !important;
-      letter-spacing: 1.4px;
-      color: var(--f-gold) !important;
+    .v3-bento-card-sm h4 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--v3-ink);
     }
-    body .art-card strong {
-      font-size: 22px !important;
-      line-height: 1.25 !important;
-      color: #ffffff !important;
-      margin: 6px 0 12px !important;
+    .v3-bento-card-sm p {
+      margin: 0 0 10px;
+      font-size: 11.5px;
+      color: var(--v3-muted);
+      line-height: 1.55;
     }
-    body .art-card strong b {
-      color: var(--f-gold) !important;
-    }
-    body .art-card .art-foot {
-      font-size: 11.5px !important;
-      color: #c9d8e8 !important;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding-top: 10px;
-    }
-    body .floating-note {
-      font-size: 11.5px !important;
-      font-weight: 700;
-      padding: 6px 12px !important;
-      border-radius: 999px !important;
-      background: rgba(7, 22, 41, 0.9) !important;
-      color: #f4dca0 !important;
-      border: 1px solid rgba(212, 175, 98, 0.42) !important;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24) !important;
+    .v3-bento-link {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1d4ed8;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    /* ---------- شريط الإحصائيات والكروت والبنرات ---------- */
-    body .stats-strip-section {
-      padding: 20px 0 6px !important;
-      background: transparent !important;
+    .v3-bento-member {
+      background: linear-gradient(145deg, #fffbeb, #ffffff);
+      border: 1px solid #f2dca2;
+      box-shadow: var(--v3-shadow);
+      cursor: pointer;
     }
-    body .stats-strip-grid {
-      gap: 12px !important;
+    .v3-bento-member .v3-bento-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d4a64a, #b37e1f);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 14px rgba(179, 126, 31, 0.28);
     }
-    body .stat-box {
-      background: var(--f-surface) !important;
-      border: 1px solid var(--f-border) !important;
-      border-radius: 15px !important;
-      padding: 15px 14px !important;
-      box-shadow: var(--f-shadow-sm) !important;
-      transition: transform .18s ease, box-shadow .18s ease;
+    .v3-bento-member .v3-bento-link {
+      color: #9a6914;
     }
-    body .stat-box:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--f-shadow-md) !important;
+
+    /* ================= الأقسام العامة ================= */
+    body.forasti-v3 .section {
+      padding: 40px 0 !important;
     }
-    body .stat-box strong {
-      font-size: 19px !important;
+    body.forasti-v3 .subpage-top-pad {
+      padding-top: 22px;
+      min-height: 64vh;
+    }
+    body.forasti-v3 .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(37, 99, 235, 0.08) !important;
+      color: #1d4ed8 !important;
+      font-size: 11.5px !important;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    body.forasti-v3 .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px !important;
+    }
+    body.forasti-v3 .section-head h2,
+    body.forasti-v3 .search-panel h2,
+    body.forasti-v3 .consult-info-col h2,
+    body.forasti-v3 .founder-content h2 {
+      font-size: clamp(20px, 2.4vw, 26px) !important;
+      font-weight: 900 !important;
+      color: var(--v3-ink) !important;
+      margin: 0 0 5px !important;
+      line-height: 1.35 !important;
+    }
+    body.forasti-v3 .section-head p,
+    body.forasti-v3 .search-panel p,
+    body.forasti-v3 .consult-lead,
+    body.forasti-v3 .founder-content p {
+      font-size: 13.5px !important;
+      color: var(--v3-muted) !important;
+      margin: 0;
+    }
+
+    /* ================= شريط الوجهات الدراسية الجديد ================= */
+    .v3-dest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .v3-dest-card {
+      background: #ffffff;
+      border: 1px solid var(--v3-border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--v3-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .v3-dest-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--v3-gold);
+      box-shadow: var(--v3-shadow-lg);
+    }
+    .v3-dest-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .v3-dest-name {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .v3-dest-flag {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #f3f6fb;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+    .v3-dest-name strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--v3-ink);
+      line-height: 1.25;
+    }
+    .v3-dest-name small {
+      font-size: 11px;
+      color: var(--v3-muted);
+    }
+    .v3-dest-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f0f9ff;
+      color: #0369a1;
+      white-space: nowrap;
+    }
+    .v3-dest-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #f8fafd;
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 11.5px;
+    }
+    .v3-dest-facts span {
+      display: block;
+      color: var(--v3-muted);
+      font-size: 10.5px;
+    }
+    .v3-dest-facts b {
+      color: var(--v3-ink);
+      font-weight: 800;
+    }
+
+    /* ================= لافتة اختبار الجاهزية التفاعلية ================= */
+    .v3-quiz-banner {
+      background:
+        radial-gradient(500px circle at 10% 50%, rgba(212, 166, 74, 0.22), transparent 60%),
+        linear-gradient(135deg, #081529 0%, #15345f 100%);
+      border-radius: 24px;
+      padding: 26px 28px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border: 1px solid rgba(212, 166, 74, 0.35);
+      box-shadow: 0 18px 42px rgba(8, 21, 41, 0.18);
+    }
+    .v3-quiz-banner h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
       font-weight: 900;
-      color: var(--f-navy) !important;
-      margin-bottom: 3px;
+      color: #ffffff;
     }
-    body .stat-box span {
-      font-size: 12px !important;
-      color: var(--f-muted) !important;
+    .v3-quiz-banner p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #cbd8ea;
+      max-width: 560px;
     }
 
-    body .banner-section {
-      padding: 18px 0 6px !important;
+    /* ================= البنرات والإحصائيات ================= */
+    body.forasti-v3 .banner-section {
+      padding: 10px 0 6px !important;
     }
-    body .banner-slider {
-      border-radius: 18px !important;
-      border: 1px solid var(--f-border) !important;
-      box-shadow: var(--f-shadow-sm) !important;
+    body.forasti-v3 .banner-slider {
+      border-radius: 22px !important;
+      border: 1px solid var(--v3-border) !important;
+      box-shadow: var(--v3-shadow) !important;
       overflow: hidden;
     }
-    body .banner-placeholder {
-      min-height: 130px !important;
-      background: linear-gradient(135deg, #ffffff, #eef3f9) !important;
-    }
-    body .banner-placeholder span {
-      font-size: 15px !important;
-      color: var(--f-navy) !important;
-    }
-    body .banner-placeholder small {
-      font-size: 12px !important;
+    body.forasti-v3 .banner-placeholder {
+      min-height: 120px !important;
+      background: linear-gradient(135deg, #ffffff, #eff4fb) !important;
     }
 
-    /* ---------- كروت الخدمات والمنح والنصائح ---------- */
-    body .service-card,
-    body .scholarship-card,
-    body .tip-card,
-    body .search-panel,
-    body .consult-channel-card,
-    body .founder-box {
-      background: var(--f-surface) !important;
-      border: 1px solid var(--f-border) !important;
-      border-radius: 16px !important;
-      box-shadow: var(--f-shadow-sm) !important;
+    /* ================= الخدمات والمنح والنصائح ================= */
+    body.forasti-v3 .services-grid,
+    body.forasti-v3 .tips-grid {
+      gap: 16px !important;
     }
-    body .service-card {
-      padding: 18px !important;
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    body .service-card:hover,
-    body .scholarship-card:hover,
-    body .tip-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--f-shadow-md) !important;
-      border-color: rgba(212, 175, 98, 0.5) !important;
-    }
-    body .service-head-bar strong,
-    body .scholarship-content h3,
-    body .tip-card h3 {
-      font-size: 15.5px !important;
-      font-weight: 800;
-      color: var(--f-navy) !important;
-      line-height: 1.45;
-    }
-    body .service-card p,
-    body .service-card li,
-    body .scholarship-content p,
-    body .tip-card p {
-      font-size: 13px !important;
-      color: var(--f-muted) !important;
-      line-height: 1.65;
-    }
-
-    /* لوحة البحث وفلاتر المنح */
-    body .search-panel {
-      padding: 20px !important;
-    }
-    body .search-form input,
-    body .search-form select {
-      font-size: 13px !important;
-      border-radius: 11px !important;
-      border: 1px solid #d9e3ee !important;
-      min-height: 42px !important;
-      background: #fbfcfe !important;
-    }
-    body .search-form input:focus,
-    body .search-form select:focus {
-      border-color: var(--f-gold) !important;
-      box-shadow: 0 0 0 3px rgba(212, 175, 98, 0.18) !important;
-      outline: none;
-    }
-    body .filter-chips .chip {
-      font-size: 12.5px !important;
-      font-weight: 700;
-      padding: 6px 14px !important;
-      border-radius: 999px !important;
-      border: 1px solid #dce5f0 !important;
+    body.forasti-v3 .service-card,
+    body.forasti-v3 .scholarship-card,
+    body.forasti-v3 .tip-card,
+    body.forasti-v3 .search-panel,
+    body.forasti-v3 .consult-channel-card,
+    body.forasti-v3 .founder-box {
       background: #ffffff !important;
-      color: var(--f-navy-2) !important;
+      border: 1px solid var(--v3-border) !important;
+      border-radius: 20px !important;
+      box-shadow: var(--v3-shadow) !important;
     }
-    body .filter-chips .chip.active {
-      background: var(--f-navy) !important;
-      border-color: var(--f-navy) !important;
-      color: var(--f-gold) !important;
+    body.forasti-v3 .service-card {
+      padding: 20px !important;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    body.forasti-v3 .service-card:hover,
+    body.forasti-v3 .scholarship-card:hover,
+    body.forasti-v3 .tip-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 166, 74, 0.55) !important;
+      box-shadow: var(--v3-shadow-lg) !important;
+    }
+    body.forasti-v3 .service-head-bar strong,
+    body.forasti-v3 .scholarship-content h3,
+    body.forasti-v3 .tip-card h3 {
+      font-size: 16px !important;
+      font-weight: 800;
+      color: var(--v3-ink) !important;
+    }
+    body.forasti-v3 .service-card p,
+    body.forasti-v3 .service-card li,
+    body.forasti-v3 .scholarship-content p,
+    body.forasti-v3 .tip-card p {
+      font-size: 13px !important;
+      color: var(--v3-muted) !important;
     }
 
-    /* كروت المنح */
-    body .scholarship-image {
-      height: 132px !important;
-      background-color: #edf2f8;
+    /* بحث وفلاتر المنح */
+    body.forasti-v3 .search-panel {
+      padding: 22px !important;
     }
-    body .scholarship-image span {
-      font-size: 11px !important;
-      font-weight: 800;
-      padding: 4px 10px !important;
+    body.forasti-v3 .search-form input,
+    body.forasti-v3 .search-form select {
+      border-radius: 12px !important;
+      border: 1px solid #d7e2f0 !important;
+      background: #f9fbfe !important;
+      font-size: 13px !important;
+      min-height: 44px !important;
+    }
+    body.forasti-v3 .filter-chips .chip {
       border-radius: 999px !important;
-      background: rgba(7, 22, 41, 0.88) !important;
-      color: var(--f-gold) !important;
+      font-size: 12.5px !important;
+      font-weight: 700 !important;
+      padding: 7px 15px !important;
+      border: 1px solid #dce5f2 !important;
+      background: #ffffff !important;
+      color: var(--v3-ink-2) !important;
     }
-    body .scholarship-content {
-      padding: 15px !important;
+    body.forasti-v3 .filter-chips .chip.active {
+      background: var(--v3-ink) !important;
+      border-color: var(--v3-ink) !important;
+      color: var(--v3-gold-light) !important;
     }
-    body .card-meta {
-      font-size: 11.5px !important;
-      color: var(--f-muted);
+
+    /* بطاقات المنح القادمة من Firebase */
+    body.forasti-v3 .scholarship-image {
+      height: 145px !important;
+      border-radius: 18px 18px 0 0;
     }
-    body .card-deadline {
-      padding: 8px 10px !important;
-      border-radius: 10px;
-      background: #f7f9fc;
+    body.forasti-v3 .scholarship-image span {
+      background: rgba(10, 25, 47, 0.88) !important;
+      color: var(--v3-gold-light) !important;
+      border-radius: 999px !important;
+      font-size: 11px !important;
+      padding: 4px 11px !important;
+    }
+    body.forasti-v3 .scholarship-content {
+      padding: 16px !important;
+    }
+    body.forasti-v3 .card-deadline {
+      background: #f5f8fd !important;
+      border-radius: 11px !important;
+      padding: 8px 11px !important;
       font-size: 12px !important;
     }
-    body .card-link {
-      font-size: 12.5px !important;
-      font-weight: 800;
-      color: var(--f-navy-3) !important;
-    }
-    body .details-button {
-      font-size: 12.5px !important;
-      font-weight: 700;
-      padding: 9px 12px !important;
-      border-radius: 10px !important;
-      background: linear-gradient(135deg, var(--f-navy), var(--f-navy-3)) !important;
+    body.forasti-v3 .details-button {
+      background: linear-gradient(135deg, #0a192f, #1b3b66) !important;
       color: #ffffff !important;
+      border-radius: 11px !important;
+      font-size: 12.5px !important;
+      font-weight: 800 !important;
+      padding: 10px 14px !important;
     }
 
     /* صفحة التصنيفات */
-    body .feature-band {
+    body.forasti-v3 .feature-band {
       background:
-        radial-gradient(500px circle at 15% 15%, rgba(212, 175, 98, 0.14), transparent 60%),
-        linear-gradient(145deg, #061325, #0f2744) !important;
-      padding: 36px 0 !important;
+        radial-gradient(500px circle at 15% 15%, rgba(212, 166, 74, 0.16), transparent 60%),
+        linear-gradient(145deg, #071629, #132f55) !important;
+      padding: 42px 0 !important;
     }
-    body .category-card {
-      background: rgba(255, 255, 255, 0.06) !important;
-      border: 1px solid rgba(212, 175, 98, 0.25) !important;
-      border-radius: 16px !important;
-      padding: 18px !important;
-      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    body.forasti-v3 .section-head.light h2 {
+      color: #ffffff !important;
     }
-    body .category-card:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.1) !important;
-      border-color: var(--f-gold) !important;
+    body.forasti-v3 .section-head.light p {
+      color: #c9d7ea !important;
     }
-    body .category-card strong {
-      font-size: 15px !important;
+    body.forasti-v3 .section-head.light .section-kicker {
+      background: rgba(212, 166, 74, 0.18) !important;
+      color: #f6dc9b !important;
     }
-    body .category-card small {
-      font-size: 12px !important;
+    body.forasti-v3 .category-card {
+      background: rgba(255, 255, 255, 0.07) !important;
+      border: 1px solid rgba(212, 166, 74, 0.28) !important;
+      border-radius: 20px !important;
+      padding: 20px !important;
+    }
+    body.forasti-v3 .category-card:hover {
+      background: rgba(255, 255, 255, 0.12) !important;
+      border-color: var(--v3-gold) !important;
+      transform: translateY(-3px);
     }
 
     /* صفحة الاستشارات */
-    body .consult-form-card {
-      background: linear-gradient(155deg, #071629, #102b4c) !important;
-      border: 1px solid rgba(212, 175, 98, 0.28) !important;
-      border-radius: 18px !important;
-      padding: 22px !important;
-      box-shadow: var(--f-shadow-md) !important;
+    body.forasti-v3 .consult-form-card {
+      background: linear-gradient(155deg, #071629, #122d52) !important;
+      border: 1px solid rgba(212, 166, 74, 0.3) !important;
+      border-radius: 22px !important;
+      padding: 24px !important;
+      box-shadow: var(--v3-shadow-lg) !important;
     }
-    body .consult-form-card h3 {
-      font-size: 17px !important;
-      margin-bottom: 4px;
+
+    /* المقالات التفاعلية */
+    .v3-articles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
     }
-    body .consult-form-card > p {
-      font-size: 12.5px !important;
+    .v3-article-card {
+      background: #ffffff;
+      border: 1px solid var(--v3-border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--v3-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .v3-article-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--v3-gold);
+    }
+    .v3-article-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+    .v3-article-card h3 {
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--v3-ink);
+    }
+    .v3-article-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--v3-muted);
+      line-height: 1.7;
+    }
+
+    /* التذييل */
+    body.forasti-v3 footer {
+      background: #071629 !important;
+      border-top: 2px solid rgba(212, 166, 74, 0.35);
+      padding: 30px 0 92px !important;
+    }
+    .v3-disclaimer {
+      max-width: 680px;
+      margin: 10px auto 0;
+      text-align: center;
+      font-size: 11.5px;
+      color: #93abc7;
+      line-height: 1.65;
+    }
+
+    /* ================= زر التواصل العائم القابل للفتح (بدلاً من الشريط المزدحم) ================= */
+    .v3-fab-wrap {
+      position: fixed;
+      left: 18px;
+      bottom: 22px;
+      z-index: 85;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+    .v3-fab-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px) scale(0.92);
+      transition: all .22s ease;
+    }
+    .v3-fab-wrap.open .v3-fab-menu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .v3-fab-item {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 17px;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+      transition: transform .18s ease;
+    }
+    .v3-fab-item:hover { transform: scale(1.08); }
+    .v3-fab-item.wa { background: #25d366; }
+    .v3-fab-item.ch { background: #0f766e; }
+    .v3-fab-item.tg { background: #229ed9; }
+    .v3-fab-item.ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+    .v3-fab-item.yt { background: #ff0000; }
+    .v3-fab-item.fb { background: #1877f2; }
+
+    .v3-fab-toggle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid rgba(212, 166, 74, 0.65);
+      background: linear-gradient(135deg, #0a192f, #1a3a63);
+      color: #f6dc9b;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 26px rgba(10, 25, 47, 0.34);
+      transition: transform .2s ease;
+    }
+    .v3-fab-wrap.open .v3-fab-toggle {
+      transform: rotate(45deg);
+    }
+
+    /* ================= شريط التطبيق السفلي للجوال ================= */
+    .v3-mobile-tabbar {
+      display: none;
+    }
+
+    /* ================= نافذة اختبار جاهزيتك للمنحة ================= */
+    .v3-quiz-card {
+      max-width: 520px !important;
+      width: 94% !important;
+      padding: 24px !important;
+      border-radius: 24px !important;
+    }
+    .v3-quiz-progress {
+      height: 6px;
+      background: #e9eff7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 18px;
+    }
+    .v3-quiz-progress-bar {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #2563eb, #d4a64a);
+      border-radius: 999px;
+      transition: width .28s ease;
+    }
+    .v3-quiz-q {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--v3-ink);
+      margin: 0 0 14px;
+    }
+    .v3-quiz-options {
+      display: grid;
+      gap: 9px;
+    }
+    .v3-quiz-opt {
+      width: 100%;
+      text-align: right;
+      font-family: "Cairo", sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--v3-ink);
+      background: #f8fafd;
+      border: 1.5px solid var(--v3-border);
+      border-radius: 14px;
+      padding: 12px 15px;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .v3-quiz-opt:hover {
+      border-color: var(--v3-gold);
+      background: #fffbeb;
+      transform: translateX(-2px);
+    }
+    .v3-quiz-result-box {
+      background: linear-gradient(145deg, #071629, #132f55);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      border: 1.5px solid rgba(212, 166, 74, 0.5);
       margin-bottom: 14px;
     }
-    body .consult-dark-form label span {
-      font-size: 12px !important;
+    .v3-score-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      background: rgba(212, 166, 74, 0.14);
+      border: 3px solid var(--v3-gold);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: #f9e6b3;
     }
-    body .consult-dark-form input,
-    body .consult-dark-form select,
-    body .consult-dark-form textarea {
-      font-size: 13px !important;
-      border-radius: 10px !important;
+    .v3-quiz-tips {
+      text-align: right;
+      background: #f8fafd;
+      border: 1px solid var(--v3-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: var(--v3-ink-2);
     }
+    .v3-quiz-tips li { margin-bottom: 5px; }
 
-    /* صفحة من نحن */
-    body .founder-box {
-      padding: 22px !important;
-    }
-
-    /* التذييل وأيقونات التواصل العائمة */
-    body footer {
-      background: var(--f-navy) !important;
-      border-top: 2px solid rgba(212, 175, 98, 0.35);
-      padding: 24px 0 82px !important;
-    }
-    body footer p {
-      font-size: 12px !important;
-    }
-    body .floating-socials {
-      background: rgba(7, 22, 41, 0.9) !important;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(212, 175, 98, 0.32) !important;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25) !important;
-      padding: 6px 10px !important;
-      gap: 7px !important;
-      border-radius: 999px !important;
-    }
-    body .float-social-btn {
-      width: 34px !important;
-      height: 34px !important;
-      font-size: 14.5px !important;
-    }
-
-    /* ---------- تجاوب متقن للجوال والأجهزة اللوحية ---------- */
+    /* ================= تجاوب الجوال والأجهزة اللوحية ================= */
     @media (max-width: 960px) {
-      body .site-header .nav-wrap {
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        padding: 9px 0 7px;
-        gap: 8px;
-        min-height: auto;
+      body.forasti-v3 .menu-toggle,
+      body.forasti-v3 .nav-actions .btn-primary,
+      body.forasti-v3 #mainNav {
+        display: none !important;
       }
-      body .site-header .brand {
-        order: 1;
-        gap: 8px;
+      body.forasti-v3 .site-header .nav-wrap {
+        min-height: 58px;
+        padding: 6px 0;
       }
-      body .site-header .brand-mark {
-        width: 34px;
-        height: 34px;
-        font-size: 16px;
-        border-radius: 10px;
+      body.forasti-v3 .brand-logo-wrap {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
       }
-      body .site-header .brand span:last-child {
+      body.forasti-v3 .brand-text strong {
         font-size: 15.5px;
       }
-      body .site-header .brand small {
+      body.forasti-v3 .brand-text small {
         font-size: 10px;
       }
-      .menu-toggle {
-        display: none !important;
-      }
-      body .nav-actions {
-        order: 2;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-      }
-      body .nav-actions .btn {
-        padding: 6px 10px;
-        font-size: 11.5px;
-        border-radius: 9px;
-      }
-      body .nav-actions .btn-primary {
-        display: none !important;
+      body.forasti-v3 .nav-actions .btn {
+        padding: 6px 11px !important;
+        font-size: 11.5px !important;
+        border-radius: 10px !important;
       }
       .student-dropdown {
         left: 0 !important;
         right: auto !important;
         min-width: 155px;
-        z-index: 95;
+        z-index: 120;
       }
-      body #mainNav {
-        order: 3;
-        position: static !important;
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 6px;
-        width: 100%;
+
+      .v3-hero {
+        padding: 20px 0 24px;
+      }
+      .v3-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .v3-hero-title {
+        font-size: 25px;
+      }
+      .v3-hero-sub {
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+      .v3-quick-search {
+        padding: 5px;
+      }
+      .v3-quick-search input {
+        font-size: 12.5px;
+      }
+      .v3-quick-search button {
+        padding: 8px 13px !important;
+        font-size: 12px !important;
+      }
+      .v3-bento-main {
+        padding: 15px;
+      }
+      .v3-bento-emblem {
+        width: 66px;
+        height: 66px;
+        border-radius: 16px;
+      }
+      .v3-dest-grid {
+        display: flex;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        padding: 7px 2px 2px;
-        margin: 0;
-        border-top: 1px solid #edf2f7;
-        background: transparent !important;
-        box-shadow: none !important;
-        opacity: 1 !important;
-        pointer-events: auto !important;
-        transform: none !important;
+        padding-bottom: 4px;
       }
-      body #mainNav::-webkit-scrollbar {
-        display: none;
+      .v3-dest-grid::-webkit-scrollbar { display: none; }
+      .v3-dest-card {
+        flex: 0 0 248px;
       }
-      body #mainNav a {
-        flex: 0 0 auto;
-        font-size: 12px;
-        padding: 5px 12px;
-        border-radius: 999px;
-        background: #f2f5fa;
-        color: var(--f-navy-2);
-        border: 1px solid #e3ebf4;
+      .v3-articles-grid {
+        grid-template-columns: 1fr;
       }
-      body #mainNav a.nav-active {
-        background: var(--f-navy) !important;
-        border-color: var(--f-navy) !important;
-        color: var(--f-gold) !important;
+      .v3-quiz-banner {
+        padding: 20px;
+        border-radius: 20px;
+      }
+      .v3-quiz-banner h3 {
+        font-size: 17px;
       }
 
-      /* تقليص Hero على الجوال ليظهر المحتوى فوراً */
-      body .hero {
-        padding: 22px 0 24px !important;
+      body.forasti-v3 .section {
+        padding: 26px 0 !important;
       }
-      body .hero-inner {
-        grid-template-columns: 1fr !important;
-        gap: 18px !important;
-      }
-      body .hero-copy h1 {
-        font-size: 23px !important;
-        line-height: 1.35 !important;
-        margin-bottom: 8px !important;
-      }
-      body .hero-copy p {
-        font-size: 13px !important;
-        margin-bottom: 14px !important;
-      }
-      body .hero-buttons {
-        margin-bottom: 14px !important;
-        flex-wrap: wrap;
-        gap: 8px !important;
-      }
-      body .hero-stats {
-        padding-top: 12px !important;
-        gap: 12px !important;
-      }
-      body .hero-stats strong {
-        font-size: 15px !important;
-      }
-      body .hero-stats small {
-        font-size: 10.5px !important;
-      }
-      body .art-orbit {
-        display: none !important;
-      }
-      body .hero-art {
-        padding: 4px 0 0 !important;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-      }
-      body .art-card {
-        max-width: 100% !important;
-        width: 100% !important;
-        padding: 14px 16px !important;
-        border-radius: 15px !important;
-      }
-      body .art-card .cap {
-        display: none;
-      }
-      body .art-card strong {
-        font-size: 16.5px !important;
-        margin: 4px 0 8px !important;
-      }
-      body .art-card strong br {
-        display: none;
-      }
-      body .art-card strong b {
-        margin-right: 4px;
-      }
-      body .floating-note {
-        position: static !important;
-        transform: none !important;
-        align-self: flex-start;
-        display: inline-flex;
-      }
-      body .floating-note.note-two {
-        display: none !important;
-      }
-
-      body .stats-strip-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 9px !important;
-      }
-      body .stat-box {
-        padding: 12px 10px !important;
-      }
-      body .stat-box strong {
-        font-size: 16.5px !important;
-      }
-      body .stat-box span {
-        font-size: 11px !important;
-      }
-
-      body .section {
-        padding: 24px 0 !important;
-      }
-      body .subpage-top-pad {
-        padding-top: 12px;
-      }
-      body .filter-chips {
+      body.forasti-v3 .filter-chips {
         flex-wrap: nowrap;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         padding-bottom: 4px;
       }
-      body .filter-chips::-webkit-scrollbar {
-        display: none;
-      }
-      body .filter-chips .chip {
+      body.forasti-v3 .filter-chips::-webkit-scrollbar { display: none; }
+      body.forasti-v3 .filter-chips .chip {
         flex: 0 0 auto;
         white-space: nowrap;
       }
-      body .search-actions {
+      body.forasti-v3 .search-actions {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 8px;
         width: 100%;
       }
-      body .search-actions .btn {
-        width: 100%;
+
+      /* شريط التطبيق السفلي */
+      .v3-mobile-tabbar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 95;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid var(--v3-border);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -8px 24px rgba(10, 25, 47, 0.08);
+      }
+      .v3-tab-btn {
+        background: transparent;
+        border: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         justify-content: center;
+        gap: 3px;
+        color: #64748b;
+        font-family: "Cairo", sans-serif;
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 4px 2px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .v3-tab-btn i {
+        font-size: 16px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        transition: all .2s ease;
+      }
+      .v3-tab-btn.active {
+        color: var(--v3-ink);
+        font-weight: 900;
+      }
+      .v3-tab-btn.active i {
+        background: var(--v3-ink);
+        color: var(--v3-gold-light);
+      }
+
+      .v3-fab-wrap {
+        left: 14px;
+        bottom: 78px;
+      }
+      .v3-fab-toggle {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+      }
+      body.forasti-v3 footer {
+        padding-bottom: 104px !important;
       }
     }
   </style>
 </head>
 
-<body>
+<body class="forasti-v3">
 
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="#home" data-page-link="home">
-      <span class="brand-mark">ف</span>
-      <span>فُرصتي<small>طريقك نحو المستقبل</small></span>
+      <span class="brand-logo-wrap">
+        <img src="icon-512.png" alt="شعار فرصتي" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <span class="brand-logo-fallback">ف</span>
+      </span>
+      <span class="brand-text">
+        <strong>فُرصتي</strong>
+        <small>منصتك الذكية للمنح الدولية</small>
+      </span>
     </a>
 
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة">☰</button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" style="display:none;">☰</button>
 
     <nav id="mainNav" aria-label="أقسام المنصة">
       <a href="#home" data-page-link="home" class="nav-active">الرئيسية</a>
       <a href="#scholarships" data-page-link="scholarships">المنح الدراسية</a>
       <a href="#categories" data-page-link="categories">التصنيفات</a>
       <a href="#consultations" data-page-link="consultations">الاستشارات</a>
-      <a href="#articles" data-page-link="articles">المقالات</a>
+      <a href="#articles" data-page-link="articles">الأدلة والمقالات</a>
       <a href="#about" data-page-link="about">من نحن</a>
     </nav>
 
     <div class="nav-actions">
       <div class="student-menu-wrap" style="position:relative;">
-        <button class="btn btn-outline" id="studentAccountOpen" type="button">حساب الطالب</button>
+        <button class="btn btn-outline" id="studentAccountOpen" type="button">
+          <i class="fa-regular fa-user"></i> حساب الطالب
+        </button>
         <div class="student-dropdown hidden" id="studentAccountDropdown">
-          <a href="dashboard.html">لوحتي</a>
+          <a href="dashboard.html">لوحتي وكرت العضوية</a>
           <button type="button" id="homeStudentLogoutBtn">تسجيل الخروج</button>
         </div>
       </div>
       <button class="btn btn-outline hidden" id="loginOpen" type="button">لوحة الإدارة</button>
-      <a class="btn btn-primary" href="#scholarships" data-page-link="scholarships">اكتشف المنح <span>←</span></a>
+      <a class="btn btn-primary" href="#scholarships" data-page-link="scholarships">اكتشف المنح ←</a>
     </div>
   </div>
 </header>
 
 <main>
 
-  <!-- ==================== 1. الصفحة الرئيسية ==================== -->
+  <!-- ==================== 1. الصفحة الرئيسية الجديدة 180° ==================== -->
   <div class="page-view" data-page="home">
-    <section class="hero">
-      <div class="container hero-inner">
 
-        <div class="hero-copy">
-          <span class="eyebrow"><i></i> مستقبلك يبدأ بفرصة</span>
+    <section class="v3-hero">
+      <div class="container v3-hero-grid">
+        <div>
+          <div class="v3-live-pill">
+            <span class="v3-live-dot"></span>
+            منح دراسية محدّثة بروابط تقديم رسمية ومباشرة
+          </div>
 
-          <h1>افتح أبواب <em>المستقبل</em><br>مع فرصتي</h1>
+          <h1 class="v3-hero-title">
+            طريقك الأذكى إلى <span>المنحة الجامعية</span> حول العالم
+          </h1>
 
-          <p>
-            اكتشف المنح الدراسية والفرص التعليمية حول العالم،
-            وابدأ رحلتك نحو تحقيق طموحاتك الأكاديمية بثقة ووضوح.
+          <p class="v3-hero-sub">
+            ابحث في أحدث المنح الممولة بالكامل، اختبر جاهزيتك في ثوانٍ، نظّم أوراقك داخل ملف الطالب، واحصل على كرت عضوية فرصتي الرسمي مجاناً.
           </p>
 
-          <div class="hero-buttons">
-            <a class="btn btn-gold" href="#scholarships" data-page-link="scholarships">تصفح المنح المتاحة <span>←</span></a>
-            <a class="text-link" href="#about" data-page-link="about">تعرف علينا <span>↗</span></a>
+          <!-- محرك بحث سريع مرتبط بقاعدة المنح مباشرة -->
+          <form class="v3-quick-search" id="heroQuickSearchForm">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="heroQuickSearchInput" placeholder="ابحث عن دولة أو تخصص أو منحة... (مثال: تركيا، هندسة)" autocomplete="off">
+            <button type="submit" class="btn btn-primary">ابحث الآن</button>
+          </form>
+
+          <div class="v3-quick-tags">
+            <small>الأكثر بحثاً:</small>
+            <button type="button" class="v3-tag-btn" data-quick-category="ممولة بالكامل">✦ ممولة بالكامل</button>
+            <button type="button" class="v3-tag-btn" data-quick-category="بكالوريوس">🎓 بكالوريوس</button>
+            <button type="button" class="v3-tag-btn" data-quick-category="ماجستير">📚 ماجستير</button>
+            <button type="button" class="v3-tag-btn" data-quick-query="تركيا">🇹🇷 تركيا</button>
+            <button type="button" class="v3-tag-btn" data-quick-query="ألمانيا">🇩🇪 ألمانيا</button>
           </div>
 
-          <div class="hero-stats">
-            <div>
-              <strong id="heroScholarshipCount">—</strong>
-              <small>فرصة تعليمية</small>
-            </div>
-            <div>
-              <strong>حول العالم</strong>
-              <small>وجهات دراسية متنوعة</small>
-            </div>
-            <div>
-              <strong>مجاناً</strong>
-              <small>التصفح والبحث</small>
-            </div>
+          <div class="v3-hero-actions">
+            <a class="btn btn-gold" href="#scholarships" data-page-link="scholarships">
+              تصفح جميع المنح <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <button type="button" class="btn btn-outline" id="openReadinessBtnHero">
+              <i class="fa-solid fa-bullseye"></i> اختبر جاهزيتك للمنحة
+            </button>
           </div>
         </div>
 
-        <div class="hero-art">
-          <div class="art-orbit orbit-one"></div>
-          <div class="art-orbit orbit-two"></div>
-
-          <div class="art-card">
-            <div class="cap">🎓</div>
-            <span class="art-label">FORASTI PLATFORM</span>
-            <strong>Learn. <br>Grow. <br><b>Achieve.</b></strong>
-            <div class="art-foot">
-              <span>فرصتك أقرب مما تتخيل</span>
-              <span>✦</span>
+        <!-- شبكة Bento الجاذبة للطلاب -->
+        <div class="v3-bento-stack">
+          <div class="v3-bento-card v3-bento-main">
+            <div>
+              <span class="v3-badge-gold">✦ بوابة فُرصتي الطلابية</span>
+              <h3>كل ما تحتاجه للقبول في مكان واحد</h3>
+              <p>منح موثّقة، متابعة مستنداتك، واستشارات أكاديمية مباشرة.</p>
+              <div class="v3-bento-metrics">
+                <div>
+                  <strong id="heroScholarshipCount">—</strong>
+                  <span>منحة متاحة الآن</span>
+                </div>
+                <div>
+                  <strong>100%</strong>
+                  <span>روابط رسمية</span>
+                </div>
+                <div>
+                  <strong>مجاناً</strong>
+                  <span>ملف الطالب</span>
+                </div>
+              </div>
+            </div>
+            <div class="v3-bento-emblem">
+              <img src="icon-512.png" alt="شعار فرصتي" onerror="this.style.display='none'">
             </div>
           </div>
 
-          <div class="floating-note note-one">✦ منح ممولة بالكامل وروابط رسمية</div>
-          <div class="floating-note note-two">🌍 فرص في أكثر من دولة</div>
-        </div>
+          <div class="v3-bento-card v3-bento-card-sm v3-bento-quiz" id="openReadinessCard" role="button" tabindex="0">
+            <div class="v3-bento-ico"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h4>اختبار جاهزيتك للمنحة</h4>
+            <p>أجب عن 5 أسئلة واعرف نسبتك المئوية وخطوتك القادمة فوراً.</p>
+            <span class="v3-bento-link">ابدأ الاختبار الآن ←</span>
+          </div>
 
+          <div class="v3-bento-card v3-bento-card-sm v3-bento-member" id="openStudentCardBento" role="button" tabindex="0">
+            <div class="v3-bento-ico"><i class="fa-solid fa-id-card"></i></div>
+            <h4>بطاقة عضوية فُرصتي</h4>
+            <p>أنشئ حسابك، ارفع ملفاتك، واطلب بطاقتك الرقمية برمز QR.</p>
+            <span class="v3-bento-link">افتح حساب الطالب ←</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- شريط الإحصائيات المميزة -->
-    <section class="stats-strip-section">
-      <div class="container stats-strip-grid">
-        <div class="stat-box">
-          <strong>100%</strong>
-          <span>روابط تقديم أصلية ومباشرة</span>
-        </div>
-        <div class="stat-box">
-          <strong>+2,400</strong>
-          <span>طالب مستفيد ومتابع أكاديمياً</span>
-        </div>
-        <div class="stat-box">
-          <strong>95%</strong>
-          <span>دقة تنظيم الملفات والتوجيه</span>
-        </div>
-        <div class="stat-box">
-          <strong>مجاناً</strong>
-          <span>دليل المنح والبحث والفرص</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- البنرات -->
-    <section class="banner-section">
+    <!-- البنرات الديناميكية من لوحة الإدارة -->
+    <section class="banner-section" style="margin-top:14px;">
       <div class="container">
-        <div class="section-kicker">مساحة مميزة</div>
-
         <div id="bannerSlider" class="banner-slider">
           <div class="banner-placeholder">
-            <span>مساحة البنرات الإعلانية</span>
-            <small>تظهر هنا الإعلانات والفرص المميزة التي يضيفها مدير الموقع</small>
+            <span>مساحة الإعلانات والفرص العاجلة</span>
+            <small>تظهر هنا البنرات والإعلانات المميزة المضافة من لوحة الإدارة</small>
           </div>
         </div>
-
         <div class="banner-dots" id="bannerDots"></div>
+      </div>
+    </section>
+
+    <!-- دليل الوجهات الدراسية الأكثر طلباً -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">دليل الوجهات الدراسية</span>
+            <h2>أشهر الدول للمنح والدراسة في الخارج</h2>
+            <p>اضغط على أي وجهة لاستكشاف المنح المرتبطة بها مباشرة.</p>
+          </div>
+          <a class="btn btn-outline" href="#scholarships" data-page-link="scholarships">كل الدول ←</a>
+        </div>
+
+        <div class="v3-dest-grid">
+          <div class="v3-dest-card" data-quick-query="تركيا">
+            <div class="v3-dest-top">
+              <div class="v3-dest-name">
+                <span class="v3-dest-flag">🇹🇷</span>
+                <div><strong>تركيا</strong><small>المنحة التركية وجامعات حكومية</small></div>
+              </div>
+              <span class="v3-dest-pill">الأكثر طلباً</span>
+            </div>
+            <div class="v3-dest-facts">
+              <div><span>متوسط المعيشة</span><b>300 – 450$ / شهر</b></div>
+              <div><span>سنة اللغة</span><b>مشمولة بالمنحة</b></div>
+            </div>
+          </div>
+
+          <div class="v3-dest-card" data-quick-query="ألمانيا">
+            <div class="v3-dest-top">
+              <div class="v3-dest-name">
+                <span class="v3-dest-flag">🇩🇪</span>
+                <div><strong>ألمانيا</strong><small>DAAD وجامعات بدون رسوم</small></div>
+              </div>
+              <span class="v3-dest-pill">تعليم مجاني</span>
+            </div>
+            <div class="v3-dest-facts">
+              <div><span>العمل الطلابي</span><b>مسموح 20 ساعة/أسبوع</b></div>
+              <div><span>قوة الشهادة</span><b>عالمية ومعتمدة</b></div>
+            </div>
+          </div>
+
+          <div class="v3-dest-card" data-quick-query="إيطاليا">
+            <div class="v3-dest-top">
+              <div class="v3-dest-name">
+                <span class="v3-dest-flag">🇮🇹</span>
+                <div><strong>إيطاليا</strong><small>منح الأقاليم DSU وMAECI</small></div>
+              </div>
+              <span class="v3-dest-pill">دعم معيشي</span>
+            </div>
+            <div class="v3-dest-facts">
+              <div><span>إعفاء الرسوم</span><b>شامل + سكن ومنحة</b></div>
+              <div><span>لغة الدراسة</span><b>إنجليزية أو إيطالية</b></div>
+            </div>
+          </div>
+
+          <div class="v3-dest-card" data-quick-query="قطر">
+            <div class="v3-dest-top">
+              <div class="v3-dest-name">
+                <span class="v3-dest-flag">🇶🇦</span>
+                <div><strong>قطر</strong><small>جامعة قطر ولوسيل وحمد بن خليفة</small></div>
+              </div>
+              <span class="v3-dest-pill">تمويل سخي</span>
+            </div>
+            <div class="v3-dest-facts">
+              <div><span>التمويل</span><b>رسوم + سكن + راتب</b></div>
+              <div><span>البيئة</span><b>عربية وعالمية</b></div>
+            </div>
+          </div>
+
+          <div class="v3-dest-card" data-quick-query="المجر">
+            <div class="v3-dest-top">
+              <div class="v3-dest-name">
+                <span class="v3-dest-flag">🇭🇺</span>
+                <div><strong>المجر (هنغاريا)</strong><small>منحة Stipendium Hungaricum</small></div>
+              </div>
+              <span class="v3-dest-pill">ممولة بالكامل</span>
+            </div>
+            <div class="v3-dest-facts">
+              <div><span>متوسط المعيشة</span><b>450 – 650€ / شهر</b></div>
+              <div><span>مقاعد عربية</span><b>مخصّصة سنوياً</b></div>
+            </div>
+          </div>
+
+          <div class="v3-dest-card" data-quick-query="ماليزيا">
+            <div class="v3-dest-top">
+              <div class="v3-dest-name">
+                <span class="v3-dest-flag">🇲🇾</span>
+                <div><strong>ماليزيا</strong><small>منحة MIS وجامعات بحثية</small></div>
+              </div>
+              <span class="v3-dest-pill">تكاليف ميسّرة</span>
+            </div>
+            <div class="v3-dest-facts">
+              <div><span>متوسط المعيشة</span><b>300 – 450$ / شهر</b></div>
+              <div><span>الدراسة</span><b>باللغة الإنجليزية</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- لافتة تفاعلية لاختبار الجاهزية -->
+    <section style="padding: 4px 0 18px;">
+      <div class="container">
+        <div class="v3-quiz-banner">
+          <div>
+            <span style="display:inline-block;font-size:11.5px;font-weight:800;color:#f6dc9b;margin-bottom:6px;">🎯 أداة فُرصتي الذكية</span>
+            <h3>هل ملفك جاهز فعلاً للتقديم على منحة ممولة بالكامل؟</h3>
+            <p>اكتشف نقاط قوتك والأوراق التي تنقصك في أقل من 30 ثانية واحصل على خطة عملية مجانية.</p>
+          </div>
+          <button type="button" class="btn btn-gold" id="openReadinessBtnBanner">
+            ابدأ اختبار الجاهزية الآن ←
+          </button>
+        </div>
       </div>
     </section>
 
@@ -974,39 +1479,39 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">خدماتنا المتكاملة</span>
-            <h2>دعم أكاديمي من اختيار الفرصة حتى التقديم</h2>
-            <p>نرافقك في تنظيم ملفك الأكاديمي واختيار المسار الأنسب لطموحك.</p>
+            <span class="section-kicker">كيف نساعدك؟</span>
+            <h2>دعم أكاديمي متكامل من أول خطوة حتى القبول</h2>
+            <p>أدوات عملية وإرشاد مباشر يجعل رحلة التقديم واضحة وبسيطة.</p>
           </div>
         </div>
 
         <div class="services-grid">
           <article class="service-card">
-            <div class="service-head-bar"><span>🌍</span><strong>المنح الدراسية الدولية</strong></div>
-            <p>دليل منظم للفرص والمنح التعليمية مع روابط رسمية ومواعيد واضحة.</p>
+            <div class="service-head-bar"><span>🌍</span><strong>دليل المنح الموثّق</strong></div>
+            <p>منح دراسية مصنّفة حسب الدرجة والدولة والتمويل مع مواعيد إغلاق دقيقة وروابط رسمية.</p>
             <ul>
-              <li>✓ فرز الفرص حسب الدرجة والتمويل والدولة</li>
-              <li>✓ تجهيز قائمة المستندات المطلوبة لكل منحة</li>
+              <li>✓ فرز فوري للفرص المناسبة لمسارك</li>
+              <li>✓ قائمة تحقق للمستندات المطلوبة لكل منحة</li>
             </ul>
             <a class="btn btn-outline full" href="#scholarships" data-page-link="scholarships">تصفح المنح</a>
           </article>
 
           <article class="service-card">
-            <div class="service-head-bar"><span>📄</span><strong>تجهيز الملف ورسالة الدافع</strong></div>
-            <p>إرشادات عملية لكتابة رسالة دافع مقنعة وتنظيم السيرة الذاتية والوثائق.</p>
+            <div class="service-head-bar"><span>🪪</span><strong>ملف الطالب وبطاقة العضوية</strong></div>
+            <p>احفظ أوراقك الجامعية في حسابك، تابع جاهزيتك، واستخرج بطاقة عضوية فُرصتي الرقمية.</p>
             <ul>
-              <li>✓ صياغة أهدافك الأكاديمية بوضوح</li>
-              <li>✓ مراجعة المتطلبات الأساسية قبل التقديم</li>
+              <li>✓ حفظ وتنظيم الوثائق في مكان آمن</li>
+              <li>✓ رقم طلابي موحّد وبطاقة برمز QR</li>
             </ul>
-            <a class="btn btn-outline full" href="#consultations" data-page-link="consultations">اطلب إرشاداً</a>
+            <button type="button" class="btn btn-outline full" id="openStudentFromService">افتح حسابك المجاني</button>
           </article>
 
           <article class="service-card">
-            <div class="service-head-bar"><span>💬</span><strong>الاستشارات الأكاديمية</strong></div>
-            <p>تواصل مباشر لمتابعة استفساراتك حول التخصصات والقبول ومواعيد التقديم.</p>
+            <div class="service-head-bar"><span>💬</span><strong>الاستشارات ومراجعة الملف</strong></div>
+            <p>تواصل مع فريق فُرصتي لاختيار المنحة الأنسب ومراجعة رسالة الدافع والسيرة الذاتية.</p>
             <ul>
-              <li>✓ متابعة حالة طلبك من داخل لوحة الطالب</li>
-              <li>✓ استجابة مباشرة عبر فريق المنصة</li>
+              <li>✓ متابعة حالة طلب الاستشارة من لوحتك</li>
+              <li>✓ توجيه عملي مخصّص حسب معدلك وتخصصك</li>
             </ul>
             <a class="btn btn-primary full" href="#consultations" data-page-link="consultations">احجز استشارة</a>
           </article>
@@ -1019,21 +1524,19 @@
   <div class="page-view hidden subpage-top-pad" data-page="scholarships">
     <section class="search-section">
       <div class="container search-panel">
-
         <div>
-          <span class="section-kicker">ابدأ رحلتك</span>
+          <span class="section-kicker">قاعدة بيانات المنح</span>
           <h2>ابحث عن فرصتك المناسبة</h2>
-          <p>استخدم خيارات البحث للوصول إلى المنحة التي تناسب طموحك.</p>
+          <p>صفّي المنح حسب الدرجة العلمية، الدولة، ونوع التمويل.</p>
         </div>
 
         <form id="searchForm" class="search-form">
-
           <label class="search-input">
             <span>⌕</span>
             <input
               id="searchInput"
               type="search"
-              placeholder="اسم المنحة أو الجامعة أو التخصص"
+              placeholder="اسم المنحة أو الجامعة أو الدولة أو التخصص"
               autocomplete="off">
           </label>
 
@@ -1059,21 +1562,19 @@
 
           <div class="search-actions">
             <button class="btn btn-primary" type="submit">ابحث الآن</button>
-            <button class="btn btn-outline" id="resetSearch" type="button">إعادة ضبط البحث</button>
+            <button class="btn btn-outline" id="resetSearch" type="button">إعادة ضبط</button>
           </div>
-
         </form>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-
         <div class="section-head">
           <div>
-            <span class="section-kicker">فرص مختارة لك</span>
+            <span class="section-kicker">فرص محدّثة باستمرار</span>
             <h2>أحدث المنح الدراسية</h2>
-            <p>تابع أحدث الفرص التعليمية المضافة إلى منصتنا.</p>
+            <p>اضغط على أي منحة لمراجعة التفاصيل وتجهيز مستنداتك.</p>
           </div>
 
           <button class="view-all" type="button" id="showAllScholarshipsBtn" style="background:none;border:0;cursor:pointer;">عرض جميع المنح <span>←</span></button>
@@ -1094,58 +1595,52 @@
         <div class="empty-state hidden" id="emptyState">
           <strong>لم نعثر على منح مطابقة</strong>
           <p>جرّب تغيير كلمات البحث أو خيارات التصفية.</p>
-          <button class="btn btn-outline" type="button" id="emptyResetSearch">
-            عرض جميع المنح
-          </button>
+          <button class="btn btn-outline" type="button" id="emptyResetSearch">عرض جميع المنح</button>
         </div>
-
       </div>
     </section>
   </div>
 
   <!-- ==================== 3. صفحة التصنيفات ==================== -->
   <div class="page-view hidden" data-page="categories">
-    <section class="feature-band" style="min-height:66vh;">
+    <section class="feature-band" style="min-height:68vh;">
       <div class="container">
-
         <div class="section-head light">
           <div>
-            <span class="section-kicker">اختر مسارك</span>
-            <h2>فرص تناسب كل طموح</h2>
-            <p>اختر المرحلة الأكاديمية لعرض المنح المخصصة لها مباشرة.</p>
+            <span class="section-kicker">اختر مسارك الأكاديمي</span>
+            <h2>فرص تناسب كل مرحلة وطموح</h2>
+            <p>اختر الدرجة العلمية لعرض المنح المخصّصة لها فوراً.</p>
           </div>
         </div>
 
         <div class="category-grid">
-
           <a class="category-card" href="#scholarships" data-degree="بكالوريوس">
             <span class="cat-icon">🎓</span>
             <strong>منح البكالوريوس</strong>
-            <small>ابدأ رحلتك الجامعية</small>
+            <small>ابدأ رحلتك الجامعية بعد الثانوية</small>
             <b>←</b>
           </a>
 
           <a class="category-card" href="#scholarships" data-degree="ماجستير">
             <span class="cat-icon">📚</span>
             <strong>منح الماجستير</strong>
-            <small>طوّر خبرتك وتخصصك</small>
+            <small>تعمّق في تخصصك وافتح آفاقاً جديدة</small>
             <b>←</b>
           </a>
 
           <a class="category-card" href="#scholarships" data-degree="دكتوراه">
             <span class="cat-icon">🔬</span>
             <strong>منح الدكتوراه</strong>
-            <small>اصنع أثراً بالبحث العلمي</small>
+            <small>اصنع أثراً علمياً في جامعات بحثية</small>
             <b>←</b>
           </a>
 
           <a class="category-card" href="#scholarships" data-degree="تدريب">
             <span class="cat-icon">💡</span>
-            <strong>التدريب والبرامج</strong>
-            <small>اكتسب مهارات جديدة</small>
+            <strong>التدريب والبرامج القصيرة</strong>
+            <small>برامج تبادل وزمالات عملية دولية</small>
             <b>←</b>
           </a>
-
         </div>
       </div>
     </section>
@@ -1156,13 +1651,11 @@
     <section class="section consultations-section">
       <div class="container">
         <div class="consult-layout">
-
           <div class="consult-info-col">
-            <span class="section-kicker">تواصل معنا</span>
-            <h2>نحن هنا للإجابة على استفساراتك ومساعدتك فوراً</h2>
+            <span class="section-kicker">الاستشارات والتواصل المباشر</span>
+            <h2>نحن هنا لمساعدتك في كل خطوة نحو القبول</h2>
             <p class="consult-lead">
-              تواصل معنا عبر قنواتنا الرسمية أو احجز استشارتك الأكاديمية لاختيار المنحة المناسبة،
-              تجهيز السيرة الذاتية، أو كتابة رسالة الدافع.
+              احجز استشارتك الأكاديمية لاختيار المنحة المناسبة، تجهيز السيرة الذاتية، أو مراجعة رسالة الدافع، أو تواصل معنا عبر قنواتنا الرسمية.
             </p>
 
             <div class="consult-channel-cards">
@@ -1272,52 +1765,60 @@
               <div class="form-message" id="consultationMessage" role="status"></div>
             </form>
           </div>
-
         </div>
       </div>
     </section>
   </div>
 
-  <!-- ==================== 5. صفحة المقالات والنصائح ==================== -->
+  <!-- ==================== 5. صفحة الأدلة والمقالات التفاعلية ==================== -->
   <div class="page-view hidden subpage-top-pad" data-page="articles">
-    <section class="section tips-section">
+    <section class="section">
       <div class="container">
-
         <div class="section-head">
           <div>
-            <span class="section-kicker">خطوتك التالية</span>
-            <h2>دليلك للتقديم بثقة</h2>
-            <p>مقالات ونصائح عملية تساعدك على تجهيز ملف قوي لطلب المنحة.</p>
+            <span class="section-kicker">مكتبة الطالب العملية</span>
+            <h2>أدلة ونصائح ترفع فرص قبولك</h2>
+            <p>اضغط على أي دليل لقراءة الخطوات العملية بالتفصيل.</p>
           </div>
           <a class="btn btn-gold" href="#scholarships" data-page-link="scholarships">استعرض المنح المتاحة ←</a>
         </div>
 
-        <div class="tips-grid">
-
-          <article class="tip-card">
-            <span>01</span>
+        <div class="v3-articles-grid">
+          <article class="v3-article-card">
             <div>
-              <h3>جهّز أوراقك مبكراً</h3>
-              <p>احرص على تجهيز السيرة الذاتية والشهادات المترجمة ورسائل التوصية قبل موعد التقديم بفترة كافية.</p>
+              <div class="v3-article-meta"><span>📄 دليل أساسي</span><span>قراءة دقيقتين</span></div>
+              <h3>كيف تكتب رسالة دافع (Motivation Letter) تُقنع لجنة المنحة؟</h3>
+              <p>الهيكل الذهبي من 4 فقرات يربط خلفيتك الأكاديمية وطموحك بالتخصص والدولة دون كلام إنشائي مكرر.</p>
             </div>
+            <button type="button" class="btn btn-outline" data-read-article="sop">اقرأ الدليل كاملاً ←</button>
           </article>
 
-          <article class="tip-card">
-            <span>02</span>
+          <article class="v3-article-card">
             <div>
-              <h3>اقرأ شروط المنحة بعناية</h3>
-              <p>تحقق من شروط الأهلية والتخصص ومتطلبات اللغة والموعد النهائي من المصدر الرسمي للمنحة.</p>
+              <div class="v3-article-meta"><span>🗂️ تجهيز الملف</span><span>قراءة دقيقتين</span></div>
+              <h3>قائمة الأوراق الأساسية التي تطلبها 90% من المنح العالمية</h3>
+              <p>جهّز ملفك مرة واحدة بصيغة PDF منظمة (كشف الدرجات، الهوية/الجواز، التوصيات، والأنشطة) لتقدّم خلال دقائق.</p>
             </div>
+            <button type="button" class="btn btn-outline" data-read-article="docs">اقرأ الدليل كاملاً ←</button>
           </article>
 
-          <article class="tip-card">
-            <span>03</span>
+          <article class="v3-article-card">
             <div>
-              <h3>اكتب رسالة دافع مميزة</h3>
-              <p>عبّر بوضوح عن أهدافك وخبراتك وأسباب اختيارك للبرنامج الدراسي والجامعة بشكل مقنع وأصيل.</p>
+              <div class="v3-article-meta"><span>⚠️ تجنّب الرفض</span><span>قراءة دقيقتين</span></div>
+              <h3>أكثر 5 أخطاء تؤدي لرفض طلبات المنح رغم المعدل العالي</h3>
+              <p>من نسخ النماذج الجاهزة وتأخير التقديم لآخر يوم، إلى رفع ملفات غير واضحة أو إهمال شروط اللغة.</p>
             </div>
+            <button type="button" class="btn btn-outline" data-read-article="mistakes">اقرأ الدليل كاملاً ←</button>
           </article>
 
+          <article class="v3-article-card">
+            <div>
+              <div class="v3-article-meta"><span>🎤 المقابلة الشخصية</span><span>قراءة دقيقتين</span></div>
+              <h3>كيف تجتاز مقابلة المنحة بثقة وتجيب عن أصعب 5 أسئلة؟</h3>
+              <p>تعلّم كيف تتحدث عن نفسك خلال دقيقة واحدة، وتشرح سبب اختيارك للدولة والجامعة وخطتك بعد التخرج.</p>
+            </div>
+            <button type="button" class="btn btn-outline" data-read-article="interview">اقرأ الدليل كاملاً ←</button>
+          </article>
         </div>
       </div>
     </section>
@@ -1328,23 +1829,22 @@
     <section class="section founder-section">
       <div class="container founder-box">
         <div class="founder-photo-wrap">
-          <img src="brand-visual.jpg" alt="هوية منصة فرصتي" class="founder-photo">
+          <img src="brand-visual.jpg" alt="هوية منصة فرصتي" class="founder-photo" onerror="this.src='icon-512.png'">
           <span class="founder-badge">فرصتي | FORASTI</span>
         </div>
 
         <div class="founder-content">
-          <span class="section-kicker">من نحن</span>
-          <h2>بوصلتك نحو المنح والفرص العالمية</h2>
+          <span class="section-kicker">عن منصة فُرصتي</span>
+          <h2>بوصلتك الرقمية نحو المنح والفرص العالمية</h2>
           <p>
-            منصة <strong>فرصتي</strong> مبادرة تعليمية وإرشادية تهدف لفتح أبواب المنح الدراسية
-            والبرامج الأكاديمية أمام الطلاب، ومساعدتهم على تنظيم ملفاتهم والتقديم بثقة ووضوح.
+            منصة <strong>فُرصتي</strong> مبادرة تعليمية وإرشادية مستقلة تهدف لفتح أبواب المنح الدراسية والبرامج الأكاديمية أمام الطلاب، ومساعدتهم على تنظيم ملفاتهم والتقديم بثقة ووضوح عبر الروابط الرسمية.
           </p>
           <div class="founder-highlights">
             <div><strong>إرشاد أكاديمي</strong><span>متابعة خطوة بخطوة</span></div>
-            <div><strong>ملف طالب جاهز</strong><span>تنظيم البيانات والمتطلبات</span></div>
+            <div><strong>ملف طالب وبطاقة</strong><span>تنظيم البيانات والمتطلبات</span></div>
             <div><strong>قنوات متابعة</strong><span>تحديثات فورية للمنح</span></div>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
             <a class="btn btn-gold" href="#scholarships" data-page-link="scholarships">اكتشف الفرص الآن ←</a>
             <a class="btn btn-outline" href="#consultations" data-page-link="consultations">تواصل معنا</a>
           </div>
@@ -1358,163 +1858,132 @@
 <!-- التذييل -->
 <footer>
   <div class="container footer-inner">
-
     <a class="brand footer-brand" href="#home" data-page-link="home">
-      <span class="brand-mark">ف</span>
-      <span>فُرصتي<small>طريقك نحو المستقبل</small></span>
+      <span class="brand-logo-wrap" style="width:36px;height:36px;">
+        <img src="icon-512.png" alt="شعار فرصتي" onerror="this.style.display='none'">
+      </span>
+      <span style="color:#fff;">فُرصتي<small style="color:#a9bdd6;">طريقك نحو المستقبل</small></span>
     </a>
 
     <div class="footer-social" aria-label="حسابات فرصتي على مواقع التواصل">
-
-      <a class="social-link whatsapp"
-         href="https://wa.me/970566452453"
-         target="_blank"
-         rel="noopener noreferrer"
-         aria-label="مراسلة فرصتي واتساب">
-        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-        <small>واتساب</small>
-      </a>
-
-      <a class="social-link whatsapp"
-         href="https://whatsapp.com/channel/0029VbDNZxA9sBIIXx0dBQ0G"
-         target="_blank"
-         rel="noopener noreferrer"
-         aria-label="قناة واتساب للمنح">
-        <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
-        <small>قناة المنح</small>
-      </a>
-
-      <a class="social-link facebook"
-         href="https://www.facebook.com/share/1U8jHtJQmz/"
-         target="_blank"
-         rel="noopener noreferrer"
-         aria-label="فيسبوك فرصتي">
-        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
-        <small>فيسبوك</small>
-      </a>
-
-      <a class="social-link instagram"
-         href="https://www.instagram.com/forasti.platform?fqnt=bXhpM3ZsMDRteWx4"
-         target="_blank"
-         rel="noopener noreferrer"
-         aria-label="إنستغرام فرصتي">
-        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-        <small>إنستغرام</small>
-      </a>
-
-      <a class="social-link youtube"
-         href="https://youtube.com/@forasti.platform?si=rZDauHqact5FJyNq"
-         target="_blank"
-         rel="noopener noreferrer"
-         aria-label="يوتيوب فرصتي">
-        <i class="fa-brands fa-youtube" aria-hidden="true"></i>
-        <small>يوتيوب</small>
-      </a>
-
-      <a class="social-link telegram"
-         href="https://t.me/forasti_platform"
-         target="_blank"
-         rel="noopener noreferrer"
-         aria-label="تيليجرام فرصتي">
-        <i class="fa-brands fa-telegram" aria-hidden="true"></i>
-        <small>تيليجرام</small>
-      </a>
-
+      <a class="social-link whatsapp" href="https://wa.me/970566452453" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i><small>واتساب</small></a>
+      <a class="social-link whatsapp" href="https://whatsapp.com/channel/0029VbDNZxA9sBIIXx0dBQ0G" target="_blank" rel="noopener noreferrer" aria-label="قناة المنح"><i class="fa-solid fa-bullhorn"></i><small>قناة المنح</small></a>
+      <a class="social-link facebook" href="https://www.facebook.com/share/1U8jHtJQmz/" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك"><i class="fa-brands fa-facebook-f"></i><small>فيسبوك</small></a>
+      <a class="social-link instagram" href="https://www.instagram.com/forasti.platform?fqnt=bXhpM3ZsMDRteWx4" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام"><i class="fa-brands fa-instagram"></i><small>إنستغرام</small></a>
+      <a class="social-link youtube" href="https://youtube.com/@forasti.platform?si=rZDauHqact5FJyNq" target="_blank" rel="noopener noreferrer" aria-label="يوتيوب"><i class="fa-brands fa-youtube"></i><small>يوتيوب</small></a>
+      <a class="social-link telegram" href="https://t.me/forasti_platform" target="_blank" rel="noopener noreferrer" aria-label="تيليجرام"><i class="fa-brands fa-telegram"></i><small>تيليجرام</small></a>
     </div>
 
     <p>© <span id="year"></span> فرصتي. جميع الحقوق محفوظة.</p>
+    <p class="v3-disclaimer">منصة فُرصتي منصة إرشادية مستقلة لتنظيم الفرص ومساعدة الطلاب؛ يتم التقديم الرسمي للمنح عبر روابط الجامعات والجهات المانحة المعتمدة.</p>
   </div>
 </footer>
 
-<!-- أيقونات قنوات التواصل العائمة أسفل الشاشة -->
-<div class="floating-socials" aria-label="قنوات التواصل السريعة">
-  <a class="float-social-btn whatsapp"
-     href="https://wa.me/970566452453"
-     target="_blank"
-     rel="noopener noreferrer"
-     title="مراسلة فرصتي عبر واتساب"
-     aria-label="واتساب">
-    <i class="fa-brands fa-whatsapp"></i>
-  </a>
-
-  <a class="float-social-btn channel"
-     href="https://whatsapp.com/channel/0029VbDNZxA9sBIIXx0dBQ0G"
-     target="_blank"
-     rel="noopener noreferrer"
-     title="قناة الواتس للمنح"
-     aria-label="قناة الواتس للمنح">
-    <i class="fa-solid fa-bullhorn"></i>
-  </a>
-
-  <a class="float-social-btn telegram"
-     href="https://t.me/forasti_platform"
-     target="_blank"
-     rel="noopener noreferrer"
-     title="تيليجرام فرصتي"
-     aria-label="تيليجرام">
-    <i class="fa-brands fa-telegram"></i>
-  </a>
-
-  <a class="float-social-btn youtube"
-     href="https://youtube.com/@forasti.platform?si=rZDauHqact5FJyNq"
-     target="_blank"
-     rel="noopener noreferrer"
-     title="يوتيوب فرصتي"
-     aria-label="يوتيوب">
-    <i class="fa-brands fa-youtube"></i>
-  </a>
-
-  <a class="float-social-btn instagram"
-     href="https://www.instagram.com/forasti.platform?fqnt=bXhpM3ZsMDRteWx4"
-     target="_blank"
-     rel="noopener noreferrer"
-     title="إنستغرام فرصتي"
-     aria-label="إنستغرام">
-    <i class="fa-brands fa-instagram"></i>
-  </a>
-
-  <a class="float-social-btn facebook"
-     href="https://www.facebook.com/share/1U8jHtJQmz/"
-     target="_blank"
-     rel="noopener noreferrer"
-     title="فيسبوك فرصتي"
-     aria-label="فيسبوك">
-    <i class="fa-brands fa-facebook-f"></i>
-  </a>
+<!-- زر التواصل العائم القابل للفتح -->
+<div class="v3-fab-wrap" id="v3FabWrap" aria-label="قنوات التواصل السريعة">
+  <div class="v3-fab-menu">
+    <a class="v3-fab-item wa" href="https://wa.me/970566452453" target="_blank" rel="noopener noreferrer" title="واتساب فرصتي"><i class="fa-brands fa-whatsapp"></i></a>
+    <a class="v3-fab-item ch" href="https://whatsapp.com/channel/0029VbDNZxA9sBIIXx0dBQ0G" target="_blank" rel="noopener noreferrer" title="قناة الواتس للمنح"><i class="fa-solid fa-bullhorn"></i></a>
+    <a class="v3-fab-item tg" href="https://t.me/forasti_platform" target="_blank" rel="noopener noreferrer" title="تيليجرام"><i class="fa-brands fa-telegram"></i></a>
+    <a class="v3-fab-item ig" href="https://www.instagram.com/forasti.platform?fqnt=bXhpM3ZsMDRteWx4" target="_blank" rel="noopener noreferrer" title="إنستغرام"><i class="fa-brands fa-instagram"></i></a>
+    <a class="v3-fab-item yt" href="https://youtube.com/@forasti.platform?si=rZDauHqact5FJyNq" target="_blank" rel="noopener noreferrer" title="يوتيوب"><i class="fa-brands fa-youtube"></i></a>
+    <a class="v3-fab-item fb" href="https://www.facebook.com/share/1U8jHtJQmz/" target="_blank" rel="noopener noreferrer" title="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+  </div>
+  <button type="button" class="v3-fab-toggle" id="v3FabToggle" aria-label="قنوات التواصل">
+    <i class="fa-solid fa-comments"></i>
+  </button>
 </div>
+
+<!-- شريط التنقل السفلي للجوال (مظهر تطبيق حقيقي) -->
+<nav class="v3-mobile-tabbar" aria-label="التنقل السريع">
+  <a class="v3-tab-btn active" href="#home" data-page-link="home" data-mobile-nav="home">
+    <i class="fa-solid fa-house"></i><span>الرئيسية</span>
+  </a>
+  <a class="v3-tab-btn" href="#scholarships" data-page-link="scholarships" data-mobile-nav="scholarships">
+    <i class="fa-solid fa-graduation-cap"></i><span>المنح</span>
+  </a>
+  <a class="v3-tab-btn" href="#articles" data-page-link="articles" data-mobile-nav="articles">
+    <i class="fa-solid fa-book-open"></i><span>الأدلة</span>
+  </a>
+  <a class="v3-tab-btn" href="#consultations" data-page-link="consultations" data-mobile-nav="consultations">
+    <i class="fa-solid fa-headset"></i><span>استشارة</span>
+  </a>
+  <button type="button" class="v3-tab-btn" id="mobileAccountTabBtn">
+    <i class="fa-solid fa-id-card"></i><span>حسابي</span>
+  </button>
+</nav>
+
+<!-- ==================== نافذة اختبار جاهزيتك للمنحة ==================== -->
+<div class="modal hidden" id="readinessModal">
+  <div class="modal-card v3-quiz-card">
+    <button class="modal-close" type="button" data-v3-close="readinessModal" aria-label="إغلاق">×</button>
+    <span class="section-kicker" style="margin-bottom:4px;">🎯 اختبار فُرصتي للجاهزية</span>
+    <h2 style="font-size:19px;margin:0;color:#0a192f;">كم نسبة جاهزيتك للتقديم على منحة؟</h2>
+
+    <div id="quizStepView">
+      <div class="v3-quiz-progress"><div class="v3-quiz-progress-bar" id="quizProgressBar"></div></div>
+      <div style="font-size:12px;font-weight:700;color:#5a6b82;margin-bottom:6px;" id="quizCounter">السؤال 1 من 5</div>
+      <h3 class="v3-quiz-q" id="quizQuestionText"></h3>
+      <div class="v3-quiz-options" id="quizOptionsWrap"></div>
+    </div>
+
+    <div id="quizResultView" class="hidden" style="margin-top:14px;">
+      <div class="v3-quiz-result-box">
+        <div class="v3-score-circle" id="quizScoreNum">0%</div>
+        <h3 id="quizLevelTitle" style="margin:0 0 4px;font-size:17px;color:#f9e6b3;"></h3>
+        <p id="quizLevelDesc" style="margin:0;font-size:12.5px;color:#d1dfef;"></p>
+      </div>
+      <ul class="v3-quiz-tips" id="quizTipsList"></ul>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="btn btn-gold" id="copyQuizResultBtn">نسخ نتيجتي للمشاركة</button>
+        <button type="button" class="btn btn-primary" id="quizGoConsultBtn">اطلب مراجعة ملفك</button>
+      </div>
+      <button type="button" class="btn btn-outline full" id="restartQuizBtn" style="margin-top:8px;">إعادة الاختبار</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== نافذة قراءة الأدلة والمقالات ==================== -->
+<div class="modal hidden" id="articleModal">
+  <div class="modal-card v3-quiz-card" style="text-align:right;">
+    <button class="modal-close" type="button" data-v3-close="articleModal" aria-label="إغلاق">×</button>
+    <span class="section-kicker" id="articleModalTag">دليل الطالب</span>
+    <h2 id="articleModalTitle" style="font-size:18.5px;margin:4px 0 12px;color:#0a192f;line-height:1.4;"></h2>
+    <div id="articleModalBody" style="font-size:13.5px;color:#334155;line-height:1.85;max-height:58vh;overflow-y:auto;padding-left:4px;"></div>
+    <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn btn-gold" href="#scholarships" data-page-link="scholarships" data-v3-close="articleModal">تصفح المنح الآن ←</a>
+      <a class="btn btn-outline" href="#consultations" data-page-link="consultations" data-v3-close="articleModal">اسأل فريق فُرصتي</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== نوافذ النظام الأصلية (محفوظة 100% للربط مع app.js) ==================== -->
 
 <!-- نافذة دخول الإدارة -->
 <div class="modal hidden" id="loginModal">
   <div class="modal-card login-card">
-
     <button class="modal-close" type="button" data-close="loginModal">×</button>
-
     <span class="brand-mark">ف</span>
     <h2>دخول لوحة الإدارة</h2>
     <p>هذه المنطقة مخصصة لمدير الموقع.</p>
-
     <form id="loginForm">
       <label>
         البريد الإلكتروني
         <input type="email" id="adminEmail" required autocomplete="username">
       </label>
-
       <label>
         كلمة المرور
         <input type="password" id="adminPassword" required autocomplete="current-password">
       </label>
-
       <button class="btn btn-primary full" type="submit">تسجيل الدخول</button>
       <div class="form-message" id="loginMessage"></div>
     </form>
-
   </div>
 </div>
 
 <!-- نافذة حساب الطالب -->
 <div class="modal hidden" id="studentAuthModal">
   <div class="modal-card student-modal-card">
-
     <div class="student-modal-banner">
       <button class="modal-close" type="button" data-close="studentAuthModal" aria-label="إغلاق">×</button>
       <span class="brand-mark">ف</span>
@@ -1533,29 +2002,24 @@
           <span>البريد الإلكتروني</span>
           <input type="email" id="studentLoginEmail" autocomplete="email" placeholder="example@gmail.com" required>
         </label>
-
         <label>
           <span>كلمة المرور</span>
           <input type="password" id="studentLoginPassword" autocomplete="current-password" placeholder="••••••••" required>
         </label>
-
         <div style="display:flex;justify-content:flex-start;">
           <button type="button" id="forgotPasswordBtn" style="background:none;border:0;padding:0;color:#1767b2;font-size:12.5px;font-weight:800;text-decoration:underline;">
             نسيت كلمة المرور؟ (إرسال رابط استعادة)
           </button>
         </div>
-
         <button class="btn btn-primary full" type="submit">دخول إلى حسابي ←</button>
         <div class="form-message" id="studentLoginMessage" role="status"></div>
       </form>
 
       <form id="studentRegisterForm" class="student-auth-form hidden">
-
         <label>
           <span>الاسم الكامل</span>
           <input type="text" id="studentRegisterName" autocomplete="name" minlength="2" maxlength="100" placeholder="اكتب اسمك الكامل" required>
         </label>
-
         <label>
           <span>البريد الإلكتروني</span>
           <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;">
@@ -1565,13 +2029,10 @@
             </button>
           </div>
         </label>
-
         <div id="emailVerificationBox" class="hidden" style="background:#f3f8fd;border:1px solid #cfe0f0;border-radius:11px;padding:10px 12px;font-size:12px;color:#102b4e;line-height:1.6;">
           تم تجهيز إرسال رابط التحقق إلى بريدك الإلكتروني. بعد إنشاء الحساب ستصلك رسالة تأكيد لتفعيل بريدك واستخدامه لاستعادة كلمة المرور عند الحاجة.
         </div>
-
         <label><span>رقم واتساب</span></label>
-
         <div class="whatsapp-input-row">
           <select id="studentWhatsappCode" aria-label="مفتاح الدولة" required>
             <option value="+970" selected>فلسطين (+970)</option>
@@ -1585,38 +2046,24 @@
             <option value="+44">بريطانيا (+44)</option>
             <option value="+1">أمريكا/كندا (+1)</option>
           </select>
-
-          <input
-            type="tel"
-            id="studentWhatsappNumber"
-            inputmode="tel"
-            autocomplete="tel-national"
-            placeholder="رقم الهاتف دون مفتاح الدولة"
-            minlength="6"
-            maxlength="18"
-            required>
+          <input type="tel" id="studentWhatsappNumber" inputmode="tel" autocomplete="tel-national" placeholder="رقم الهاتف دون مفتاح الدولة" minlength="6" maxlength="18" required>
         </div>
-
         <label>
           <span>كلمة المرور</span>
           <input type="password" id="studentRegisterPassword" autocomplete="new-password" minlength="8" placeholder="8 أحرف أو أرقام على الأقل" required>
         </label>
-
         <label>
           <span>تأكيد كلمة المرور</span>
           <input type="password" id="studentRegisterConfirm" autocomplete="new-password" minlength="8" placeholder="أعد كتابة كلمة المرور" required>
         </label>
-
         <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;background:#f8fbfe;border:1px solid #dce5ee;border-radius:11px;padding:10px 12px;">
           <input type="checkbox" id="confirmDataCheckbox" required style="width:18px;height:18px;min-height:18px;margin-top:2px;flex-shrink:0;">
           <span style="font-size:12px;line-height:1.6;color:#172b42;">
             هل أنت متأكد من صحة بياناتك وبريدك الإلكتروني؟ أؤكد أن بريدي صحيح وسيفيدني في استعادة كلمة المرور إذا نسيتها.
           </span>
         </label>
-
         <button class="btn btn-gold full" type="submit">إنشاء حسابي الآن ✦</button>
         <div class="form-message" id="studentRegisterMessage" role="status"></div>
-
       </form>
     </div>
   </div>
@@ -1625,50 +2072,27 @@
 <!-- نافذة تجهيز مستندات المنحة -->
 <div class="modal hidden" id="scholarshipApplyModal">
   <div class="modal-card student-apply-card">
-
     <button class="modal-close" type="button" data-close="scholarshipApplyModal" aria-label="إغلاق">×</button>
-
     <h2>تجهيز مستندات المنحة</h2>
     <p id="applyScholarshipTitle">اختر المستندات المناسبة لهذه المنحة.</p>
-
     <div id="applyRequiredDocuments" class="apply-required-documents"></div>
     <div id="applySavedDocuments" class="apply-saved-documents"></div>
-
     <div class="form-message" id="applyDocumentsMessage" role="status"></div>
-
-    <button type="button" class="btn btn-primary full" id="saveScholarshipDocumentsBtn">
-      حفظ اختياراتي
-    </button>
-
-    <p class="field-hint">
-      حفظ الاختيارات لا يعني إرسال الطلب أو المستندات إلى الجامعة.
-      اتبع رابط التقديم الرسمي لإرسال طلبك.
-    </p>
-
+    <button type="button" class="btn btn-primary full" id="saveScholarshipDocumentsBtn">حفظ اختياراتي</button>
+    <p class="field-hint">حفظ الاختيارات لا يعني إرسال الطلب أو المستندات إلى الجامعة. اتبع رابط التقديم الرسمي لإرسال طلبك.</p>
   </div>
 </div>
 
 <!-- نافذة طلب الاستشارة السريعة -->
 <div class="modal hidden" id="consultationModal">
   <div class="modal-card consultation-modal-card">
-
     <button class="modal-close" type="button" data-close="consultationModal" aria-label="إغلاق">×</button>
-
     <span class="brand-mark">ف</span>
     <h2>طلب استشارة أكاديمية</h2>
     <p>املأ المعلومات التالية وسنتابع طلبك في أقرب وقت.</p>
-
     <form id="quickConsultationForm" class="admin-form">
-      <label>
-        الاسم الكامل
-        <input type="text" id="quickConsultName" maxlength="100" placeholder="اكتب اسمك الكامل" required>
-      </label>
-
-      <label>
-        رقم الهاتف / واتساب
-        <input type="tel" id="quickConsultPhone" maxlength="25" placeholder="+970xxxxxxxxx" required>
-      </label>
-
+      <label>الاسم الكامل<input type="text" id="quickConsultName" maxlength="100" placeholder="اكتب اسمك الكامل" required></label>
+      <label>رقم الهاتف / واتساب<input type="tel" id="quickConsultPhone" maxlength="25" placeholder="+970xxxxxxxxx" required></label>
       <label>
         نوع الاستشارة
         <select id="quickConsultType" required>
@@ -1682,7 +2106,6 @@
           <option value="أخرى">استشارة أخرى</option>
         </select>
       </label>
-
       <label>
         المرحلة الدراسية
         <select id="quickConsultEducation" required>
@@ -1695,22 +2118,9 @@
           <option>أخرى</option>
         </select>
       </label>
-
-      <label>
-        التخصص الدراسي
-        <input type="text" id="quickConsultMajor" maxlength="120" placeholder="مثال: هندسة الحاسوب" required>
-      </label>
-
-      <label>
-        الموعد المفضل للتواصل
-        <input type="text" id="quickConsultTime" maxlength="100" placeholder="مثال: مساءً أو بعد الساعة الخامسة">
-      </label>
-
-      <label>
-        تفاصيل طلبك
-        <textarea id="quickConsultDetails" rows="4" maxlength="2000" placeholder="اكتب ملخصاً عن الاستشارة التي تحتاجها..." required></textarea>
-      </label>
-
+      <label>التخصص الدراسي<input type="text" id="quickConsultMajor" maxlength="120" placeholder="مثال: هندسة الحاسوب" required></label>
+      <label>الموعد المفضل للتواصل<input type="text" id="quickConsultTime" maxlength="100" placeholder="مثال: مساءً أو بعد الساعة الخامسة"></label>
+      <label>تفاصيل طلبك<textarea id="quickConsultDetails" rows="4" maxlength="2000" placeholder="اكتب ملخصاً عن الاستشارة التي تحتاجها..." required></textarea></label>
       <button class="btn btn-gold full" type="submit">إرسال طلب الاستشارة</button>
       <div class="form-message" id="quickConsultMessage" role="status"></div>
     </form>
@@ -1719,6 +2129,7 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- ==================== سكربت التنقل والأدوات التفاعلية ==================== -->
 <script>
   (function () {
     var VALID_PAGES = {
@@ -1726,7 +2137,7 @@
       scholarships: "المنح الدراسية | فرصتي",
       categories: "التصنيفات | فرصتي",
       consultations: "الاستشارات والتواصل | فرصتي",
-      articles: "المقالات والنصائح | فرصتي",
+      articles: "الأدلة والمقالات | فرصتي",
       about: "من نحن | فرصتي"
     };
 
@@ -1740,15 +2151,12 @@
       document.querySelectorAll(".page-view[data-page]").forEach(function (view) {
         view.classList.toggle("hidden", view.getAttribute("data-page") !== target);
       });
-      var activeNavLink = null;
       document.querySelectorAll("#mainNav a[data-page-link]").forEach(function (a) {
-        var isMatch = a.getAttribute("data-page-link") === target;
-        a.classList.toggle("nav-active", isMatch);
-        if (isMatch) activeNavLink = a;
+        a.classList.toggle("nav-active", a.getAttribute("data-page-link") === target);
       });
-      if (activeNavLink && typeof activeNavLink.scrollIntoView === "function") {
-        activeNavLink.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      }
+      document.querySelectorAll("[data-mobile-nav]").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-mobile-nav") === target);
+      });
       document.title = VALID_PAGES[target];
       if (pushHash) {
         var nextHash = "#" + target;
@@ -1756,18 +2164,289 @@
           history.pushState({ page: target }, "", nextHash);
         }
       }
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     window.openForastiPage = openForastiPage;
 
+    function triggerScholarshipQuery(queryText) {
+      openForastiPage("scholarships", true);
+      var input = document.getElementById("searchInput");
+      var form = document.getElementById("searchForm");
+      if (input) {
+        input.value = queryText || "";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      if (form) {
+        form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+      }
+    }
+
+    function triggerScholarshipCategory(catName) {
+      openForastiPage("scholarships", true);
+      var chip = document.querySelector('#categoryChips .chip[data-category="' + catName + '"]');
+      if (chip) chip.click();
+    }
+
+    // محرك البحث السريع في الصفحة الرئيسية
+    var quickForm = document.getElementById("heroQuickSearchForm");
+    if (quickForm) {
+      quickForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var q = (document.getElementById("heroQuickSearchInput")?.value || "").trim();
+        triggerScholarshipQuery(q);
+      });
+    }
+
+    // زر فتح حساب الطالب من البطاقات وشريط الجوال
+    function openStudentShortcut() {
+      var btn = document.getElementById("studentAccountOpen");
+      if (btn) btn.click();
+    }
+    ["mobileAccountTabBtn", "openStudentCardBento", "openStudentFromService"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("click", openStudentShortcut);
+    });
+
+    // زر التواصل العائم (FAB)
+    var fabWrap = document.getElementById("v3FabWrap");
+    var fabToggle = document.getElementById("v3FabToggle");
+    if (fabWrap && fabToggle) {
+      fabToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        fabWrap.classList.toggle("open");
+      });
+      document.addEventListener("click", function (e) {
+        if (!fabWrap.contains(e.target)) fabWrap.classList.remove("open");
+      });
+    }
+
+    // ---------- أداة اختبار جاهزيتك للمنحة ----------
+    var QUIZ_QUESTIONS = [
+      {
+        q: "ما هو معدلك الدراسي (التوجيهي أو الجامعي)؟",
+        options: [
+          { label: "90% فأعلى (امتياز)", pts: 25 },
+          { label: "80% إلى 89% (جيد جداً)", pts: 20 },
+          { label: "70% إلى 79% (جيد)", pts: 14 },
+          { label: "أقل من 70%", pts: 8 }
+        ]
+      },
+      {
+        q: "ما هو مستواك الحالي في اللغة الإنجليزية؟",
+        options: [
+          { label: "عندي شهادة IELTS / TOEFL أو مستواي متقدم (B2+)", pts: 25 },
+          { label: "مستواي متوسط وأعمل على تطويره (B1)", pts: 18 },
+          { label: "أساسي (A1 / A2) وأحتاج منحة بسنة تحضيرية", pts: 12 }
+        ]
+      },
+      {
+        q: "هل أوراقك الأساسية جاهزة (جواز سفر / كشف درجات مترجم)؟",
+        options: [
+          { label: "نعم، معظمها جاهز ومُترجم PDF", pts: 20 },
+          { label: "عندي بعضها وبحاجة لاستكمال الباقي", pts: 13 },
+          { label: "لم أبدأ بتجهيز الأوراق بعد", pts: 6 }
+        ]
+      },
+      {
+        q: "هل لديك سيرة ذاتية (CV) ورسالة دافع جاهزة؟",
+        options: [
+          { label: "نعم، مجهّزة ومراجعة باحترافية", pts: 15 },
+          { label: "عندي مسوّدة وتحتاج تحسيناً", pts: 10 },
+          { label: "لا، أحتاج مساعدة في كتابتها", pts: 5 }
+        ]
+      },
+      {
+        q: "هل شاركت في أنشطة تطوعية أو دورات أو مشاريع خارج الدراسة؟",
+        options: [
+          { label: "نعم، لدي شهادات ومشاريع واضحة", pts: 15 },
+          { label: "بعض الدورات البسيطة فقط", pts: 10 },
+          { label: "لا يوجد حالياً", pts: 5 }
+        ]
+      }
+    ];
+
+    var quizIdx = 0;
+    var quizScore = 0;
+    var lastResultText = "";
+
+    function openReadinessModal() {
+      quizIdx = 0;
+      quizScore = 0;
+      document.getElementById("quizStepView")?.classList.remove("hidden");
+      document.getElementById("quizResultView")?.classList.add("hidden");
+      renderQuizStep();
+      document.getElementById("readinessModal")?.classList.remove("hidden");
+    }
+
+    function renderQuizStep() {
+      var item = QUIZ_QUESTIONS[quizIdx];
+      var pct = Math.round(((quizIdx + 1) / QUIZ_QUESTIONS.length) * 100);
+      var bar = document.getElementById("quizProgressBar");
+      if (bar) bar.style.width = pct + "%";
+      document.getElementById("quizCounter").textContent = "السؤال " + (quizIdx + 1) + " من " + QUIZ_QUESTIONS.length;
+      document.getElementById("quizQuestionText").textContent = item.q;
+      var wrap = document.getElementById("quizOptionsWrap");
+      wrap.innerHTML = "";
+      item.options.forEach(function (opt) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "v3-quiz-opt";
+        btn.textContent = opt.label;
+        btn.addEventListener("click", function () {
+          quizScore += opt.pts;
+          quizIdx++;
+          if (quizIdx < QUIZ_QUESTIONS.length) {
+            renderQuizStep();
+          } else {
+            showQuizResult();
+          }
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function showQuizResult() {
+      document.getElementById("quizStepView")?.classList.add("hidden");
+      document.getElementById("quizResultView")?.classList.remove("hidden");
+      document.getElementById("quizScoreNum").textContent = quizScore + "%";
+
+      var title = "", desc = "", tips = [];
+      if (quizScore >= 80) {
+        title = "مؤهّل بقوة للمنح الممولة بالكامل! 🏆";
+        desc = "ملفك قوي جداً وتستطيع المنافسة على أبرز المنح الحكومية والجامعية.";
+        tips = [
+          "قدّم على 3 إلى 5 منح متقاربة في التخصص لتعظيم فرص قبولك.",
+          "خصّص رسالة الدافع لكل جامعة بدلاً من إرسال نسخة واحدة للجميع.",
+          "افتح حساب الطالب في فُرصتي لحفظ مستنداتك ومتابعة مواعيد الإغلاق."
+        ];
+      } else if (quizScore >= 58) {
+        title = "قريب جداً من الجاهزية الكاملة ✨";
+        desc = "لديك أساس ممتاز، ومع خطوتين بسيطتين سيصبح ملفك منافساً بقوة.";
+        tips = [
+          "ركّز الآن على تجهيز نسخة احترافية من السيرة الذاتية ورسالة الدافع.",
+          "استهدف المنح التي توفّر سنة لغة تحضيرية (مثل المنحة التركية والمجرية).",
+          "احجز استشارة سريعة معنا لترشيح أنسب 3 منح لمعدلك الحالي."
+        ];
+      } else {
+        title = "بداية موفّقة — تحتاج خطة تجهيز واضحة 🚀";
+        desc = "لا تقلق! أغلب المقبولين بدأوا من هذه النقطة ورفعوا جاهزيتهم خلال شهرين.";
+        tips = [
+          "ابدأ فوراً بترجمة كشف درجاتك واستخراج أوراقك الأساسية بصيغة PDF.",
+          "خصص 30 دقيقة يومياً للغة الإنجليزية مع دورة مجانية بشهادة لإغناء سيرتك.",
+          "تواصل مع فريق فُرصتي لنرسم لك خطة تجهيز واضحة للموسم القادم."
+        ];
+      }
+      document.getElementById("quizLevelTitle").textContent = title;
+      document.getElementById("quizLevelDesc").textContent = desc;
+      document.getElementById("quizTipsList").innerHTML = tips.map(function (t) { return "<li>✓ " + t + "</li>"; }).join("");
+      lastResultText = "نتيجتي في اختبار جاهزية المنح على منصة فُرصتي: " + quizScore + "% — " + title + "\nجرّب الاختبار مجاناً عبر: https://forasti.netlify.app";
+    }
+
+    ["openReadinessBtnHero", "openReadinessCard", "openReadinessBtnBanner"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("click", openReadinessModal);
+    });
+    document.getElementById("restartQuizBtn")?.addEventListener("click", openReadinessModal);
+    document.getElementById("quizGoConsultBtn")?.addEventListener("click", function () {
+      document.getElementById("readinessModal")?.classList.add("hidden");
+      openForastiPage("consultations", true);
+    });
+    document.getElementById("copyQuizResultBtn")?.addEventListener("click", function () {
+      if (navigator.clipboard && lastResultText) {
+        navigator.clipboard.writeText(lastResultText).catch(function () {});
+      }
+      var t = document.getElementById("toast");
+      if (t) {
+        t.textContent = "تم نسخ نتيجتك! شاركها الآن على واتساب أو إنستغرام.";
+        t.classList.add("show");
+        setTimeout(function () { t.classList.remove("show"); }, 3000);
+      }
+    });
+
+    // ---------- محتوى نافذة الأدلة والمقالات ----------
+    var ARTICLES_DATA = {
+      sop: {
+        tag: "📄 دليل رسالة الدافع",
+        title: "كيف تكتب رسالة دافع (Motivation Letter) تُقنع لجنة المنحة؟",
+        body:
+          "<p><strong>1. المقدمة (من أنت ولماذا هذا التخصص؟):</strong> ابدأ بقصة قصيرة حقيقية أو شغف عملي قادك لاختيار هذا التخصص، وابتعد عن الجمل المحفوظة.</p>" +
+          "<p><strong>2. إنجازاتك الأكاديمية والعملية:</strong> اذكر مشروعاً أنجزته، دورة مميزة، أو عملاً تطوعياً يثبت أنك طالب مبادر وملتزم.</p>" +
+          "<p><strong>3. لماذا هذه الجامعة وهذه الدولة؟</strong> اذكر سبباً محدداً (اسم برنامج دراسي، جودة البحث، أو البيئة الثقافية) ليرى المُقيّم أنك بحثت فعلاً.</p>" +
+          "<p><strong>4. خطتك بعد التخرج:</strong> وضّح كيف ستنفع مجتمعك أو مجال عملك بعد عودتك بهذه الشهادة. احرص أن لا تتجاوز الرسالة صفحة واحدة (500 إلى 700 كلمة).</p>"
+      },
+      docs: {
+        tag: "🗂️ تجهيز الملف",
+        title: "قائمة الأوراق الأساسية التي تطلبها 90% من المنح العالمية",
+        body:
+          "<p>• <strong>جواز سفر ساري المفعول</strong> (أو الهوية الوطنية في حال سمحت المنحة).</p>" +
+          "<p>• <strong>شهادة الثانوية أو البكالوريوس وكشف الدرجات</strong> مترجمة للغة الإنجليزية ومصدّقة، وممسوحة بوضوح بصيغة PDF.</p>" +
+          "<p>• <strong>رسالتا توصية</strong> من أساتذة يعرفون مستواك الأكاديمي بتوقيع وختم وبريد رسمي.</p>" +
+          "<p>• <strong>سيرة ذاتية أكاديمية (CV)</strong> منظمة من صفحة أو صفحتين + صورة شخصية بخلفية بيضاء.</p>" +
+          "<p>• <strong>نصيحة ذهبية:</strong> احفظ نسخة من هذه الملفات داخل <strong>لوحة الطالب في فُرصتي</strong> لتكون جاهزة دائماً على هاتفك.</p>"
+      },
+      mistakes: {
+        tag: "⚠️ تجنّب الرفض",
+        title: "أكثر 5 أخطاء تؤدي لرفض طلبات المنح رغم المعدل العالي",
+        body:
+          "<p><strong>1. النسخ واللصق في رسالة الدافع:</strong> لجان المنح تكتشف فوراً الرسائل المنسوخة أو المكتوبة بالكامل بذكاء اصطناعي بلا طابع شخصي.</p>" +
+          "<p><strong>2. التقديم في الساعات الأخيرة:</strong> ضغط السيرفرات أو نسيان وثيقة واحدة قد يضيع عليك سنة كاملة.</p>" +
+          "<p><strong>3. تصوير الأوراق بكاميرا مهزوزة:</strong> استخدم تطبيق مسح ضوئي (Scanner) لتظهر المستندات نظيفة ومستقيمة.</p>" +
+          "<p><strong>4. تجاهل شروط التخصص أو العمر:</strong> اقرأ شروط الأهلية بدقة قبل استهلاك وقتك في التقديم.</p>" +
+          "<p><strong>5. عدم وجود أنشطة مساندة:</strong> الدورات القصيرة والعمل التطوعي تصنع الفارق بين طالبين لهما نفس المعدل.</p>"
+      },
+      interview: {
+        tag: "🎤 المقابلة الشخصية",
+        title: "كيف تجتاز مقابلة المنحة بثقة وتجيب عن أصعب 5 أسئلة؟",
+        body:
+          "<p><strong>1. «عرّف عن نفسك»:</strong> لخّص مسارك الدراسي، أهم مهارة لديك، وهدفك الأكاديمي في 60 ثانية بثقة وابتسامة.</p>" +
+          "<p><strong>2. «لماذا اخترت هذا التخصص؟»:</strong> اربط الإجابة بما قرأته أو عملت عليه سابقاً لا بمجرد رغبة عامة.</p>" +
+          "<p><strong>3. «لماذا دولتنا تحديداً؟»:</strong> تحدث عن قوة التعليم فيها وانفتاحك على تعلّم لغتها وثقافتها.</p>" +
+          "<p><strong>4. «أين ترى نفسك بعد 5 سنوات؟»:</strong> قدّم رؤية واقعية تجمع بين تطوير نفسك وخدمة مجتمعك.</p>" +
+          "<p><strong>5. تجهيز تقني:</strong> افحص الإنترنت والإضاءة والصوت قبل الموعد بـ 15 دقيقة وارتدِ لباساً رسمياً مرتباً.</p>"
+      }
+    };
+
+    // مستمع النقر العام للتنقل والأدوات
     document.addEventListener("click", function (event) {
+      var closeV3 = event.target.closest("[data-v3-close]");
+      if (closeV3) {
+        var modalId = closeV3.getAttribute("data-v3-close");
+        document.getElementById(modalId)?.classList.add("hidden");
+      }
+
+      var readBtn = event.target.closest("[data-read-article]");
+      if (readBtn) {
+        var key = readBtn.getAttribute("data-read-article");
+        var art = ARTICLES_DATA[key];
+        if (art) {
+          document.getElementById("articleModalTag").textContent = art.tag;
+          document.getElementById("articleModalTitle").textContent = art.title;
+          document.getElementById("articleModalBody").innerHTML = art.body;
+          document.getElementById("articleModal")?.classList.remove("hidden");
+        }
+        return;
+      }
+
+      var quickCat = event.target.closest("[data-quick-category]");
+      if (quickCat) {
+        triggerScholarshipCategory(quickCat.getAttribute("data-quick-category"));
+        return;
+      }
+
+      var quickQuery = event.target.closest("[data-quick-query]");
+      if (quickQuery) {
+        triggerScholarshipQuery(quickQuery.getAttribute("data-quick-query"));
+        return;
+      }
+
       var link = event.target.closest("[data-page-link]");
       if (link) {
         event.preventDefault();
         openForastiPage(link.getAttribute("data-page-link"), true);
         return;
       }
+
       var catCard = event.target.closest(".category-card[data-degree]");
       if (catCard) {
         event.preventDefault();
@@ -1782,8 +2461,9 @@
   })();
 </script>
 
-<script type="module" src="app.js?v=29"></script>
+<script type="module" src="app.js?v=30"></script>
 
+<!-- ==================== تفعيل التطبيق المجاني (PWA) وشريط التثبيت ==================== -->
 <script>
   (function () {
     if ("serviceWorker" in navigator) {
@@ -1804,22 +2484,17 @@
 
     var bar = document.createElement("div");
     bar.id = "pwaInstallBar";
-    bar.setAttribute(
-      "style",
-      "background:linear-gradient(90deg,#071629,#122d4f);color:#fff;border-bottom:1px solid rgba(212,175,98,0.35);padding:8px 14px;font-family:Cairo,sans-serif;"
-    );
-
     bar.innerHTML =
       '<div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;">' +
         '<div style="display:flex;align-items:center;gap:8px;min-width:0;">' +
-          '<img src="icon-512.png" alt="فُرصتي" onerror="this.style.display=\'none\'" style="width:28px;height:28px;border-radius:8px;object-fit:cover;border:1px solid rgba(212,175,98,0.5);flex-shrink:0;">' +
-          '<div style="font-size:12px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
-            '<strong style="color:#f5dc9b;">تطبيق فُرصتي</strong> — ثبّته على هاتفك للتصفح السريع' +
+          '<img src="icon-512.png" alt="فُرصتي" onerror="this.style.display=\'none\'" style="width:26px;height:26px;border-radius:7px;object-fit:cover;border:1px solid rgba(212,166,74,0.5);flex-shrink:0;">' +
+          '<div style="font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' +
+            '<strong style="color:#f6dc9b;">تطبيق فُرصتي</strong> — ثبّته على هاتفك بضغطة واحدة' +
           '</div>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">' +
-          '<button type="button" id="pwaInstallBtn" style="background:linear-gradient(135deg,#e5c476,#c6983d);color:#071629;border:0;border-radius:8px;padding:5px 12px;font-family:Cairo,sans-serif;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;">تثبيت التطبيق</button>' +
-          '<button type="button" id="pwaDismissBtn" aria-label="إغلاق" style="background:rgba(255,255,255,0.1);color:#cbd8e8;border:0;border-radius:8px;width:26px;height:26px;cursor:pointer;font-size:14px;line-height:1;">×</button>' +
+          '<button type="button" id="pwaInstallBtn" style="background:linear-gradient(135deg,#edd082,#c7932e);color:#081526;border:0;border-radius:8px;padding:5px 11px;font-family:Cairo,sans-serif;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;">تثبيت</button>' +
+          '<button type="button" id="pwaDismissBtn" aria-label="إغلاق" style="background:rgba(255,255,255,0.12);color:#cbd8e8;border:0;border-radius:8px;width:24px;height:24px;cursor:pointer;font-size:14px;line-height:1;">×</button>' +
         '</div>' +
       '</div>';
 
@@ -1853,9 +2528,7 @@
       if (deferredPrompt) {
         deferredPrompt.prompt();
         var choice = await deferredPrompt.userChoice;
-        if (choice && choice.outcome === "accepted") {
-          bar.remove();
-        }
+        if (choice && choice.outcome === "accepted") bar.remove();
         deferredPrompt = null;
         return;
       }
