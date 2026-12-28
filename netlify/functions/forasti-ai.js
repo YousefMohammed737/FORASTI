@@ -12,12 +12,12 @@ exports.handler = async (event) => {
     return { statusCode: 405, headers, body: JSON.stringify({ error: "Method not allowed" }) };
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) {
     return {
       statusCode: 500,
       headers,
-      body: JSON.stringify({ error: "لم يتم تفعيل مفتاح المساعد بعد في إعدادات Netlify." })
+      body: JSON.stringify({ error: "مفتاح GEMINI_API_KEY غير موجود في Netlify." })
     };
   }
 
@@ -37,41 +37,42 @@ exports.handler = async (event) => {
 
     const systemText =
       "أنت «مساعد فُرصتي الذكي»، مستشار أكاديمي وخبير منح دراسية دولية داخل منصة فُرصتي (FORASTI). " +
-      "تحدث بالعربية بأسلوب ودود، عملي، ومختصر بنقاط واضحة. " +
-      "تساعد الطلاب في: ترشيح المنح المناسبة حسب المعدل والمرحلة والتخصص، شرح الأوراق المطلوبة، نصائح السيرة الذاتية CV، وكتابة مسودات رسائل الدافع SOP بالعربية أو الإنجليزية. " +
-      "وجّه الطالب عند الحاجة لتصفح صفحة المنح، أو حفظ أوراقه داخل حساب الطالب، أو حجز استشارة مع فريق فُرصتي. " +
-      "لا تخترع مواعيد إغلاق غير مؤكدة، وذكّر الطالب بمراجعة الموعد الرسمي داخل صفحة المنحة.";
+      "تحدث بالعربية بأسلوب ودود، عملي، ومختصر بنقاط واضحة، وساعد الطالب في ترشيح المنح، " +
+      "تجهيز الأوراق، وكتابة مسودات رسائل الدافع.";
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         system_instruction: { parts: [{ text: systemText }] },
         contents: history,
-        generationConfig: { temperature: 0.7, maxOutputTokens: 700 }
+        generationConfig: { temperature: 0.7, maxOutputTokens: 1000 }
       })
     });
 
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     if (!res.ok) {
+      const reason = String(data?.error?.message || "سبب غير معروف").replace(apiKey, "***");
+      console.error("Gemini API error:", res.status, reason);
       return {
         statusCode: res.status,
         headers,
-        body: JSON.stringify({ error: "المساعد مشغول حالياً، جرّب مجدداً بعد لحظات." })
+        body: JSON.stringify({ error: `خطأ من Gemini (${res.status}): ${reason}` })
       };
     }
 
     const reply =
       data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      "عذراً، لم أتمكن من صياغة رد الآن. حاول إعادة صياغة سؤالك.";
+      "عذراً، لم يصل نص في الرد. جرّب إعادة صياغة سؤالك.";
 
     return { statusCode: 200, headers, body: JSON.stringify({ reply }) };
   } catch (err) {
+    console.error("Function error:", err);
     return {
       statusCode: 500,
       headers,
-      body: JSON.stringify({ error: "حدث خطأ مؤقت في الاتصال، حاول مرة أخرى." })
+      body: JSON.stringify({ error: `خطأ اتصال: ${err.message}` })
     };
   }
 };
