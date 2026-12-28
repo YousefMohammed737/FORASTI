@@ -4,20 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="فرصتي - اكتشف المنح الدراسية والفرص التعليمية حول العالم">
-  <meta name="theme-color" content="#102b4e">
+  <meta name="theme-color" content="#071629">
   <title>فرصتي | بوابتك إلى المنح الدراسية</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="style.css?v=28">
 
   <style>
+    :root {
+      --f-navy: #071629;
+      --f-navy-2: #0f2744;
+      --f-navy-3: #183451;
+      --f-gold: #d4af62;
+      --f-gold-soft: #f5e6c3;
+      --f-gold-dark: #b68a32;
+      --f-bg: #f5f7fb;
+      --f-surface: #ffffff;
+      --f-text: #16263a;
+      --f-muted: #5d6f85;
+      --f-border: #e5ecf4;
+      --f-shadow-sm: 0 4px 14px rgba(7, 22, 41, 0.045);
+      --f-shadow-md: 0 10px 28px rgba(7, 22, 41, 0.075);
+    }
+
     html, body {
       max-width: 100%;
       overflow-x: clip;
+      background: var(--f-bg) !important;
+      color: var(--f-text);
+      font-family: "Cairo", sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
+
     .page-view.hidden { display: none !important; }
     .page-view { animation: pageFadeIn .22s ease; }
     @keyframes pageFadeIn {
@@ -25,93 +48,621 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* شريط التنقل للكمبيوتر */
-    .site-header .nav-wrap {
-      gap: 10px;
+    /* ---------- الهيدر وشريط التنقل ---------- */
+    body .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(255, 255, 255, 0.94) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 3px solid var(--f-gold);
+      border-bottom: 1px solid var(--f-border);
+      box-shadow: 0 4px 18px rgba(7, 22, 41, 0.04);
     }
-    .brand {
+    body .site-header .nav-wrap {
+      gap: 12px;
+      min-height: 64px;
+      padding: 8px 0;
+    }
+    body .brand {
       flex-shrink: 0;
+      gap: 9px;
     }
-    .brand small {
+    body .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--f-navy), var(--f-navy-3)) !important;
+      color: var(--f-gold) !important;
+      font-size: 18px;
+      font-weight: 900;
+      border: 1px solid rgba(212, 175, 98, 0.4);
+      box-shadow: 0 4px 12px rgba(7, 22, 41, 0.14);
+    }
+    body .brand span:last-child {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--f-navy);
+      line-height: 1.2;
+    }
+    body .brand small {
       display: block;
-      line-height: 1.35;
-      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--f-muted);
+      line-height: 1.3;
+      margin-top: 1px;
     }
-    #mainNav {
+
+    body #mainNav {
       gap: 4px;
     }
-    #mainNav a {
+    body #mainNav a {
       white-space: nowrap;
-      padding: 6px 9px;
-      border-radius: 9px;
-      font-size: 13.5px;
-      transition: background .2s ease, color .2s ease;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--f-navy-2);
+      transition: background .18s ease, color .18s ease;
     }
-    #mainNav a.nav-active {
-      background: #071629;
-      color: #d4af62 !important;
+    body #mainNav a:hover {
+      background: #eef3f9;
+      color: var(--f-navy);
+    }
+    body #mainNav a.nav-active {
+      background: var(--f-navy) !important;
+      color: var(--f-gold) !important;
       font-weight: 800;
     }
-    .nav-actions {
-      gap: 6px;
+
+    body .nav-actions {
+      gap: 7px;
       flex-shrink: 0;
     }
-    .nav-actions .btn {
+    body .nav-actions .btn {
       white-space: nowrap;
-      padding: 8px 11px;
+      padding: 7px 12px;
       font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
-    .subpage-top-pad {
-      padding-top: 28px;
-      min-height: 62vh;
+
+    /* ---------- الأزرار والعناصر العامة ---------- */
+    body .btn {
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+    }
+    body .btn:hover {
+      transform: translateY(-1px);
+    }
+    body .btn-primary {
+      background: linear-gradient(135deg, var(--f-navy), var(--f-navy-3)) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(212, 175, 98, 0.25) !important;
+      box-shadow: 0 6px 16px rgba(7, 22, 41, 0.16);
+    }
+    body .btn-gold {
+      background: linear-gradient(135deg, #e5c476, #c6983d) !important;
+      color: var(--f-navy) !important;
+      border: 0 !important;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(212, 175, 98, 0.26);
+    }
+    body .btn-outline {
+      background: #ffffff !important;
+      color: var(--f-navy) !important;
+      border: 1px solid #d7e1ec !important;
+      box-shadow: 0 2px 6px rgba(7, 22, 41, 0.03);
+    }
+    body .btn-outline:hover {
+      border-color: var(--f-gold) !important;
+      background: #fdfbf6 !important;
     }
 
-    /* تجاوب احترافي للجوال والأجهزة اللوحية */
+    /* ---------- العناوين المتوازنة ---------- */
+    body .section {
+      padding: 36px 0 !important;
+    }
+    body .subpage-top-pad {
+      padding-top: 18px;
+      min-height: 62vh;
+    }
+    body .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px !important;
+      font-weight: 800;
+      color: var(--f-gold-dark) !important;
+      background: rgba(212, 175, 98, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    body .section-head {
+      margin-bottom: 20px !important;
+    }
+    body .section-head h2,
+    body .search-panel h2,
+    body .consult-info-col h2,
+    body .founder-content h2 {
+      font-size: clamp(19px, 2.3vw, 24px) !important;
+      font-weight: 800;
+      line-height: 1.38 !important;
+      color: var(--f-navy);
+      margin: 0 0 6px !important;
+    }
+    body .section-head.light h2 {
+      color: #ffffff !important;
+    }
+    body .section-head.light .section-kicker {
+      color: var(--f-gold) !important;
+      background: rgba(212, 175, 98, 0.16);
+    }
+    body .section-head p,
+    body .search-panel p,
+    body .consult-lead,
+    body .founder-content p {
+      font-size: 13.5px !important;
+      color: var(--f-muted);
+      line-height: 1.7;
+      margin: 0;
+    }
+    body .section-head.light p {
+      color: #cbd8e8 !important;
+    }
+
+    /* ---------- القسم العلوي Hero الفخم والمضغوط ---------- */
+    body .hero {
+      position: relative;
+      padding: 34px 0 38px !important;
+      background:
+        radial-gradient(640px circle at 12% 18%, rgba(212, 175, 98, 0.16), transparent 62%),
+        radial-gradient(520px circle at 88% 85%, rgba(45, 114, 196, 0.18), transparent 62%),
+        linear-gradient(135deg, #051020 0%, #0a1e38 54%, #122d4f 100%) !important;
+      border-bottom: 1px solid rgba(212, 175, 98, 0.22);
+      overflow: hidden;
+    }
+    body .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+    body .hero-inner {
+      position: relative;
+      z-index: 2;
+      gap: 28px !important;
+      align-items: center;
+    }
+    body .hero-copy .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px !important;
+      font-size: 11.5px !important;
+      font-weight: 700;
+      border-radius: 999px;
+      background: rgba(212, 175, 98, 0.13) !important;
+      border: 1px solid rgba(212, 175, 98, 0.32) !important;
+      color: #f3d796 !important;
+      margin-bottom: 12px !important;
+    }
+    body .hero-copy h1 {
+      font-size: clamp(24px, 3.1vw, 35px) !important;
+      font-weight: 900;
+      line-height: 1.32 !important;
+      color: #ffffff !important;
+      margin: 0 0 10px !important;
+      letter-spacing: -0.2px;
+    }
+    body .hero-copy h1 em {
+      font-style: normal;
+      background: linear-gradient(120deg, #f7df9d, #d4af62);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body .hero-copy p {
+      font-size: 14px !important;
+      line-height: 1.75 !important;
+      color: #c8d7e8 !important;
+      max-width: 470px;
+      margin: 0 0 18px !important;
+    }
+    body .hero-buttons {
+      gap: 12px !important;
+      margin-bottom: 20px !important;
+    }
+    body .hero-buttons .text-link {
+      font-size: 13px !important;
+      font-weight: 700;
+      color: #e6eef8 !important;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      text-decoration: none;
+    }
+    body .hero-buttons .text-link:hover {
+      border-color: rgba(212, 175, 98, 0.5);
+      color: var(--f-gold) !important;
+    }
+    body .hero-stats {
+      padding-top: 16px !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      gap: 20px !important;
+    }
+    body .hero-stats strong {
+      font-size: 17px !important;
+      font-weight: 800;
+      color: #ffffff !important;
+      line-height: 1.3;
+    }
+    body .hero-stats small {
+      font-size: 11.5px !important;
+      color: #9cb2ca !important;
+    }
+
+    /* البطاقة الجانبية بأسلوب زجاجي كحلي وذهبي ناعم */
+    body .hero-art {
+      min-height: auto !important;
+      padding: 10px 0 !important;
+    }
+    body .art-orbit {
+      opacity: 0.22;
+      border-color: rgba(212, 175, 98, 0.35) !important;
+    }
+    body .art-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03)) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 98, 0.32) !important;
+      border-radius: 20px !important;
+      padding: 20px 22px !important;
+      max-width: 280px !important;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28) !important;
+      transform: none !important;
+    }
+    body .art-card .cap {
+      width: 40px;
+      height: 40px;
+      font-size: 19px;
+      border-radius: 12px;
+      background: rgba(212, 175, 98, 0.16);
+      border: 1px solid rgba(212, 175, 98, 0.35);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+    body .art-card .art-label {
+      font-size: 10px !important;
+      letter-spacing: 1.4px;
+      color: var(--f-gold) !important;
+    }
+    body .art-card strong {
+      font-size: 22px !important;
+      line-height: 1.25 !important;
+      color: #ffffff !important;
+      margin: 6px 0 12px !important;
+    }
+    body .art-card strong b {
+      color: var(--f-gold) !important;
+    }
+    body .art-card .art-foot {
+      font-size: 11.5px !important;
+      color: #c9d8e8 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 10px;
+    }
+    body .floating-note {
+      font-size: 11.5px !important;
+      font-weight: 700;
+      padding: 6px 12px !important;
+      border-radius: 999px !important;
+      background: rgba(7, 22, 41, 0.9) !important;
+      color: #f4dca0 !important;
+      border: 1px solid rgba(212, 175, 98, 0.42) !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24) !important;
+    }
+
+    /* ---------- شريط الإحصائيات والكروت والبنرات ---------- */
+    body .stats-strip-section {
+      padding: 20px 0 6px !important;
+      background: transparent !important;
+    }
+    body .stats-strip-grid {
+      gap: 12px !important;
+    }
+    body .stat-box {
+      background: var(--f-surface) !important;
+      border: 1px solid var(--f-border) !important;
+      border-radius: 15px !important;
+      padding: 15px 14px !important;
+      box-shadow: var(--f-shadow-sm) !important;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    body .stat-box:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--f-shadow-md) !important;
+    }
+    body .stat-box strong {
+      font-size: 19px !important;
+      font-weight: 900;
+      color: var(--f-navy) !important;
+      margin-bottom: 3px;
+    }
+    body .stat-box span {
+      font-size: 12px !important;
+      color: var(--f-muted) !important;
+    }
+
+    body .banner-section {
+      padding: 18px 0 6px !important;
+    }
+    body .banner-slider {
+      border-radius: 18px !important;
+      border: 1px solid var(--f-border) !important;
+      box-shadow: var(--f-shadow-sm) !important;
+      overflow: hidden;
+    }
+    body .banner-placeholder {
+      min-height: 130px !important;
+      background: linear-gradient(135deg, #ffffff, #eef3f9) !important;
+    }
+    body .banner-placeholder span {
+      font-size: 15px !important;
+      color: var(--f-navy) !important;
+    }
+    body .banner-placeholder small {
+      font-size: 12px !important;
+    }
+
+    /* ---------- كروت الخدمات والمنح والنصائح ---------- */
+    body .service-card,
+    body .scholarship-card,
+    body .tip-card,
+    body .search-panel,
+    body .consult-channel-card,
+    body .founder-box {
+      background: var(--f-surface) !important;
+      border: 1px solid var(--f-border) !important;
+      border-radius: 16px !important;
+      box-shadow: var(--f-shadow-sm) !important;
+    }
+    body .service-card {
+      padding: 18px !important;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    body .service-card:hover,
+    body .scholarship-card:hover,
+    body .tip-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--f-shadow-md) !important;
+      border-color: rgba(212, 175, 98, 0.5) !important;
+    }
+    body .service-head-bar strong,
+    body .scholarship-content h3,
+    body .tip-card h3 {
+      font-size: 15.5px !important;
+      font-weight: 800;
+      color: var(--f-navy) !important;
+      line-height: 1.45;
+    }
+    body .service-card p,
+    body .service-card li,
+    body .scholarship-content p,
+    body .tip-card p {
+      font-size: 13px !important;
+      color: var(--f-muted) !important;
+      line-height: 1.65;
+    }
+
+    /* لوحة البحث وفلاتر المنح */
+    body .search-panel {
+      padding: 20px !important;
+    }
+    body .search-form input,
+    body .search-form select {
+      font-size: 13px !important;
+      border-radius: 11px !important;
+      border: 1px solid #d9e3ee !important;
+      min-height: 42px !important;
+      background: #fbfcfe !important;
+    }
+    body .search-form input:focus,
+    body .search-form select:focus {
+      border-color: var(--f-gold) !important;
+      box-shadow: 0 0 0 3px rgba(212, 175, 98, 0.18) !important;
+      outline: none;
+    }
+    body .filter-chips .chip {
+      font-size: 12.5px !important;
+      font-weight: 700;
+      padding: 6px 14px !important;
+      border-radius: 999px !important;
+      border: 1px solid #dce5f0 !important;
+      background: #ffffff !important;
+      color: var(--f-navy-2) !important;
+    }
+    body .filter-chips .chip.active {
+      background: var(--f-navy) !important;
+      border-color: var(--f-navy) !important;
+      color: var(--f-gold) !important;
+    }
+
+    /* كروت المنح */
+    body .scholarship-image {
+      height: 132px !important;
+      background-color: #edf2f8;
+    }
+    body .scholarship-image span {
+      font-size: 11px !important;
+      font-weight: 800;
+      padding: 4px 10px !important;
+      border-radius: 999px !important;
+      background: rgba(7, 22, 41, 0.88) !important;
+      color: var(--f-gold) !important;
+    }
+    body .scholarship-content {
+      padding: 15px !important;
+    }
+    body .card-meta {
+      font-size: 11.5px !important;
+      color: var(--f-muted);
+    }
+    body .card-deadline {
+      padding: 8px 10px !important;
+      border-radius: 10px;
+      background: #f7f9fc;
+      font-size: 12px !important;
+    }
+    body .card-link {
+      font-size: 12.5px !important;
+      font-weight: 800;
+      color: var(--f-navy-3) !important;
+    }
+    body .details-button {
+      font-size: 12.5px !important;
+      font-weight: 700;
+      padding: 9px 12px !important;
+      border-radius: 10px !important;
+      background: linear-gradient(135deg, var(--f-navy), var(--f-navy-3)) !important;
+      color: #ffffff !important;
+    }
+
+    /* صفحة التصنيفات */
+    body .feature-band {
+      background:
+        radial-gradient(500px circle at 15% 15%, rgba(212, 175, 98, 0.14), transparent 60%),
+        linear-gradient(145deg, #061325, #0f2744) !important;
+      padding: 36px 0 !important;
+    }
+    body .category-card {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(212, 175, 98, 0.25) !important;
+      border-radius: 16px !important;
+      padding: 18px !important;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    body .category-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.1) !important;
+      border-color: var(--f-gold) !important;
+    }
+    body .category-card strong {
+      font-size: 15px !important;
+    }
+    body .category-card small {
+      font-size: 12px !important;
+    }
+
+    /* صفحة الاستشارات */
+    body .consult-form-card {
+      background: linear-gradient(155deg, #071629, #102b4c) !important;
+      border: 1px solid rgba(212, 175, 98, 0.28) !important;
+      border-radius: 18px !important;
+      padding: 22px !important;
+      box-shadow: var(--f-shadow-md) !important;
+    }
+    body .consult-form-card h3 {
+      font-size: 17px !important;
+      margin-bottom: 4px;
+    }
+    body .consult-form-card > p {
+      font-size: 12.5px !important;
+      margin-bottom: 14px;
+    }
+    body .consult-dark-form label span {
+      font-size: 12px !important;
+    }
+    body .consult-dark-form input,
+    body .consult-dark-form select,
+    body .consult-dark-form textarea {
+      font-size: 13px !important;
+      border-radius: 10px !important;
+    }
+
+    /* صفحة من نحن */
+    body .founder-box {
+      padding: 22px !important;
+    }
+
+    /* التذييل وأيقونات التواصل العائمة */
+    body footer {
+      background: var(--f-navy) !important;
+      border-top: 2px solid rgba(212, 175, 98, 0.35);
+      padding: 24px 0 82px !important;
+    }
+    body footer p {
+      font-size: 12px !important;
+    }
+    body .floating-socials {
+      background: rgba(7, 22, 41, 0.9) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 98, 0.32) !important;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25) !important;
+      padding: 6px 10px !important;
+      gap: 7px !important;
+      border-radius: 999px !important;
+    }
+    body .float-social-btn {
+      width: 34px !important;
+      height: 34px !important;
+      font-size: 14.5px !important;
+    }
+
+    /* ---------- تجاوب متقن للجوال والأجهزة اللوحية ---------- */
     @media (max-width: 960px) {
-      .site-header .nav-wrap {
+      body .site-header .nav-wrap {
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        padding: 10px 0 8px;
+        padding: 9px 0 7px;
         gap: 8px;
         min-height: auto;
       }
-      .site-header .brand {
+      body .site-header .brand {
         order: 1;
         gap: 8px;
       }
-      .site-header .brand-mark {
-        width: 36px;
-        height: 36px;
-        font-size: 17px;
-        flex-shrink: 0;
-      }
-      .site-header .brand span:last-child {
+      body .site-header .brand-mark {
+        width: 34px;
+        height: 34px;
         font-size: 16px;
-        line-height: 1.15;
+        border-radius: 10px;
       }
-      .site-header .brand small {
+      body .site-header .brand span:last-child {
+        font-size: 15.5px;
+      }
+      body .site-header .brand small {
         font-size: 10px;
-        margin-top: 2px;
       }
       .menu-toggle {
         display: none !important;
       }
-      .nav-actions {
+      body .nav-actions {
         order: 2;
         display: flex;
         align-items: center;
         gap: 6px;
       }
-      .nav-actions .btn {
+      body .nav-actions .btn {
         padding: 6px 10px;
         font-size: 11.5px;
-        border-radius: 10px;
+        border-radius: 9px;
       }
-      .nav-actions .btn-primary {
+      body .nav-actions .btn-primary {
         display: none !important;
       }
       .student-dropdown {
@@ -120,7 +671,7 @@
         min-width: 155px;
         z-index: 95;
       }
-      #mainNav {
+      body #mainNav {
         order: 3;
         position: static !important;
         display: flex !important;
@@ -133,108 +684,153 @@
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        padding: 8px 2px 2px;
+        padding: 7px 2px 2px;
         margin: 0;
-        border-top: 1px solid #e6edf5;
+        border-top: 1px solid #edf2f7;
         background: transparent !important;
         box-shadow: none !important;
         opacity: 1 !important;
         pointer-events: auto !important;
         transform: none !important;
       }
-      #mainNav::-webkit-scrollbar {
+      body #mainNav::-webkit-scrollbar {
         display: none;
       }
-      #mainNav a {
+      body #mainNav a {
         flex: 0 0 auto;
-        font-size: 12.5px;
-        padding: 6px 12px;
+        font-size: 12px;
+        padding: 5px 12px;
         border-radius: 999px;
-        background: #f3f7fb;
-        color: #102b4e;
-        border: 1px solid #e1eaf3;
+        background: #f2f5fa;
+        color: var(--f-navy-2);
+        border: 1px solid #e3ebf4;
       }
-      #mainNav a.nav-active {
-        background: #071629;
-        border-color: #071629;
-        color: #d4af62 !important;
+      body #mainNav a.nav-active {
+        background: var(--f-navy) !important;
+        border-color: var(--f-navy) !important;
+        color: var(--f-gold) !important;
       }
-      .subpage-top-pad {
-        padding-top: 16px;
+
+      /* تقليص Hero على الجوال ليظهر المحتوى فوراً */
+      body .hero {
+        padding: 22px 0 24px !important;
       }
-      .filter-chips {
+      body .hero-inner {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+      }
+      body .hero-copy h1 {
+        font-size: 23px !important;
+        line-height: 1.35 !important;
+        margin-bottom: 8px !important;
+      }
+      body .hero-copy p {
+        font-size: 13px !important;
+        margin-bottom: 14px !important;
+      }
+      body .hero-buttons {
+        margin-bottom: 14px !important;
+        flex-wrap: wrap;
+        gap: 8px !important;
+      }
+      body .hero-stats {
+        padding-top: 12px !important;
+        gap: 12px !important;
+      }
+      body .hero-stats strong {
+        font-size: 15px !important;
+      }
+      body .hero-stats small {
+        font-size: 10.5px !important;
+      }
+      body .art-orbit {
+        display: none !important;
+      }
+      body .hero-art {
+        padding: 4px 0 0 !important;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      body .art-card {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 14px 16px !important;
+        border-radius: 15px !important;
+      }
+      body .art-card .cap {
+        display: none;
+      }
+      body .art-card strong {
+        font-size: 16.5px !important;
+        margin: 4px 0 8px !important;
+      }
+      body .art-card strong br {
+        display: none;
+      }
+      body .art-card strong b {
+        margin-right: 4px;
+      }
+      body .floating-note {
+        position: static !important;
+        transform: none !important;
+        align-self: flex-start;
+        display: inline-flex;
+      }
+      body .floating-note.note-two {
+        display: none !important;
+      }
+
+      body .stats-strip-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 9px !important;
+      }
+      body .stat-box {
+        padding: 12px 10px !important;
+      }
+      body .stat-box strong {
+        font-size: 16.5px !important;
+      }
+      body .stat-box span {
+        font-size: 11px !important;
+      }
+
+      body .section {
+        padding: 24px 0 !important;
+      }
+      body .subpage-top-pad {
+        padding-top: 12px;
+      }
+      body .filter-chips {
         flex-wrap: nowrap;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         padding-bottom: 4px;
       }
-      .filter-chips::-webkit-scrollbar {
+      body .filter-chips::-webkit-scrollbar {
         display: none;
       }
-      .filter-chips .chip {
+      body .filter-chips .chip {
         flex: 0 0 auto;
         white-space: nowrap;
       }
-      .search-actions {
+      body .search-actions {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 8px;
         width: 100%;
       }
-      .search-actions .btn {
+      body .search-actions .btn {
         width: 100%;
         justify-content: center;
-      }
-      footer {
-        padding-bottom: 86px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .hero-copy h1 {
-        font-size: 28px;
-        line-height: 1.3;
-      }
-      .hero-buttons {
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-      .hero-stats {
-        gap: 10px;
-      }
-      .hero-stats strong {
-        font-size: 16px;
-      }
-      .hero-stats small {
-        font-size: 11px;
-      }
-      .floating-socials {
-        gap: 6px;
-        padding: 6px 10px;
-      }
-      .float-social-btn {
-        width: 36px;
-        height: 36px;
-        font-size: 15px;
       }
     }
   </style>
 </head>
 
 <body>
-
-<!-- شريط الأخبار والتنبيهات العاجلة -->
-<div class="ticker-bar" aria-label="أخبار وتنبيهات المنح">
-  <div class="container ticker-inner">
-    <span class="ticker-badge">عاجل</span>
-    <div class="ticker-track">
-      <span>✦ تابع أحدث المنح الدراسية والفرص الأكاديمية المحدثة عبر منصة فرصتي</span>
-      <span>✦ سجل دخولك لحفظ بياناتك ومتابعة استشاراتك الأكاديمية بسهولة</span>
-      <span>✦ انضم لقناة فرصتي الرسمية ليصلك جديد المنح والمواعيد أولاً بأول</span>
-    </div>
-  </div>
-</div>
 
 <header class="site-header">
   <div class="container nav-wrap">
@@ -282,7 +878,7 @@
 
           <p>
             اكتشف المنح الدراسية والفرص التعليمية حول العالم،
-            وابدأ رحلتك نحو تحقيق طموحاتك الأكاديمية.
+            وابدأ رحلتك نحو تحقيق طموحاتك الأكاديمية بثقة ووضوح.
           </p>
 
           <div class="hero-buttons">
@@ -312,15 +908,15 @@
 
           <div class="art-card">
             <div class="cap">🎓</div>
-            <span class="art-label">YOUR NEXT CHAPTER</span>
-            <strong>Learn.<br>Grow.<br><b>Achieve.</b></strong>
+            <span class="art-label">FORASTI PLATFORM</span>
+            <strong>Learn. <br>Grow. <br><b>Achieve.</b></strong>
             <div class="art-foot">
               <span>فرصتك أقرب مما تتخيل</span>
               <span>✦</span>
             </div>
           </div>
 
-          <div class="floating-note note-one">✦ منح ممولة بالكامل</div>
+          <div class="floating-note note-one">✦ منح ممولة بالكامل وروابط رسمية</div>
           <div class="floating-note note-two">🌍 فرص في أكثر من دولة</div>
         </div>
 
@@ -595,7 +1191,7 @@
               </a>
             </div>
 
-            <button class="btn btn-primary" id="consultationOpen" type="button" style="margin-top:18px;">
+            <button class="btn btn-primary" id="consultationOpen" type="button" style="margin-top:16px;">
               فتح نافذة الاستشارة السريعة ←
             </button>
           </div>
@@ -740,7 +1336,7 @@
             <div><strong>ملف طالب جاهز</strong><span>تنظيم البيانات والمتطلبات</span></div>
             <div><strong>قنوات متابعة</strong><span>تحديثات فورية للمنح</span></div>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
             <a class="btn btn-gold" href="#scholarships" data-page-link="scholarships">اكتشف الفرص الآن ←</a>
             <a class="btn btn-outline" href="#consultations" data-page-link="consultations">تواصل معنا</a>
           </div>
@@ -932,253 +1528,4 @@
 
         <label>
           <span>كلمة المرور</span>
-          <input type="password" id="studentLoginPassword" autocomplete="current-password" placeholder="••••••••" required>
-        </label>
-
-        <div style="display:flex;justify-content:flex-start;">
-          <button type="button" id="forgotPasswordBtn" style="background:none;border:0;padding:0;color:#1767b2;font-size:12.5px;font-weight:800;text-decoration:underline;">
-            نسيت كلمة المرور؟ (إرسال رابط استعادة)
-          </button>
-        </div>
-
-        <button class="btn btn-primary full" type="submit">دخول إلى حسابي ←</button>
-        <div class="form-message" id="studentLoginMessage" role="status"></div>
-      </form>
-
-      <form id="studentRegisterForm" class="student-auth-form hidden">
-
-        <label>
-          <span>الاسم الكامل</span>
-          <input type="text" id="studentRegisterName" autocomplete="name" minlength="2" maxlength="100" placeholder="اكتب اسمك الكامل" required>
-        </label>
-
-        <label>
-          <span>البريد الإلكتروني</span>
-          <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;">
-            <input type="email" id="studentRegisterEmail" autocomplete="email" placeholder="example@gmail.com" required>
-            <button type="button" class="btn btn-outline" id="verifyEmailActionBtn" style="padding:10px 12px;white-space:nowrap;">
-              تحقق من البريد
-            </button>
-          </div>
-        </label>
-
-        <div id="emailVerificationBox" class="hidden" style="background:#f3f8fd;border:1px solid #cfe0f0;border-radius:11px;padding:10px 12px;font-size:12px;color:#102b4e;line-height:1.6;">
-          تم تجهيز إرسال رابط التحقق إلى بريدك الإلكتروني. بعد إنشاء الحساب ستصلك رسالة تأكيد لتفعيل بريدك واستخدامه لاستعادة كلمة المرور عند الحاجة.
-        </div>
-
-        <label><span>رقم واتساب</span></label>
-
-        <div class="whatsapp-input-row">
-          <select id="studentWhatsappCode" aria-label="مفتاح الدولة" required>
-            <option value="+970" selected>فلسطين (+970)</option>
-            <option value="+972">فلسطين (+972)</option>
-            <option value="+962">الأردن (+962)</option>
-            <option value="+966">السعودية (+966)</option>
-            <option value="+971">الإمارات (+971)</option>
-            <option value="+20">مصر (+20)</option>
-            <option value="+90">تركيا (+90)</option>
-            <option value="+49">ألمانيا (+49)</option>
-            <option value="+44">بريطانيا (+44)</option>
-            <option value="+1">أمريكا/كندا (+1)</option>
-          </select>
-
-          <input
-            type="tel"
-            id="studentWhatsappNumber"
-            inputmode="tel"
-            autocomplete="tel-national"
-            placeholder="رقم الهاتف دون مفتاح الدولة"
-            minlength="6"
-            maxlength="18"
-            required>
-        </div>
-
-        <label>
-          <span>كلمة المرور</span>
-          <input type="password" id="studentRegisterPassword" autocomplete="new-password" minlength="8" placeholder="8 أحرف أو أرقام على الأقل" required>
-        </label>
-
-        <label>
-          <span>تأكيد كلمة المرور</span>
-          <input type="password" id="studentRegisterConfirm" autocomplete="new-password" minlength="8" placeholder="أعد كتابة كلمة المرور" required>
-        </label>
-
-        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;background:#f8fbfe;border:1px solid #dce5ee;border-radius:11px;padding:10px 12px;">
-          <input type="checkbox" id="confirmDataCheckbox" required style="width:18px;height:18px;min-height:18px;margin-top:2px;flex-shrink:0;">
-          <span style="font-size:12px;line-height:1.6;color:#172b42;">
-            هل أنت متأكد من صحة بياناتك وبريدك الإلكتروني؟ أؤكد أن بريدي صحيح وسيفيدني في استعادة كلمة المرور إذا نسيتها.
-          </span>
-        </label>
-
-        <button class="btn btn-gold full" type="submit">إنشاء حسابي الآن ✦</button>
-        <div class="form-message" id="studentRegisterMessage" role="status"></div>
-
-      </form>
-    </div>
-  </div>
-</div>
-
-<!-- نافذة تجهيز مستندات المنحة -->
-<div class="modal hidden" id="scholarshipApplyModal">
-  <div class="modal-card student-apply-card">
-
-    <button class="modal-close" type="button" data-close="scholarshipApplyModal" aria-label="إغلاق">×</button>
-
-    <h2>تجهيز مستندات المنحة</h2>
-    <p id="applyScholarshipTitle">اختر المستندات المناسبة لهذه المنحة.</p>
-
-    <div id="applyRequiredDocuments" class="apply-required-documents"></div>
-    <div id="applySavedDocuments" class="apply-saved-documents"></div>
-
-    <div class="form-message" id="applyDocumentsMessage" role="status"></div>
-
-    <button type="button" class="btn btn-primary full" id="saveScholarshipDocumentsBtn">
-      حفظ اختياراتي
-    </button>
-
-    <p class="field-hint">
-      حفظ الاختيارات لا يعني إرسال الطلب أو المستندات إلى الجامعة.
-      اتبع رابط التقديم الرسمي لإرسال طلبك.
-    </p>
-
-  </div>
-</div>
-
-<!-- نافذة طلب الاستشارة السريعة -->
-<div class="modal hidden" id="consultationModal">
-  <div class="modal-card consultation-modal-card">
-
-    <button class="modal-close" type="button" data-close="consultationModal" aria-label="إغلاق">×</button>
-
-    <span class="brand-mark">ف</span>
-    <h2>طلب استشارة أكاديمية</h2>
-    <p>املأ المعلومات التالية وسنتابع طلبك في أقرب وقت.</p>
-
-    <form id="quickConsultationForm" class="admin-form">
-      <label>
-        الاسم الكامل
-        <input type="text" id="quickConsultName" maxlength="100" placeholder="اكتب اسمك الكامل" required>
-      </label>
-
-      <label>
-        رقم الهاتف / واتساب
-        <input type="tel" id="quickConsultPhone" maxlength="25" placeholder="+970xxxxxxxxx" required>
-      </label>
-
-      <label>
-        نوع الاستشارة
-        <select id="quickConsultType" required>
-          <option value="">اختر نوع الاستشارة</option>
-          <option value="اختيار منحة">اختيار منحة مناسبة</option>
-          <option value="السيرة الذاتية">إعداد السيرة الذاتية CV</option>
-          <option value="رسالة الدافع">كتابة رسالة الدافع SOP</option>
-          <option value="التقديم">خطوات التقديم للمنحة</option>
-          <option value="اللغة">شروط اللغة IELTS / TOEFL</option>
-          <option value="القبول الجامعي">القبول الجامعي والتخصص</option>
-          <option value="أخرى">استشارة أخرى</option>
-        </select>
-      </label>
-
-      <label>
-        المرحلة الدراسية
-        <select id="quickConsultEducation" required>
-          <option value="">اختر المرحلة</option>
-          <option>ثانوية عامة</option>
-          <option>بكالوريوس</option>
-          <option>ماجستير</option>
-          <option>دكتوراه</option>
-          <option>خريج</option>
-          <option>أخرى</option>
-        </select>
-      </label>
-
-      <label>
-        التخصص الدراسي
-        <input type="text" id="quickConsultMajor" maxlength="120" placeholder="مثال: هندسة الحاسوب" required>
-      </label>
-
-      <label>
-        الموعد المفضل للتواصل
-        <input type="text" id="quickConsultTime" maxlength="100" placeholder="مثال: مساءً أو بعد الساعة الخامسة">
-      </label>
-
-      <label>
-        تفاصيل طلبك
-        <textarea id="quickConsultDetails" rows="4" maxlength="2000" placeholder="اكتب ملخصاً عن الاستشارة التي تحتاجها..." required></textarea>
-      </label>
-
-      <button class="btn btn-gold full" type="submit">إرسال طلب الاستشارة</button>
-      <div class="form-message" id="quickConsultMessage" role="status"></div>
-    </form>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-  (function () {
-    var VALID_PAGES = {
-      home: "فرصتي | بوابتك إلى المنح الدراسية",
-      scholarships: "المنح الدراسية | فرصتي",
-      categories: "التصنيفات | فرصتي",
-      consultations: "الاستشارات والتواصل | فرصتي",
-      articles: "المقالات والنصائح | فرصتي",
-      about: "من نحن | فرصتي"
-    };
-
-    function getTargetPage() {
-      var h = (window.location.hash || "").replace(/^#/, "").trim();
-      return VALID_PAGES[h] ? h : "home";
-    }
-
-    function openForastiPage(pageName, pushHash) {
-      var target = VALID_PAGES[pageName] ? pageName : "home";
-      document.querySelectorAll(".page-view[data-page]").forEach(function (view) {
-        view.classList.toggle("hidden", view.getAttribute("data-page") !== target);
-      });
-      var activeNavLink = null;
-      document.querySelectorAll("#mainNav a[data-page-link]").forEach(function (a) {
-        var isMatch = a.getAttribute("data-page-link") === target;
-        a.classList.toggle("nav-active", isMatch);
-        if (isMatch) activeNavLink = a;
-      });
-      if (activeNavLink && typeof activeNavLink.scrollIntoView === "function") {
-        activeNavLink.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      }
-      document.title = VALID_PAGES[target];
-      if (pushHash) {
-        var nextHash = "#" + target;
-        if (window.location.hash !== nextHash) {
-          history.pushState({ page: target }, "", nextHash);
-        }
-      }
-      window.scrollTo(0, 0);
-    }
-
-    window.openForastiPage = openForastiPage;
-
-    document.addEventListener("click", function (event) {
-      var link = event.target.closest("[data-page-link]");
-      if (link) {
-        event.preventDefault();
-        openForastiPage(link.getAttribute("data-page-link"), true);
-        return;
-      }
-      var catCard = event.target.closest(".category-card[data-degree]");
-      if (catCard) {
-        event.preventDefault();
-        openForastiPage("scholarships", true);
-      }
-    });
-
-    window.addEventListener("hashchange", function () { openForastiPage(getTargetPage(), false); });
-    window.addEventListener("popstate", function () { openForastiPage(getTargetPage(), false); });
-
-    openForastiPage(getTargetPage(), false);
-  })();
-</script>
-
-<script type="module" src="app.js?v=27"></script>
-
-</body>
-</html>
+          <inp
