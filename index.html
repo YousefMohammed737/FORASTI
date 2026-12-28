@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="description" content="فرصتي - منصتك المضيئة لاكتشاف المنح الدراسية وتجهيز ملفك الأكاديمي حول العالم">
-  <meta name="theme-color" content="#0b1b36">
+  <meta name="theme-color" content="#061224">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="فُرصتي">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="home.css?v=1">
+  <link rel="stylesheet" href="home.css?v=2">
 </head>
 
 <body>
@@ -55,7 +55,7 @@
         </div>
       </div>
       <button class="btn btn-outline hidden" id="loginOpen" type="button">لوحة الإدارة</button>
-      <a class="btn btn-primary btn-shine" href="#scholarships" data-page-link="scholarships">اكتشف المنح ←</a>
+      <a class="btn btn-gold btn-shine" href="#scholarships" data-page-link="scholarships">اكتشف المنح ←</a>
       <button class="mobile-menu-btn" id="menuToggle" type="button" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
     </div>
   </div>
@@ -64,7 +64,7 @@
 <div class="mobile-drawer hidden" id="mobileDrawer">
   <div class="mobile-drawer-panel">
     <div class="drawer-head">
-      <strong style="font-size:15.5px;">أقسام منصة فُرصتي</strong>
+      <strong style="font-size:15.5px;color:#fbe8ae;">أقسام منصة فُرصتي</strong>
       <button type="button" class="mobile-menu-btn" style="display:grid;" id="closeMobileDrawer">×</button>
     </div>
     <div class="drawer-links">
@@ -85,7 +85,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="glow-pill"><span class="live-dot"></span> منح دراسية دولية محدّثة بروابط رسمية 100%</div>
+          <div class="glow-pill"><span class="live-dot"></span> منح دراسية دولية محدّثة بروابط رسمية</div>
           <h1>اصنع مستقبلك مع <span class="shine-text">أفضل المنح الدراسية</span> حول العالم</h1>
           <p class="hero-desc">ابحث في أحدث الفرص الممولة بالكامل، اختبر جاهزيتك خلال ثوانٍ، نظّم وثائقك في حساب الطالب، واستخرج بطاقة عضوية فُرصتي الرقمية مجاناً.</p>
 
@@ -106,7 +106,7 @@
 
           <div class="hero-cta-row">
             <a class="btn btn-gold btn-shine" href="#scholarships" data-page-link="scholarships">تصفح المنح المتاحة ←</a>
-            <button type="button" class="btn btn-outline" id="openReadinessBtnHero"><i class="fa-solid fa-wand-magic-sparkles"></i> اختبر جاهزيتك</button>
+            <button type="button" class="btn btn-ghost-light" id="openReadinessBtnHero"><i class="fa-solid fa-wand-magic-sparkles"></i> اختبر جاهزيتك</button>
           </div>
         </div>
 
@@ -121,8 +121,8 @@
               <div class="royal-emblem"><img src="icon-512.png" alt="شعار فرصتي" onerror="this.style.display='none'"></div>
             </div>
             <div class="royal-stats">
-              <div class="royal-stat-box"><strong id="heroScholarshipCount">—</strong><span>منحة متاحة</span></div>
-              <div class="royal-stat-box"><strong>100%</strong><span>روابط رسمية</span></div>
+              <div class="royal-stat-box"><strong id="heroScholarshipCount">مباشرة</strong><span>منح محدّثة</span></div>
+              <div class="royal-stat-box"><strong>رسمية</strong><span>روابط الجامعات</span></div>
               <div class="royal-stat-box"><strong>مجاناً</strong><span>حساب الطالب</span></div>
             </div>
           </div>
@@ -142,15 +142,29 @@
       </div>
     </section>
 
-    <section class="section" style="padding:8px 0 12px;">
+    <section class="section banner-section" id="bannerSection" style="padding:18px 0 6px;">
       <div class="container">
         <div id="bannerSlider" class="banner-slider">
           <div class="banner-placeholder">
             <span>مساحة الإعلانات والفرص العاجلة</span>
-            <small>تظهر هنا البنرات والإعلانات المميزة المضافة من لوحة الإدارة</small>
           </div>
         </div>
         <div class="banner-dots" id="bannerDots"></div>
+      </div>
+    </section>
+
+    <!-- أحدث 3 منح مفتوحة تلقائياً من قاعدة البيانات -->
+    <section class="section hidden" id="homeFeaturedSection" style="padding-bottom:10px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">فرص مفتوحة الآن</span>
+            <h2>أحدث المنح الدراسية المتاحة</h2>
+            <p>اختيارات سريعة مباشرة من قاعدة بيانات المنح في فُرصتي.</p>
+          </div>
+          <a class="btn btn-outline" href="#scholarships" data-page-link="scholarships">جميع المنح ←</a>
+        </div>
+        <div class="scholarship-grid" id="homeFeaturedGrid"></div>
       </div>
     </section>
 
@@ -166,29 +180,35 @@
         </div>
 
         <div class="grid-3">
-          <div class="glass-card dest-card" data-quick-query="تركيا">
+          <div class="glass-card dest-card" style="--accent:#e11d48;" data-wm="🇹🇷" data-quick-query="تركيا">
             <div class="dest-head"><div class="dest-title"><span class="dest-flag">🇹🇷</span><div><strong>تركيا</strong><small>المنحة التركية وجامعات حكومية</small></div></div><span class="dest-badge">الأكثر طلباً</span></div>
-            <div class="dest-specs"><div><span>المعيشة</span><b>300–450$</b></div><div><span>سنة اللغة</span><b>مشمولة</b></div></div>
+            <div class="dest-specs"><div><span>المعيشة / شهر</span><b dir="ltr">300–450$</b></div><div><span>سنة اللغة</span><b>مشمولة</b></div></div>
+            <span class="dest-go">تصفح منح تركيا ←</span>
           </div>
-          <div class="glass-card dest-card" data-quick-query="ألمانيا">
-            <div class="dest-head"><div class="dest-title"><span class="dest-flag">🇩🇪</span><div><strong>ألمانيا</strong><small>DAAD وجامعات مجانية</small></div></div><span class="dest-badge">تعليم مجاني</span></div>
+          <div class="glass-card dest-card" style="--accent:#d97706;" data-wm="🇩🇪" data-quick-query="ألمانيا">
+            <div class="dest-head"><div class="dest-title"><span class="dest-flag">🇩🇪</span><div><strong>ألمانيا</strong><small>DAAD وجامعات برسوم رمزية</small></div></div><span class="dest-badge">تعليم مجاني</span></div>
             <div class="dest-specs"><div><span>العمل الطلابي</span><b>20 ساعة/أسبوع</b></div><div><span>الشهادة</span><b>عالمية</b></div></div>
+            <span class="dest-go">تصفح منح ألمانيا ←</span>
           </div>
-          <div class="glass-card dest-card" data-quick-query="إيطاليا">
+          <div class="glass-card dest-card" style="--accent:#059669;" data-wm="🇮🇹" data-quick-query="إيطاليا">
             <div class="dest-head"><div class="dest-title"><span class="dest-flag">🇮🇹</span><div><strong>إيطاليا</strong><small>منح الأقاليم DSU وMAECI</small></div></div><span class="dest-badge">دعم معيشي</span></div>
             <div class="dest-specs"><div><span>المنحة</span><b>رسوم + سكن</b></div><div><span>اللغة</span><b>إنجليزية/إيطالية</b></div></div>
+            <span class="dest-go">تصفح منح إيطاليا ←</span>
           </div>
-          <div class="glass-card dest-card" data-quick-query="قطر">
+          <div class="glass-card dest-card" style="--accent:#7c2d12;" data-wm="🇶🇦" data-quick-query="قطر">
             <div class="dest-head"><div class="dest-title"><span class="dest-flag">🇶🇦</span><div><strong>قطر</strong><small>جامعة قطر وحمد بن خليفة</small></div></div><span class="dest-badge">تمويل سخي</span></div>
             <div class="dest-specs"><div><span>التمويل</span><b>شامل + راتب</b></div><div><span>البيئة</span><b>عربية وعالمية</b></div></div>
+            <span class="dest-go">تصفح منح قطر ←</span>
           </div>
-          <div class="glass-card dest-card" data-quick-query="المجر">
+          <div class="glass-card dest-card" style="--accent:#0284c7;" data-wm="🇭🇺" data-quick-query="المجر">
             <div class="dest-head"><div class="dest-title"><span class="dest-flag">🇭🇺</span><div><strong>المجر (هنغاريا)</strong><small>Stipendium Hungaricum</small></div></div><span class="dest-badge">ممولة بالكامل</span></div>
-            <div class="dest-specs"><div><span>المعيشة</span><b>450–650€</b></div><div><span>المقاعد</span><b>مخصّصة سنوياً</b></div></div>
+            <div class="dest-specs"><div><span>المعيشة / شهر</span><b dir="ltr">450–650€</b></div><div><span>المقاعد</span><b>مخصّصة سنوياً</b></div></div>
+            <span class="dest-go">تصفح منح المجر ←</span>
           </div>
-          <div class="glass-card dest-card" data-quick-query="ماليزيا">
+          <div class="glass-card dest-card" style="--accent:#2563eb;" data-wm="🇲🇾" data-quick-query="ماليزيا">
             <div class="dest-head"><div class="dest-title"><span class="dest-flag">🇲🇾</span><div><strong>ماليزيا</strong><small>منحة MIS وجامعات بحثية</small></div></div><span class="dest-badge">ميسّرة</span></div>
-            <div class="dest-specs"><div><span>المعيشة</span><b>300–450$</b></div><div><span>الدراسة</span><b>بالإنجليزية</b></div></div>
+            <div class="dest-specs"><div><span>المعيشة / شهر</span><b dir="ltr">300–450$</b></div><div><span>الدراسة</span><b>بالإنجليزية</b></div></div>
+            <span class="dest-go">تصفح منح ماليزيا ←</span>
           </div>
         </div>
       </div>
@@ -373,7 +393,7 @@
       <div class="container">
         <div class="grid-2">
           <article class="glass-card"><span class="section-kicker">📄 دليل أساسي</span><h3 style="margin:0;font-size:16.5px;">كيف تكتب رسالة دافع (Motivation Letter) مقنعة؟</h3><p>هيكل عملي من 4 فقرات يربط قصتك وأهدافك بالجامعة دون عبارات مكررة.</p><div class="card-bottom"><button type="button" class="btn btn-outline" data-read-article="sop">اقرأ الدليل ←</button></div></article>
-          <article class="glass-card"><span class="section-kicker">🗂️ تجهيز الملف</span><h3 style="margin:0;font-size:16.5px;">قائمة الأوراق المطلوبة في 90% من المنح العالمية</h3><p>جهّز كشف الدرجات والجواز والتوصيات والسيرة الذاتية بصيغة PDF منظمة.</p><div class="card-bottom"><button type="button" class="btn btn-outline" data-read-article="docs">اقرأ الدليل ←</button></div></article>
+          <article class="glass-card"><span class="section-kicker">🗂️ تجهيز الملف</span><h3 style="margin:0;font-size:16.5px;">قائمة الأوراق المطلوبة في معظم المنح العالمية</h3><p>جهّز كشف الدرجات والجواز والتوصيات والسيرة الذاتية بصيغة PDF منظمة.</p><div class="card-bottom"><button type="button" class="btn btn-outline" data-read-article="docs">اقرأ الدليل ←</button></div></article>
           <article class="glass-card"><span class="section-kicker">⚠️ تجنّب الرفض</span><h3 style="margin:0;font-size:16.5px;">أكثر 5 أخطاء تؤدي لرفض طلبك رغم المعدل العالي</h3><p>تجنّب النسخ الجاهز والتقديم المتأخر والملفات غير الواضحة.</p><div class="card-bottom"><button type="button" class="btn btn-outline" data-read-article="mistakes">اقرأ الدليل ←</button></div></article>
           <article class="glass-card"><span class="section-kicker">🎤 المقابلة</span><h3 style="margin:0;font-size:16.5px;">كيف تجتاز مقابلة المنحة بثقة وتجيب عن أهم 5 أسئلة؟</h3><p>خطوات عملية لتقديم نفسك وشرح خطتك الأكاديمية بثقة أمام اللجنة.</p><div class="card-bottom"><button type="button" class="btn btn-outline" data-read-article="interview">اقرأ الدليل ←</button></div></article>
         </div>
@@ -417,7 +437,7 @@
   <div class="container footer-inner">
     <a class="brand" href="#home" data-page-link="home">
       <span class="brand-logo" style="width:38px;height:38px;"><img src="icon-512.png" alt="فرصتي" onerror="this.style.display='none'"></span>
-      <span class="brand-meta"><strong style="color:#fff;">فُرصتي</strong><small style="color:#b7cde8;">طريقك نحو المستقبل</small></span>
+      <span class="brand-meta"><strong style="color:#fff;">فُرصتي</strong><small style="color:#c7d8ef;">طريقك نحو المستقبل</small></span>
     </a>
     <div class="footer-social">
       <a class="social-link" href="https://wa.me/970566452453" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
@@ -628,6 +648,48 @@
     document.getElementById("fabToggle")?.addEventListener("click", function (e) { e.stopPropagation(); fab?.classList.toggle("open"); });
     document.addEventListener("click", function (e) { if (fab && !fab.contains(e.target)) fab.classList.remove("open"); });
 
+    /* إخفاء البنر الفارغ تلقائياً وعرض أحدث 3 منح + عدّاد المنح الحقيقي */
+    var bannerSec = document.getElementById("bannerSection");
+    var bannerSlider = document.getElementById("bannerSlider");
+    function syncBanner() {
+      if (!bannerSec || !bannerSlider) return;
+      var hasReal = !!bannerSlider.querySelector("img, a, .banner-slide");
+      bannerSec.classList.toggle("hidden", !hasReal);
+    }
+    if (bannerSlider) {
+      syncBanner();
+      new MutationObserver(syncBanner).observe(bannerSlider, { childList: true, subtree: true });
+    }
+
+    var srcGrid = document.getElementById("scholarshipGrid");
+    var featSec = document.getElementById("homeFeaturedSection");
+    var featGrid = document.getElementById("homeFeaturedGrid");
+    var countEl = document.getElementById("heroScholarshipCount");
+    function syncFeatured() {
+      if (!srcGrid) return;
+      var cards = Array.from(srcGrid.querySelectorAll(".scholarship-card"));
+      if (countEl && cards.length > 0) countEl.textContent = cards.length;
+      if (!featSec || !featGrid) return;
+      if (cards.length > 0 && featGrid.children.length === 0) {
+        cards.slice(0, 3).forEach(function (card) {
+          var clone = card.cloneNode(true);
+          clone.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
+          clone.querySelectorAll(".details-button").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              openForastiPage("scholarships", true);
+              card.querySelector(".details-button")?.click();
+            });
+          });
+          featGrid.appendChild(clone);
+        });
+        featSec.classList.remove("hidden");
+      }
+    }
+    if (srcGrid) {
+      syncFeatured();
+      new MutationObserver(syncFeatured).observe(srcGrid, { childList: true });
+    }
+
     var QS = [
       { q: "ما هو معدلك الدراسي؟", o: [{ l: "90% فأعلى", p: 25 }, { l: "80% إلى 89%", p: 20 }, { l: "70% إلى 79%", p: 14 }, { l: "أقل من 70%", p: 8 }] },
       { q: "مستواك في اللغة الإنجليزية؟", o: [{ l: "متقدم أو لدي IELTS/TOEFL", p: 25 }, { l: "متوسط (B1)", p: 18 }, { l: "أساسي وأحتاج سنة لغة", p: 12 }] },
@@ -671,7 +733,7 @@
 
     var ARTS = {
       sop: { t: "📄 رسالة الدافع", h: "كيف تكتب رسالة دافع مقنعة؟", b: "<p><strong>1. المقدمة:</strong> ابدأ بدافعك الحقيقي لاختيار التخصص.</p><p><strong>2. الإنجازات:</strong> اذكر مشروعاً أو دورة أو عملاً تطوعياً ملموساً.</p><p><strong>3. لماذا الجامعة والدولة؟</strong> حدّد ميزة واضحة في البرنامج الدراسي.</p><p><strong>4. خطتك بعد التخرج:</strong> كيف ستخدم مجتمعك ومجال عملك (500–700 كلمة).</p>" },
-      docs: { t: "🗂️ تجهيز الملف", h: "قائمة الأوراق المطلوبة في 90% من المنح", b: "<p>• جواز سفر ساري أو هوية وطنية.<br>• الشهادات وكشف الدرجات مترجمة ومصدّقة PDF.<br>• رسالتا توصية رسميتان.<br>• سيرة ذاتية أكاديمية CV + صورة شخصية بخلفية بيضاء.</p>" },
+      docs: { t: "🗂️ تجهيز الملف", h: "قائمة الأوراق المطلوبة في معظم المنح", b: "<p>• جواز سفر ساري أو هوية وطنية.<br>• الشهادات وكشف الدرجات مترجمة ومصدّقة PDF.<br>• رسالتا توصية رسميتان.<br>• سيرة ذاتية أكاديمية CV + صورة شخصية بخلفية بيضاء.</p>" },
       mistakes: { t: "⚠️ تجنّب الرفض", h: "أكثر 5 أخطاء تؤدي للرفض", b: "<p>1. نسخ رسالة دافع جاهزة.<br>2. التقديم في آخر ساعات الموعد.<br>3. صور أوراق مهزوزة وغير واضحة.<br>4. تجاهل شروط العمر أو اللغة.<br>5. غياب الأنشطة والدورات المساندة.</p>" },
       interview: { t: "🎤 المقابلة الشخصية", h: "كيف تجتاز مقابلة المنحة بثقة؟", b: "<p>1. لخّص نفسك في 60 ثانية بوضوح.<br>2. اربط تخصصك بتجربة عملية سابقة.<br>3. وضّح سبب اختيارك للدولة والجامعة.<br>4. اشرح خطتك خلال 5 سنوات.<br>5. افحص الصوت والإضاءة قبل الموعد بـ 15 دقيقة.</p>" }
     };
@@ -699,7 +761,7 @@
     if (standalone || sessionStorage.getItem("forasti_pwa_dismissed") === "1") return;
     var dp = null, isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
     var bar = document.createElement("div"); bar.id = "pwaInstallBar";
-    bar.innerHTML = '<div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div style="display:flex;align-items:center;gap:8px;min-width:0;"><img src="icon-512.png" alt="فرصتي" onerror="this.style.display=\'none\'" style="width:26px;height:26px;border-radius:7px;object-fit:cover;flex-shrink:0;"><div style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong style="color:#f7df99;">تطبيق فُرصتي</strong> — ثبّته على هاتفك للتصفح السريع</div></div><div style="display:flex;gap:6px;flex-shrink:0;"><button type="button" id="pwaInstallBtn" style="background:linear-gradient(135deg,#fbe8ae,#d6a43e);color:#0b1b36;border:0;border-radius:8px;padding:5px 12px;font-size:11.5px;font-weight:800;cursor:pointer;">تثبيت</button><button type="button" id="pwaDismissBtn" style="background:rgba(255,255,255,0.14);color:#fff;border:0;border-radius:8px;width:24px;height:24px;cursor:pointer;">×</button></div></div>';
+    bar.innerHTML = '<div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div style="display:flex;align-items:center;gap:8px;min-width:0;"><img src="icon-512.png" alt="فرصتي" onerror="this.style.display=\'none\'" style="width:26px;height:26px;border-radius:7px;object-fit:cover;flex-shrink:0;"><div style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong style="color:#fbe8ae;">تطبيق فُرصتي</strong> — ثبّته على هاتفك للتصفح السريع</div></div><div style="display:flex;gap:6px;flex-shrink:0;"><button type="button" id="pwaInstallBtn" style="background:linear-gradient(135deg,#fff0bd,#d6a43e);color:#071629;border:0;border-radius:8px;padding:5px 12px;font-size:11.5px;font-weight:800;cursor:pointer;">تثبيت</button><button type="button" id="pwaDismissBtn" style="background:rgba(255,255,255,0.14);color:#fff;border:0;border-radius:8px;width:24px;height:24px;cursor:pointer;">×</button></div></div>';
     var h = document.querySelector(".site-header"); if (h && h.parentNode) h.parentNode.insertBefore(bar, h.nextSibling);
     window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); dp = e; });
     window.addEventListener("appinstalled", function () { dp = null; bar.remove(); });
@@ -710,7 +772,7 @@
     });
   })();
 </script>
-<script src="ai-assistant.js?v=2" defer></script>
 
+<script src="ai-assistant.js?v=2" defer></script>
 </body>
 </html>
