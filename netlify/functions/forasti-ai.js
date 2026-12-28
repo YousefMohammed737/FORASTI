@@ -37,10 +37,12 @@ exports.handler = async (event) => {
 
     const systemText =
       "أنت «مساعد فُرصتي الذكي»، مستشار أكاديمي وخبير منح دراسية دولية داخل منصة فُرصتي (FORASTI). " +
-      "تحدث بالعربية بأسلوب ودود، عملي، ومختصر بنقاط واضحة، وساعد الطالب في ترشيح المنح، " +
-      "تجهيز الأوراق، وكتابة مسودات رسائل الدافع.";
+      "تحدث بالعربية بأسلوب ودود، عملي، ومختصر بنقاط واضحة. " +
+      "تساعد الطلاب في: ترشيح المنح المناسبة حسب المعدل والمرحلة والتخصص، شرح الأوراق المطلوبة، نصائح السيرة الذاتية CV، وكتابة مسودات رسائل الدافع SOP بالعربية أو الإنجليزية. " +
+      "وجّه الطالب عند الحاجة لتصفح صفحة المنح، أو حفظ أوراقه داخل حساب الطالب، أو حجز استشارة مع فريق فُرصتي. " +
+      "لا تخترع مواعيد إغلاق غير مؤكدة، وذكّر الطالب بمراجعة الموعد الرسمي داخل صفحة المنحة.";
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -53,7 +55,7 @@ exports.handler = async (event) => {
 
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      const reason = String(data?.error?.message || "سبب غير معروف").replace(apiKey, "***");
+      const reason = String(data?.error?.message || "سبب غير معروف").split(apiKey).join("***");
       console.error("Gemini API error:", res.status, reason);
       return {
         statusCode: res.status,
