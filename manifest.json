@@ -1,0 +1,27 @@
+{
+  "name": "فرصتي | بوابتك إلى المنح الدراسية",
+  "short_name": "فُرصتي",
+  "description": "اكتشف المنح الدراسية والفرص التعليمية حول العالم ونظّم ملفك الأكاديمي عبر منصة فرصتي.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071629",
+  "theme_color": "#071629",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
